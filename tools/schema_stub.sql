@@ -784,3 +784,5 @@ CREATE TABLE MomentIllustrations (
 INSERT INTO MomentIllustrations VALUES
 	('a', 'a', 'BUILDING_X', 'x'), ('b', 'b', 'DISTRICT_X', 'x'), ('c', 'c', 'IMPROVEMENT_X', 'x'), ('d', 'd', 'GOVERNOR_X', 'x');
 CREATE TABLE GlobalParameters (Name NOT NULL PRIMARY KEY, Value NOT NULL);
+CREATE TABLE Moments (MomentType NOT NULL PRIMARY KEY, EraScore);
+INSERT INTO Moments VALUES ('MOMENT_UNIT_CREATED_FIRST_UNIQUE', 4);

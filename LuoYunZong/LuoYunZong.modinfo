@@ -237,6 +237,14 @@
 			<Properties><LoadOrder>206</LoadOrder></Properties>
 			<File>Data/LYZ_Governor_Buildings.sql</File>
 		</UpdateDatabase>
+		<UpdateDatabase id="LYZ_IG_Data_EraScore" criteria="LYZ_Expansion2">
+			<Properties><LoadOrder>214</LoadOrder></Properties>
+			<File>Data/LYZ_EraScore.sql</File>
+		</UpdateDatabase>
+		<UpdateDatabase id="LYZ_IG_Data_Governor_Order" criteria="LYZ_Expansion2">
+			<Properties><LoadOrder>212</LoadOrder></Properties>
+			<File>Data/LYZ_Governor_Order.sql</File>
+		</UpdateDatabase>
 		<UpdateDatabase id="LYZ_IG_Data_Moments" criteria="LYZ_Expansion2">
 			<Properties><LoadOrder>208</LoadOrder></Properties>
 			<File>Data/LYZ_Moments.sql</File>
@@ -455,6 +463,8 @@
 		<File>Data/LYZ_Governor_Title.sql</File>
 		<File>Data/LYZ_Governor_Units.sql</File>
 		<File>Data/LYZ_Governor_Buildings.sql</File>
+		<File>Data/LYZ_Governor_Order.sql</File>
+		<File>Data/LYZ_EraScore.sql</File>
 		<File>Data/LYZ_Moments.sql</File>
 		<File>Data/LYZ_Yaoyuan.sql</File>
 		<File>Data/LYZ_Icons.xml</File>

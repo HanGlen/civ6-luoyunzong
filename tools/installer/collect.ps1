@@ -1,9 +1,9 @@
-# 把《文明 6》的日志和游戏生成的数据库打成一个 zip 放到桌面，方便查问题。不联网。
+# 把《文明 6》的日志和游戏生成的数据库打成一个 zip 放在「收集日志.bat」旁边，方便查问题。不联网。
 param([string]$GameDir, [string]$UserDir, [string]$OutDir, [switch]$NoPause)
 $ErrorActionPreference = 'Stop'
 $name = "Sid Meier's Civilization VI"
 $from = if ($UserDir) { @($UserDir) } else { @((Join-Path ([Environment]::GetFolderPath('MyDocuments')) "My Games\$name"), (Join-Path $env:LOCALAPPDATA "Firaxis Games\$name")) }
-if (-not $OutDir) { $OutDir = [Environment]::GetFolderPath('Desktop') }
+if (-not $OutDir) { $OutDir = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path) }
 $tmp = Join-Path ([IO.Path]::GetTempPath()) ('lyzlog_' + [guid]::NewGuid().ToString('N')); [void](New-Item -ItemType Directory $tmp)
 $i = 0; $n = 0
 foreach ($f in $from) {
@@ -32,7 +32,7 @@ $rec = Join-Path (Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand
 if ($n) {
 	$zip = Join-Path $OutDir '落云宗日志.zip'; if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip }
 	Compress-Archive -Path (Join-Path $tmp '*') -DestinationPath $zip
-	Write-Host "收集了 $n 个文件，放在桌面：落云宗日志.zip。把它发给 Claude 就行。" -ForegroundColor Green
+	Write-Host "收集了 $n 个文件，就在这个文件夹里：落云宗日志.zip。" -ForegroundColor Green
 } else { Write-Host '没找到日志。请先进一次游戏、开一局，退出后再收集。' -ForegroundColor Yellow }
 Remove-Item -LiteralPath $tmp -Recurse -Force
 if (-not $NoPause) { Read-Host '按回车关闭' | Out-Null }

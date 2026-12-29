@@ -11,11 +11,18 @@ local function IsHanLi(playerID)
 	return config and config:GetLeaderTypeName() == "LEADER_HANLI" or false
 end
 
+local g_busy = false
 local function Refresh()
+	if g_busy then return end  -- SetHide 会再触发 WhenShown，不拦就无限循环（2026-12-29 日志实测）
+	g_busy = true
+	local ok, err = pcall(function()
 	local show = IsHanLi(g_current)
 	if g_attached then Controls.LYZ_HanLiScene:SetHide(not show) end
 	local anchor = ContextPtr:LookUpControl(VIEW .. "/LeaderAnchor")
 	if anchor then anchor:SetHide(show) end
+	end)
+	g_busy = false
+	if not ok then Log(err) end
 end
 
 local function Look(playerID)

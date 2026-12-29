@@ -13,7 +13,9 @@
 - 外交界面出现克娄巴特拉：只藏 `LeaderAnchor` 没用，改成垫一整张韩立的图，看 `Lua.log` 里的 `[LYZ_Diplo]`。
 - 慕沛灵、辛如音各列两遍：留守版挂了同一个特性。
 - 灵眼之树看不到：`InternalOnly` 会藏起来，换成 `EnabledByReligion`；地图外观借纪念碑，能不能显示待看。
-- 开局时代得分应为 4：看 `Lua.log` 里的「开局时代得分」。玩法脚本里 `GetPlayerCurrentScore`、`ChangePlayerEraScore` 能不能用待看；历史时刻弹窗上三张仍会各写 +4。
+- 建城后时代得分应为 5（韩立、御剑、曲魂、灵眼、建城各 1）；首次任命南宫婉 +2 由脚本给，看 `Lua.log` 里的「时代得分」。
+- 2026-12-29 用玩家导出的 `DebugGameplay.sqlite` 在内存里整套演练：全部语句 0 错误、外键 0 问题、用到的修正和需求类型都存在。
+- 外交脚本曾无限循环（`SetHide` 又触发 `WhenShown`），已加锁。
 - 历史时刻插图空白：补了 `MomentIllustrations`。
 
 ## 逐项核对
