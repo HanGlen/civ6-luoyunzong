@@ -21,6 +21,8 @@
 - 外交界面垫图已在游戏里证实：韩立盖住了克娄巴特拉（2026-12-29 截图）。图按 2560x1440 出。
 - `LYZ_News`（机缘、灵眼、破境弹窗，首都灵眼图标）没进游戏验证：看 `Lua.log` 里的 `[LYZ_News]`；不确定的是界面侧 `GetProperty`、`WorldAnchor` 的 `SetWorldPositionVal`、`/InGame/WorldViewControls`。
 
+- 第七版日志（2026-12-29）证实：`ChangePlayerEraScore` 可用（任命南宫婉 +2 成功）；外交脚本不再死循环；`GoodyHutReward` 会触发机缘。
+
 ## 逐项核对
 
 | 文件 | 用到的表 / 类型 / 函数 | 拿不准什么 | 核对结果 |

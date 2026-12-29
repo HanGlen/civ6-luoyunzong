@@ -126,7 +126,11 @@ local function AnyLuoyun()
 end
 
 ---------------------------------------------------------------- 通知
-local function Text(key, ...) return (S(Locale, "Lookup", key, ...)) or key end
+-- Lookup 不收 nil 参数，没有参数时一个都不能传
+local function Text(key, arg)
+	if arg == nil then return (S(Locale, "Lookup", key)) or key end
+	return (S(Locale, "Lookup", key, arg)) or key
+end
 local function Notify(pid, titleKey, bodyKey, x, y, ...)
 	if M(Player(pid), "IsHuman") == false then return end
 	local kind = NotificationTypes and NotificationTypes.USER_DEFINED_1

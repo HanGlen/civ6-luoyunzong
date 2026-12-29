@@ -190,7 +190,10 @@ end
 
 Game = { GetCurrentGameTurn = function() return W.turn end,
 	GetRandNum = function(n) local v = table.remove(W.rand, 1) or 0; assert(v < n, "随机数超界"); return v end }
-Locale = { Lookup = function(k, a) return a ~= nil and (k .. "|" .. tostring(a)) or k end }
+Locale = { Lookup = function(k, ...)
+	local a = ...
+	if select('#', ...) > 0 and a == nil then error("bad argument #2 to 'lLookup'") end -- 真游戏就是这样
+	return a ~= nil and (k .. "|" .. tostring(a)) or k end }
 NotificationTypes = { USER_DEFINED_1 = 1 }
 NotificationManager = { SendNotification = function(pid, _, title, body) W.notes[#W.notes + 1] = { pid = pid, title = title, body = body } end }
 

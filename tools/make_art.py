@@ -196,7 +196,7 @@ class Maker:
 
         prefix = "ICON_GOVERNOR_LUOYUN_NANGONGWAN"
         lady, d = self.icon("南宫婉")
-        self.sizes(self.white("南宫婉", lady, d), prefix, [22, 32], white=True)
+        self.sizes(self.white("南宫婉", lady, d), prefix, [22, 24, 32], white=True)
         self.sizes(tile(lady, "circle", 0.08, d), prefix, [64, 100, 200, 256])
         if d:
             self.missing.append("南宫婉（总督肖像）")
