@@ -212,8 +212,9 @@ class Maker:
         if full:
             if not is_cutout(full):
                 self.warn.append("韩立立绘 不是透明底，游戏里会带着一块方形背景")
+            # 选人窗口只露出画布 x 34–531（2026-12-29 按截图量的）：1024 见方的图当作已摆好，不再居中
+            self.write(full if full.size == (1024, 1024) else contain(trim(full), 1024, 1024, bottom=True), "LEADER_HANLI_NEUTRAL_1024")
             full = trim(full)
-            self.write(contain(full, 1024, 1024, bottom=True), "LEADER_HANLI_NEUTRAL_1024")
             front = find(self.src, "韩立加载人物")
             self.write(cover(front, 1920, 1080) if front else contain(full, 1920, 1080, bottom=True),
                        "LEADER_HANLI_LOADING_FOREGROUND")
