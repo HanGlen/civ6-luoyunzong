@@ -1,0 +1,551 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<LocalizedText>
+		<Replace Tag="LOC_CIVILIZATION_LUOYUN_NAME" Language="en_US">
+			<Text>Luoyun Sect</Text>
+		</Replace>
+		<Replace Tag="LOC_CIVILIZATION_LUOYUN_DESCRIPTION" Language="en_US">
+			<Text>Luoyun Sect of Tiannan</Text>
+		</Replace>
+		<Replace Tag="LOC_CIVILIZATION_LUOYUN_ADJECTIVE" Language="en_US">
+			<Text>Luoyun</Text>
+		</Replace>
+		<Replace Tag="LOC_LEADER_HANLI_NAME" Language="en_US">
+			<Text>Han Li</Text>
+		</Replace>
+		<Replace Tag="LOC_LEADER_HANLI_DESCRIPTION" Language="en_US">
+			<Text>Middling in talent, iron in resolve. He seeks no passing glory, only the long road to immortality.</Text>
+		</Replace>
+		<Replace Tag="LOC_TRAIT_CIVILIZATION_LUOYUN_YOUJIAOWULEI_NAME" Language="en_US">
+			<Text>All May Enter</Text>
+		</Replace>
+		<Replace Tag="LOC_TRAIT_CIVILIZATION_LUOYUN_YOUJIAOWULEI_DESCRIPTION" Language="en_US">
+			<Text>The Way is distant and asks nothing of one's roots. All who seek it may enter our gate.[NEWLINE]Each city gains +1 [ICON_Citizen] Population when it completes its first specialty district.[NEWLINE]The Capital starts with the Spirit-Eye Tree: +1 [ICON_Science] Science, [ICON_Food] Food, [ICON_Production] Production and [ICON_Culture] Culture, and +1 more of each on entering every new era.[NEWLINE]Fated Chance: when any unit clears a Barbarian Outpost or enters a Tribal Village, gain one extra random reward: a Eureka, an Inspiration, [ICON_Gold] Gold or [ICON_Faith] Faith, with a small chance of a Relic. Amounts grow with the era.</Text>
+		</Replace>
+		<Replace Tag="LOC_TRAIT_LEADER_HANLI_ZHANGTIANPING_NAME" Language="en_US">
+			<Text>Heaven-Holding Vial</Text>
+		</Replace>
+		<Replace Tag="LOC_TRAIT_LEADER_HANLI_ZHANGTIANPING_DESCRIPTION" Language="en_US">
+			<Text>By night it drinks the moonlight and yields a single drop of dew; a herb so fed grows a century in one evening.[NEWLINE]Plantations, Spirit Herb Gardens and Lumber Mills gain +1 [ICON_Science] Science and +1 [ICON_Culture] Culture; Farms gain +0.5 [ICON_Science] Science and +0.5 [ICON_Culture] Culture.[NEWLINE]Spoils of the Slain: killing an enemy unit grants [ICON_Gold] Gold equal to 30% of its [ICON_Strength] Combat Strength.[NEWLINE]Start with a Settler, a Sword-Riding Disciple (in place of a Warrior) and Han Li himself.</Text>
+		</Replace>
+		<Replace Tag="LOC_BUILDING_LUOYUN_LINGYAN_NAME" Language="en_US">
+			<Text>Spirit-Eye Tree</Text>
+		</Replace>
+		<Replace Tag="LOC_BUILDING_LUOYUN_LINGYAN_DESCRIPTION" Language="en_US">
+			<Text>Where the spirit vein gathers, this one tree grows, its roots in the deep earth and its leaves among the clouds.[NEWLINE]Granted to the Capital automatically; it does not need to be built.[NEWLINE]+1 [ICON_Science] Science, [ICON_Food] Food, [ICON_Production] Production and [ICON_Culture] Culture, and +1 more of each on entering every new era.</Text>
+		</Replace>
+		<Replace Tag="LOC_DISTRICT_LUOYUN_DONGFU_NAME" Language="en_US">
+			<Text>Cave Abode</Text>
+		</Replace>
+		<Replace Tag="LOC_DISTRICT_LUOYUN_DONGFU_DESCRIPTION" Language="en_US">
+			<Text>Hewn from the mountain, seated upon the vein. The deeper the range, the richer the qi.[NEWLINE]A district unique to the Luoyun Sect that replaces the Holy Site at half the cost.[NEWLINE]+2 [ICON_Faith] Faith from each adjacent Mountain; +1 [ICON_Faith] Faith from each adjacent Spirit Herb Garden or Plantation; all other adjacency bonuses match the Holy Site.</Text>
+		</Replace>
+		<Replace Tag="LOC_IMPROVEMENT_LUOYUN_YAOYUAN_NAME" Language="en_US">
+			<Text>Spirit Herb Garden</Text>
+		</Replace>
+		<Replace Tag="LOC_IMPROVEMENT_LUOYUN_YAOYUAN_DESCRIPTION" Language="en_US">
+			<Text>A small plot, a hundred years of tending. Wait out the clouds, and the fragrance comes.[NEWLINE]Builders can construct it from the Ancient Era on Plains, Grassland and their Hills.[NEWLINE]+1 [ICON_Food] Food and +1 [ICON_Faith] Faith. +1 [ICON_Faith] Faith for each adjacent Spirit Herb Garden or Plantation; +1 [ICON_Science] Science if adjacent to a Cave Abode.</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_HANLI_NAME" Language="en_US">
+			<Text>Han Li</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_HANLI_DESCRIPTION" Language="en_US">
+			<Text>He walks the mountain road alone and quarrels with no one; when a quarrel comes, he leaves no loose ends.[NEWLINE]Present from the start. Only one exists; he cannot be built and has no maintenance.[NEWLINE]His [ICON_Strength] Combat Strength equals the base strength of the strongest melee unit you have built, plus his realm bonus. Whenever a unit dies within 1 tile of him he permanently gains +1 [ICON_Strength] Combat Strength, up to +6.[NEWLINE]He cannot die: when defeated he escapes to the Capital. His realm rises with the eras: Foundation in Classical (ignores terrain), Core in Medieval (teleports afar), Nascent Soul in Renaissance (aids allies and weakens enemies nearby), Deity in Industrial (brings forth the Second Nascent Soul).</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_DIERYUANYING_NAME" Language="en_US">
+			<Text>Second Nascent Soul</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_DIERYUANYING_DESCRIPTION" Language="en_US">
+			<Text>One thought divides, and there are two of him. The self has not stirred; the other has already arrived.[NEWLINE]Appears beside Han Li when he reaches Deity Transformation. Only one exists; it cannot be built or purchased and has no maintenance.[NEWLINE]Its base [ICON_Strength] Combat Strength matches Han Li's, equal to the base strength of the strongest melee unit you have built, but it has none of his Realm Bonus, Tempered by Death, Divine Sense, Crushing Presence or teleport, and cannot be upgraded.[NEWLINE]Has 4 [ICON_Movement] Movement and ignores terrain Movement costs. If killed, it re-forms in the Capital at full health after 10 turns.</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_YUJIAN_NAME" Language="en_US">
+			<Text>Sword-Riding Disciple</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_YUJIAN_DESCRIPTION" Language="en_US">
+			<Text>Newly taught to ride the sword, and already the mountains seem near.[NEWLINE]A Luoyun unique Ancient Era melee unit that replaces the Warrior. Ignores terrain [ICON_Movement] Movement costs.</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_TIHUN_NAME" Language="en_US">
+			<Text>Soul-Wail Beast</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_TIHUN_DESCRIPTION" Language="en_US">
+			<Text>One low wail, and a hundred ghosts fall silent.[NEWLINE]A Luoyun unique Ancient Era recon unit that replaces the Scout. +12 [ICON_Strength] Combat Strength against Barbarians.[NEWLINE]The first one is named Tihun.</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_TIHUN_HERO_NAME" Language="en_US">
+			<Text>Tihun</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_QIANLANG_NAME" Language="en_US">
+			<Text>Thousand-Wave Cultivator</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_QIANLANG_DESCRIPTION" Language="en_US">
+			<Text>He rises with the wave; before it breaks, he is a thousand li away.[NEWLINE]A Luoyun unique Classical Era light cavalry unit that replaces the Horseman. Requires no Horses, ignores terrain [ICON_Movement] Movement costs, and can move after attacking.[NEWLINE]The first is Lü Luo, who has an extra +5 [ICON_Strength] Combat Strength.</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_QIANLANG_HERO_NAME" Language="en_US">
+			<Text>Lü Luo</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_SHIJIN_NAME" Language="en_US">
+			<Text>Gold-Devouring Beetles</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_SHIJIN_DESCRIPTION" Language="en_US">
+			<Text>Gold and iron are but a single meal to them.[NEWLINE]A Luoyun unique Medieval Era heavy cavalry unit that replaces the Knight. Requires no Iron, has 5 [ICON_Movement] Movement, and ignores both terrain Movement costs and enemy zones of control.</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_KUILEI_NAME" Language="en_US">
+			<Text>Dayan Puppet</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_KUILEI_DESCRIPTION" Language="en_US">
+			<Text>Bones of wood and stone, drawn by a thread of will. It neither speaks nor fears; it obeys.[NEWLINE]A Luoyun unique Classical Era siege unit that replaces the Catapult. Can attack after moving and has no maintenance cost.</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_LINGZHOU_NAME" Language="en_US">
+			<Text>Divine Wind Skiff</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_LINGZHOU_DESCRIPTION" Language="en_US">
+			<Text>It rises on the wind, and the wide sea is but a reed's breadth across.[NEWLINE]A Luoyun unique naval melee unit that replaces the Caravel and is available one era earlier. Gain [ICON_Faith] Faith each time it discovers a new continent.</Text>
+		</Replace>
+		<Replace Tag="LOC_GOVERNOR_LUOYUN_NANGONGWAN_NAME" Language="en_US">
+			<Text>Nangong Wan</Text>
+		</Replace>
+		<Replace Tag="LOC_GOVERNOR_LUOYUN_NANGONGWAN_DESCRIPTION" Language="en_US">
+			<Text>The moon is as it was, and an old friend stands near. Within the sect and without, all is in order.[NEWLINE]A Governor devoted to growth. While she is established in any of your cities, her effects apply to your entire civilization.</Text>
+		</Replace>
+		<Replace Tag="LOC_GOVERNOR_LUOYUN_NANGONGWAN_TITLE" Language="en_US">
+			<Text>Fairy of the Veiled Moon</Text>
+		</Replace>
+		<Replace Tag="LOC_GOVERNOR_LUOYUN_NANGONGWAN_SHORT_NAME" Language="en_US">
+			<Text>Nangong Wan</Text>
+		</Replace>
+		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_YANYUE_NAME" Language="en_US">
+			<Text>Fairy of the Veiled Moon</Text>
+		</Replace>
+		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_YANYUE_DESCRIPTION" Language="en_US">
+			<Text>Light cloud veils the moon; one promise crosses a thousand hills.[NEWLINE]All your cities can buy civilian units with [ICON_Faith] Faith at a 20% discount, and land combat units with [ICON_Faith] Faith at full price.</Text>
+		</Replace>
+		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_DIYUN_NAME" Language="en_US">
+			<Text>Foundations of the Sect</Text>
+		</Replace>
+		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_DIYUN_DESCRIPTION" Language="en_US">
+			<Text>A thousand years to gather, a moment to draw upon.[NEWLINE]All your cities can buy buildings with [ICON_Faith] Faith at a 20% discount.</Text>
+		</Replace>
+		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_TAOLI_NAME" Language="en_US">
+			<Text>Disciples Everywhere</Text>
+		</Replace>
+		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_TAOLI_DESCRIPTION" Language="en_US">
+			<Text>Peach and plum need not speak; a path forms beneath them.[NEWLINE]Receive a Builder each time you found a new city.</Text>
+		</Replace>
+		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_KAISHAN_NAME" Language="en_US">
+			<Text>Founding a Lineage</Text>
+		</Replace>
+		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_KAISHAN_DESCRIPTION" Language="en_US">
+			<Text>Split the stone for a gate, mark the land for a border; these hills are now ours.[NEWLINE]New cities claim one extra ring of tiles when founded.</Text>
+		</Replace>
+		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_DONGTIAN_NAME" Language="en_US">
+			<Text>Blessed Grotto</Text>
+		</Replace>
+		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_DONGTIAN_DESCRIPTION" Language="en_US">
+			<Text>Within the cave are another sun and moon; open the door, and it is an immortal's home.[NEWLINE]Cave Abodes are completed with their first-tier building (Shrine) already in place.</Text>
+		</Replace>
+		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_DAOLV_NAME" Language="en_US">
+			<Text>Companions on the Way</Text>
+		</Replace>
+		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_DAOLV_DESCRIPTION" Language="en_US">
+			<Text>The Way is long; what fortune to walk it together.[NEWLINE]Receive one Governor Title each time you enter a new era.</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_YUJIAN_NAME" Language="en_US">
+			<Text>Sword Riding</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_YUJIAN_DESCRIPTION" Language="en_US">
+			<Text>Where the sword-light goes, no hill or river stands in the way.[NEWLINE]Ignores terrain [ICON_Movement] Movement costs.</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_TIHUN_NAME" Language="en_US">
+			<Text>Soul Wail</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_TIHUN_DESCRIPTION" Language="en_US">
+			<Text>The savage lose heart at the sound.[NEWLINE]+12 [ICON_Strength] Combat Strength against Barbarians.</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_QIANLANG_NAME" Language="en_US">
+			<Text>Thousand-Wave Art</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_QIANLANG_DESCRIPTION" Language="en_US">
+			<Text>One wave falls, another rises.[NEWLINE]Ignores terrain [ICON_Movement] Movement costs and can move after attacking.</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_LVLUO_NAME" Language="en_US">
+			<Text>Lü Luo</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_LVLUO_DESCRIPTION" Language="en_US">
+			<Text>An elder of the sect, beyond the reach of common disciples.[NEWLINE]+5 [ICON_Strength] Combat Strength.</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_SHIJIN_NAME" Language="en_US">
+			<Text>Gold Devouring</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_SHIJIN_DESCRIPTION" Language="en_US">
+			<Text>Their wings make a cloud no wall or blade can halt.[NEWLINE]Ignores terrain [ICON_Movement] Movement costs and enemy zones of control.</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_KUILEI_NAME" Language="en_US">
+			<Text>Puppetry</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_KUILEI_DESCRIPTION" Language="en_US">
+			<Text>A single thought, and it marches and fights as one.[NEWLINE]Can attack after moving.</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_LINGZHOU_NAME" Language="en_US">
+			<Text>Riding the Wind</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_LINGZHOU_DESCRIPTION" Language="en_US">
+			<Text>Beyond the sea are mountains; beyond the mountains, fortune.[NEWLINE]Gain [ICON_Faith] Faith each time a new continent is discovered.</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_LUOYANBU_NAME" Language="en_US">
+			<Text>Gauze-Smoke Step</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_LUOYANBU_DESCRIPTION" Language="en_US">
+			<Text>Steps like thin smoke, leaving no trace. If the fight is lost, there is still the road.[NEWLINE]Qi Condensation. Has 4 [ICON_Movement] Movement; when defeated he does not die but escapes to the Capital with 1 HP.</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_YUQI_NAME" Language="en_US">
+			<Text>Artifact Flight</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_YUQI_DESCRIPTION" Language="en_US">
+			<Text>An artifact underfoot, the mountains below.[NEWLINE]Foundation Establishment. Ignores terrain [ICON_Movement] Movement costs.</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_FENGLEICHI_NAME" Language="en_US">
+			<Text>Wind-Thunder Wings</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_FENGLEICHI_DESCRIPTION" Language="en_US">
+			<Text>A stir of wind and thunder, and he is a hundred li gone.[NEWLINE]Core Formation. Can teleport from friendly territory to a distant tile, like an airdrop; when defeated he escapes to the Capital with 50 HP.</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_SHENSHI_NAME" Language="en_US">
+			<Text>Divine Sense</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_SHENSHI_DESCRIPTION" Language="en_US">
+			<Text>Nothing escapes his sense, and those beside him fight as if guided.[NEWLINE]Nascent Soul. Friendly units within 2 tiles gain +5 [ICON_Strength] Combat Strength and +2 [ICON_Movement] Movement.</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_WEIYA_NAME" Language="en_US">
+			<Text>Crushing Presence</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_WEIYA_DESCRIPTION" Language="en_US">
+			<Text>He makes no move, yet all around grow cold.[NEWLINE]Nascent Soul. Adjacent enemy units suffer -5 [ICON_Strength] Combat Strength and -1 [ICON_Movement] Movement.</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_JINGJIE_NAME" Language="en_US">
+			<Text>Realm Bonus</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_JINGJIE_DESCRIPTION" Language="en_US">
+			<Text>Each realm is another heaven and earth.[NEWLINE][ICON_Strength] Combat Strength rises with his realm: Qi Condensation +0, Foundation +1, Core +2, Nascent Soul +3, Deity +4.</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_SHILIAN_NAME" Language="en_US">
+			<Text>Tempered by Death</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_SHILIAN_DESCRIPTION" Language="en_US">
+			<Text>Most of the path is walked between life and death.[NEWLINE]Permanently gains +1 [ICON_Strength] Combat Strength each time a unit dies within 1 tile, up to +6.</Text>
+		</Replace>
+		<Replace Tag="LOC_PROMOTION_LUOYUN_HANLI_CHANGCHUN_NAME" Language="en_US">
+			<Text>Evergreen Art</Text>
+		</Replace>
+		<Replace Tag="LOC_PROMOTION_LUOYUN_HANLI_CHANGCHUN_DESCRIPTION" Language="en_US">
+			<Text>Ever green, ever breathing.[NEWLINE]Heals even after acting.</Text>
+		</Replace>
+		<Replace Tag="LOC_PROMOTION_LUOYUN_HANLI_LIANQI_NAME" Language="en_US">
+			<Text>Aura Concealment</Text>
+		</Replace>
+		<Replace Tag="LOC_PROMOTION_LUOYUN_HANLI_LIANQI_DESCRIPTION" Language="en_US">
+			<Text>All edge withdrawn, he passes for any other man.[NEWLINE]Enemies can see Han Li only when adjacent to him.</Text>
+		</Replace>
+		<Replace Tag="LOC_PROMOTION_LUOYUN_HANLI_DAYAN_NAME" Language="en_US">
+			<Text>Dayan Art</Text>
+		</Replace>
+		<Replace Tag="LOC_PROMOTION_LUOYUN_HANLI_DAYAN_DESCRIPTION" Language="en_US">
+			<Text>The mind divides, and nothing is too small to see.[NEWLINE]+2 sight range; adjacent friendly units gain +3 [ICON_Strength] Combat Strength.</Text>
+		</Replace>
+		<Replace Tag="LOC_PROMOTION_LUOYUN_HANLI_MINGWANG_NAME" Language="en_US">
+			<Text>Wisdom King Art</Text>
+		</Replace>
+		<Replace Tag="LOC_PROMOTION_LUOYUN_HANLI_MINGWANG_DESCRIPTION" Language="en_US">
+			<Text>A body like adamant, unmoved as a mountain.[NEWLINE]+7 [ICON_Strength] Combat Strength when defending.</Text>
+		</Replace>
+		<Replace Tag="LOC_PROMOTION_LUOYUN_HANLI_QINGZHU_NAME" Language="en_US">
+			<Text>Azure Bamboo Cloud-Swarm Swords</Text>
+		</Replace>
+		<Replace Tag="LOC_PROMOTION_LUOYUN_HANLI_QINGZHU_DESCRIPTION" Language="en_US">
+			<Text>A flash of green, and the swords hum like bees.[NEWLINE]One additional attack each turn.</Text>
+		</Replace>
+		<Replace Tag="LOC_PROMOTION_LUOYUN_HANLI_FANSHENG_NAME" Language="en_US">
+			<Text>Brahma Sage True Devil Art</Text>
+		</Replace>
+		<Replace Tag="LOC_PROMOTION_LUOYUN_HANLI_FANSHENG_DESCRIPTION" Language="en_US">
+			<Text>Fiercer with every blow, unyielding through a hundred wounds.[NEWLINE]Suffers no Combat Strength penalty from being damaged.</Text>
+		</Replace>
+		<Replace Tag="LOC_PROMOTION_LUOYUN_HANLI_XUTIANDING_NAME" Language="en_US">
+			<Text>Heavenvoid Cauldron</Text>
+		</Replace>
+		<Replace Tag="LOC_PROMOTION_LUOYUN_HANLI_XUTIANDING_DESCRIPTION" Language="en_US">
+			<Text>Heaven and earth within a cauldron: as foes fall, his vigour returns.[NEWLINE]Heals 50 HP after killing a unit.</Text>
+		</Replace>
+		<Replace Tag="LOC_LUOYUN_PREVIEW_TIHUN" Language="en_US">
+			<Text>+{1_Amount} Soul Wail vs. Barbarians</Text>
+		</Replace>
+		<Replace Tag="LOC_LUOYUN_PREVIEW_LVLUO" Language="en_US">
+			<Text>+{1_Amount} Lü Luo</Text>
+		</Replace>
+		<Replace Tag="LOC_LUOYUN_PREVIEW_JINGJIE" Language="en_US">
+			<Text>+{1_Amount} Realm Bonus</Text>
+		</Replace>
+		<Replace Tag="LOC_LUOYUN_PREVIEW_SHILIAN" Language="en_US">
+			<Text>+{1_Amount} Tempered by Death</Text>
+		</Replace>
+		<Replace Tag="LOC_LUOYUN_PREVIEW_SHENSHI" Language="en_US">
+			<Text>+{1_Amount} Divine Sense</Text>
+		</Replace>
+		<Replace Tag="LOC_LUOYUN_PREVIEW_DAYAN" Language="en_US">
+			<Text>+{1_Amount} Dayan Art</Text>
+		</Replace>
+		<Replace Tag="LOC_LUOYUN_PREVIEW_MINGWANG" Language="en_US">
+			<Text>+{1_Amount} Wisdom King Art</Text>
+		</Replace>
+		<Replace Tag="LOC_LUOYUN_PREVIEW_WEIYA" Language="en_US">
+			<Text>{1_Amount} Crushing Presence</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_LUOYUN_1" Language="en_US">
+			<Text>Yunmeng Mountain</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_LUOYUN_2" Language="en_US">
+			<Text>Tianquan Peak</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_LUOYUN_3" Language="en_US">
+			<Text>Huoyun Peak</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_LUOYUN_4" Language="en_US">
+			<Text>Baifeng Peak</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_LUOYUN_5" Language="en_US">
+			<Text>Huanshi Peak</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_LUOYUN_6" Language="en_US">
+			<Text>Suoyan Peak</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_LUOYUN_7" Language="en_US">
+			<Text>Yinjian Peak</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_LUOYUN_8" Language="en_US">
+			<Text>Zimu Peak</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_LUOYUN_9" Language="en_US">
+			<Text>Caixia Mountain</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_LUOYUN_10" Language="en_US">
+			<Text>Qingniu Town</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_LUOYUN_11" Language="en_US">
+			<Text>Shenshou Valley</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_LUOYUN_12" Language="en_US">
+			<Text>Tainan Valley</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_LUOYUN_13" Language="en_US">
+			<Text>Huangfeng Valley</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_LUOYUN_14" Language="en_US">
+			<Text>Crimson Forbidden Land</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_LUOYUN_15" Language="en_US">
+			<Text>Yanling Fort</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_LUOYUN_16" Language="en_US">
+			<Text>Jiayuan City</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_LUOYUN_17" Language="en_US">
+			<Text>Yuejing</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_LUOYUN_18" Language="en_US">
+			<Text>Kuixing Island</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_LUOYUN_19" Language="en_US">
+			<Text>Tianxing City</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_LUOYUN_20" Language="en_US">
+			<Text>Qiyuan Island</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_LUOYUN_21" Language="en_US">
+			<Text>Heavenvoid Hall</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_LUOYUN_22" Language="en_US">
+			<Text>Devilfall Valley</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_LUOYUN_23" Language="en_US">
+			<Text>Kunwu Mountain</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_LUOYUN_24" Language="en_US">
+			<Text>Xiaoji Palace</Text>
+		</Replace>
+		<Replace Tag="LOC_CITIZEN_LUOYUN_MALE_1" Language="en_US">
+			<Text>Gu Changsong</Text>
+		</Replace>
+		<Replace Tag="LOC_CITIZEN_LUOYUN_MALE_2" Language="en_US">
+			<Text>Shen Yanqing</Text>
+		</Replace>
+		<Replace Tag="LOC_CITIZEN_LUOYUN_MALE_3" Language="en_US">
+			<Text>Lu Huaigu</Text>
+		</Replace>
+		<Replace Tag="LOC_CITIZEN_LUOYUN_MALE_4" Language="en_US">
+			<Text>Wenren Du</Text>
+		</Replace>
+		<Replace Tag="LOC_CITIZEN_LUOYUN_MALE_5" Language="en_US">
+			<Text>Xu Qingya</Text>
+		</Replace>
+		<Replace Tag="LOC_CITIZEN_LUOYUN_MALE_6" Language="en_US">
+			<Text>Jiang Tingquan</Text>
+		</Replace>
+		<Replace Tag="LOC_CITIZEN_LUOYUN_MALE_7" Language="en_US">
+			<Text>Song Guiyun</Text>
+		</Replace>
+		<Replace Tag="LOC_CITIZEN_LUOYUN_MALE_8" Language="en_US">
+			<Text>Ye Shouzhuo</Text>
+		</Replace>
+		<Replace Tag="LOC_CITIZEN_LUOYUN_MALE_9" Language="en_US">
+			<Text>Fang Wenshi</Text>
+		</Replace>
+		<Replace Tag="LOC_CITIZEN_LUOYUN_MALE_10" Language="en_US">
+			<Text>Qin Wanzhong</Text>
+		</Replace>
+		<Replace Tag="LOC_CITIZEN_LUOYUN_FEMALE_1" Language="en_US">
+			<Text>Su Yingxue</Text>
+		</Replace>
+		<Replace Tag="LOC_CITIZEN_LUOYUN_FEMALE_2" Language="en_US">
+			<Text>Lin Shuyue</Text>
+		</Replace>
+		<Replace Tag="LOC_CITIZEN_LUOYUN_FEMALE_3" Language="en_US">
+			<Text>Bai Zhilan</Text>
+		</Replace>
+		<Replace Tag="LOC_CITIZEN_LUOYUN_FEMALE_4" Language="en_US">
+			<Text>Wen Yuheng</Text>
+		</Replace>
+		<Replace Tag="LOC_CITIZEN_LUOYUN_FEMALE_5" Language="en_US">
+			<Text>Liu Hanyan</Text>
+		</Replace>
+		<Replace Tag="LOC_CITIZEN_LUOYUN_FEMALE_6" Language="en_US">
+			<Text>Luo Qingshuang</Text>
+		</Replace>
+		<Replace Tag="LOC_CITIZEN_LUOYUN_FEMALE_7" Language="en_US">
+			<Text>Yun Suyi</Text>
+		</Replace>
+		<Replace Tag="LOC_CITIZEN_LUOYUN_FEMALE_8" Language="en_US">
+			<Text>Cheng Caiwei</Text>
+		</Replace>
+		<Replace Tag="LOC_CITIZEN_LUOYUN_FEMALE_9" Language="en_US">
+			<Text>Xie Tingzhu</Text>
+		</Replace>
+		<Replace Tag="LOC_CITIZEN_LUOYUN_FEMALE_10" Language="en_US">
+			<Text>Jiang Wanqing</Text>
+		</Replace>
+		<Replace Tag="LOC_LOADING_INFO_LEADER_HANLI" Language="en_US">
+			<Text>Fellow Daoist Han, the spirit veins of Yunmeng Mountain still flow, and the gate stands open. With middling talent you have come this far one step at a time, by caution and by a small vial you show to no one. Now the whole Luoyun Sect would follow you toward immortality: hide your edge, tend your herbs, and wait for the hour.</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_LEADERS_PAGE_LEADER_HANLI_QUOTE" Language="en_US">
+			<Text>All Han seeks is long life. As for the rest, I avoid what I can.</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_CIVILIZATIONS_PAGE_CIVILIZATION_LUOYUN_CHAPTER_HISTORY_PARA_1" Language="en_US">
+			<Text>In the state of Xi in Tiannan lies Yunmeng Mountain, its peaks thick with green and heavy with qi, long prized by cultivators. Here the Luoyun Sect made its home, neighbour to the Ancient Sword Gate and the Hundred Craft Court. It lacks the renown of the great righteous and devilish sects, but it has a spirit mountain to keep and disciples on many peaks to teach.</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_CIVILIZATIONS_PAGE_CIVILIZATION_LUOYUN_CHAPTER_HISTORY_PARA_2" Language="en_US">
+			<Text>The sect is not strict about birth or talent, so its disciples come from everywhere and cultivate in many ways. On its mountain grows the Spirit-Eye Tree, a rare treasure of heaven and earth. After returning to Tiannan from the Scattered Star Seas, Han Li hid his cultivation and entered this sect; here he later formed his Nascent Soul and became an elder, and through him the name of Luoyun came to be known across Tiannan.</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_LEADERS_PAGE_LEADER_HANLI_CHAPTER_HISTORY_PARA_1" Language="en_US">
+			<Text>Han Li was born to a poor farming family in the state of Yue. As a boy he joined the Seven Mysteries Sect, a school of the mortal world, and studied medicine under Doctor Mo, stumbling thereby onto the path of cultivation. His spirit roots were mixed and his talent poor, but a mysterious vial came into his hands whose green dew could ripen spirit herbs. With it, and with great caution, he entered Huangfeng Valley and survived the Crimson Forbidden Land, where his fate first crossed that of Nangong Wan of the Veiled Moon Sect.</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_LEADERS_PAGE_LEADER_HANLI_CHAPTER_HISTORY_PARA_2" Language="en_US">
+			<Text>When the devilish sects invaded Yue, Han Li fled to the Scattered Star Seas. There he trained for many years, formed his core, and passed through the perils of Heavenvoid Hall. Back in Tiannan he settled in the Luoyun Sect and won his name as a Nascent Soul cultivator; his travels then led to Devilfall Valley, the Great Jin and Kunwu Mountain, and at last to Deity Transformation. He never cared to contend, and always looked first for the way out; but once he struck, he finished the matter. Those who knew him respected his power, and feared his calm still more.</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_UNITS_PAGE_UNIT_LUOYUN_HANLI_CHAPTER_HISTORY_PARA_1" Language="en_US">
+			<Text>Ask a Luoyun disciple about Elder Han, and most cannot say what he looks like. He keeps to his cave and dresses plainly; pass him in a market and you would take him for a common wanderer. Only those who have fought him know how much lies behind that ordinary face, and most of them can no longer speak of it.</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_UNITS_PAGE_UNIT_LUOYUN_DIERYUANYING_CHAPTER_HISTORY_PARA_1" Language="en_US">
+			<Text>To form one Nascent Soul is hard enough; that one man should have two is all but unheard of. By a secret method Han Li condensed a second beside his own and gave it a body, as obedient as his own arm. Both spring from one source: apart, each goes about its task; together, each guards the other's flank. Even should the second be destroyed, while the first remains it can, in time, be formed anew.</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_UNITS_PAGE_UNIT_LUOYUN_YUJIAN_CHAPTER_HISTORY_PARA_1" Language="en_US">
+			<Text>To ride a sword is what every junior disciple longs to learn. At first they wobble and fall, and bruises are common; once mind and blade agree, ravine and forest become a level road. Patrols, messages and the guarding of herbs fall to them, and that too is training.</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_UNITS_PAGE_UNIT_LUOYUN_TIHUN_CHAPTER_HISTORY_PARA_1" Language="en_US">
+			<Text>The Soul-Wail Beast resembles a small ape, idle and fond of sleep, with nothing fierce about it. Yet it is the natural bane of ghosts and feeds upon souls; at the first scent of malice it is wide awake. With this beast beside him, Han Li was spared much trouble on dangerous roads.</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_UNITS_PAGE_UNIT_LUOYUN_QIANLANG_CHAPTER_HISTORY_PARA_1" Language="en_US">
+			<Text>Lü Luo is a Nascent Soul elder of the Luoyun Sect, and after Han Li formed his own Nascent Soul there the two addressed each other as brothers. Those who practise the Thousand-Wave Art move like the tide: strike once, withdraw, never linger. Onlookers see a gleam of water, and then a figure already miles away.</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_UNITS_PAGE_UNIT_LUOYUN_SHIJIN_CHAPTER_HISTORY_PARA_1" Language="en_US">
+			<Text>Gold-Devouring Beetles are listed among the world's rare insects. They feast on metal, and an ordinary artifact that falls among them is soon only scraps. Their shells resist water and fire, but they are very hard to raise, costing years and medicine. Han Li fed them long on spirit herbs, and seldom releases them before the critical moment.</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_UNITS_PAGE_UNIT_LUOYUN_KUILEI_CHAPTER_HISTORY_PARA_1" Language="en_US">
+			<Text>Dayan the Divine Lord was famed in his day for the art of puppets, and his Dayan Art, which trains the divine sense, is the root of commanding them. A puppet has no flesh, knows no fatigue and fears no death; a thread of will is enough to drive it. Sent against walls and formations, it spares both the lives of disciples and the purse of the sect.</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_UNITS_PAGE_UNIT_LUOYUN_LINGZHOU_CHAPTER_HISTORY_PARA_1" Language="en_US">
+			<Text>The Divine Wind Skiff is a flying artifact shaped like a boat, swift as the breeze once set in motion. The Luoyun Sect uses it to cross the seas; voyages that once took months now take days. Lonely isles and strange continents may hold spirit herbs or the ruins of ancient cultivators, and all are worth a look.</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_DISTRICTS_PAGE_DISTRICT_LUOYUN_DONGFU_CHAPTER_HISTORY_PARA_1" Language="en_US">
+			<Text>A cultivator choosing a home looks first for a spirit vein, then for quiet. Find a mountain wall rich in qi, cut a few stone rooms, lay the wards, and there is a cave abode: a still room for meditation, a chamber for pills, a herb garden before the door. Its quality often sets the pace of one's progress, so even fellow disciples quietly compete for a good one.</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_IMPROVEMENTS_PAGE_IMPROVEMENT_LUOYUN_YAOYUAN_CHAPTER_HISTORY_PARA_1" Language="en_US">
+			<Text>The older a spirit herb, the stronger its power, but who can wait a hundred years? In most sects one generation plants the garden and another harvests it. With the Heaven-Holding Vial, a single night did the work of years, and his herb garden became the foundation of all Han Li had. It was a grave secret, and he spoke of it to no one.</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_LUOYUN_LINGYAN_CHAPTER_HISTORY_PARA_1" Language="en_US">
+			<Text>Where the qi of heaven and earth gathers is called a spirit eye; that one should take the form of a tree is rarer still. Such a tree grows on Yunmeng Mountain, wreathed in qi all the year, and everything near it flourishes. The sect holds it as its foundation, guards it with many wards, and lets no common disciple approach without cause.</Text>
+		</Replace>
+		<Replace Tag="LOC_DIPLO_FIRST_MEET_LEADER_HANLI_ANY" Language="en_US">
+			<Text>I am Han Li, a mere cultivator of the Luoyun Sect. If you have no other business, fellow Daoist, I shall take my leave.</Text>
+		</Replace>
+		<Replace Tag="LOC_DIPLO_GREETING_LEADER_HANLI_ANY" Language="en_US">
+			<Text>Ah, it is you, fellow Daoist. What brings you here, may I ask?</Text>
+		</Replace>
+		<Replace Tag="LOC_DIPLO_DECLARE_WAR_FROM_HUMAN_LEADER_HANLI_ANY" Language="en_US">
+			<Text>I do not believe I ever gave you offence. But if you insist, fellow Daoist, then forgive me for what follows.</Text>
+		</Replace>
+		<Replace Tag="LOC_DIPLO_DECLARE_WAR_FROM_AI_LEADER_HANLI_ANY" Language="en_US">
+			<Text>I have never cared to raise my hand against others. But some matters, left too long, become dangers. After you, fellow Daoist.</Text>
+		</Replace>
+		<Replace Tag="LOC_DIPLO_DEFEAT_FROM_AI_LEADER_HANLI_ANY" Language="en_US">
+			<Text>Well done, fellow Daoist; I cannot call this loss unjust. But the road is long, and I never keep only one way out.</Text>
+		</Replace>
+		<Replace Tag="LOC_DIPLO_KUDO_EXIT_LEADER_HANLI_ANY" Language="en_US">
+			<Text>You do not seek trouble, fellow Daoist; in that we are alike. Very good. Let each of us cultivate in peace.</Text>
+		</Replace>
+		<Replace Tag="LOC_DIPLO_WARNING_EXIT_LEADER_HANLI_ANY" Language="en_US">
+			<Text>You have marched on many of late, fellow Daoist, and draw much notice. I am a timid man and must take precautions. Please do not mind it.</Text>
+		</Replace>
+		<Replace Tag="LOC_AGENDA_HANLI_CANGZHUO_NAME" Language="en_US">
+			<Text>Hidden Edge</Text>
+		</Replace>
+		<Replace Tag="LOC_AGENDA_HANLI_CANGZHUO_DESCRIPTION" Language="en_US">
+			<Text>Keep the blade sheathed and cultivate in peace.[NEWLINE]Likes neighbours who leave him alone; dislikes civilizations that declare war on everyone.</Text>
+		</Replace>
+		<Replace Tag="LOC_LUOYUN_JIYUAN_TITLE" Language="en_US">
+			<Text>Fated Chance</Text>
+		</Replace>
+		<Replace Tag="LOC_LUOYUN_JIYUAN_EUREKA" Language="en_US">
+			<Text>A cave in the wilds, half a scroll of broken slips. Fellow Daoist, this was meant for you. You gain a Eureka.</Text>
+		</Replace>
+		<Replace Tag="LOC_LUOYUN_JIYUAN_INSPIRATION" Language="en_US">
+			<Text>A few lines left upon the rock by one long gone, and something becomes clear. You gain an Inspiration.</Text>
+		</Replace>
+		<Replace Tag="LOC_LUOYUN_JIYUAN_GOLD" Language="en_US">
+			<Text>A storage pouch lies in the corner, its wards long faded; its owner will not be back. You gain {1_Amount} [ICON_Gold] Gold.</Text>
+		</Replace>
+		<Replace Tag="LOC_LUOYUN_JIYUAN_FAITH" Language="en_US">
+			<Text>A thread of spirit vein still lingers here; a moment's stillness, and the mind is clear. You gain {1_Amount} [ICON_Faith] Faith.</Text>
+		</Replace>
+		<Replace Tag="LOC_LUOYUN_JIYUAN_RELIC" Language="en_US">
+			<Text>A faint glow beneath the dust: a treasure of the ancient cultivators. You gain a Relic.</Text>
+		</Replace>
+		<Replace Tag="LOC_LUOYUN_BREAKTHROUGH_1" Language="en_US">
+			<Text>The foundation is laid and the path opens. Han Li reaches Foundation Establishment and gains Artifact Flight. His realm bonus is now +1 [ICON_Strength] Combat Strength.</Text>
+		</Replace>
+		<Replace Tag="LOC_LUOYUN_BREAKTHROUGH_2" Language="en_US">
+			<Text>A single core is formed, and all is changed. Han Li reaches Core Formation and gains the Wind-Thunder Wings. His realm bonus is now +2 [ICON_Strength] Combat Strength.</Text>
+		</Replace>
+		<Replace Tag="LOC_LUOYUN_BREAKTHROUGH_3" Language="en_US">
+			<Text>The core breaks, the soul is born, and the sky itself changes colour. Han Li reaches Nascent Soul and gains Divine Sense and Crushing Presence. His realm bonus is now +3 [ICON_Strength] Combat Strength.</Text>
+		</Replace>
+		<Replace Tag="LOC_LUOYUN_BREAKTHROUGH_4" Language="en_US">
+			<Text>His spirit joins with heaven, and the summit of this realm is near. Han Li reaches Deity Transformation and brings forth the Second Nascent Soul, which appears beside him. His realm bonus is now +4 [ICON_Strength] Combat Strength.</Text>
+		</Replace>
+		<Replace Tag="LOC_LUOYUN_HANLI_ESCAPE_1" Language="en_US">
+			<Text>While the hills remain, all is not lost. Han Li slips away with the Gauze-Smoke Step and is back in the Capital with only 1 HP. He needs rest.</Text>
+		</Replace>
+		<Replace Tag="LOC_LUOYUN_HANLI_ESCAPE_2" Language="en_US">
+			<Text>A flash of wind and thunder, and he is gone. Han Li returns to the Capital on the Wind-Thunder Wings with 50 HP.</Text>
+		</Replace>
+		<Replace Tag="LOC_LUOYUN_DIERYUANYING_REFORM" Language="en_US">
+			<Text>Scattered, then gathered; the spark was never lost. The Second Nascent Soul has re-formed in the Capital at full health.</Text>
+		</Replace>
+	</LocalizedText>
+</GameData>
