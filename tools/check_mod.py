@@ -71,6 +71,8 @@ for f in sorted(set(listed + used)):
         errors.append(f"modinfo 引用的文件不存在：{f}" + ("（跑 python tools/sync_art.py）" if f.endswith(".dds") else ""))
 errors += [f"用到了但没列进 <Files>：{f}" for f in sorted(set(used) - set(listed))]
 errors += [f"<Files> 里重复：{f}" for f in sorted({f for f in listed if listed.count(f) > 1})]
+ingame = [f.text.strip() for act in info.find("InGameActions").iter("UpdateDatabase") for f in act.iter("File")]
+errors += [f"游戏内重复载入：{f}" for f in sorted({f for f in ingame if ingame.count(f) > 1})]
 ondisk = [p.relative_to(MOD).as_posix() for p in MOD.rglob("*") if p.suffix in (".sql", ".xml", ".lua", ".dds")]
 warnings += [f"磁盘上有、modinfo 没列：{f}" for f in sorted(set(ondisk) - set(listed))]
 

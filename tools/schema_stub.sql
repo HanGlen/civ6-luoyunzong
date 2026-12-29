@@ -301,6 +301,7 @@ CREATE TABLE Improvements (
 	Icon NOT NULL,
 	TraitType REFERENCES Traits(TraitType),
 	Housing DEFAULT 0,
+	OnePerCity DEFAULT 0,
 	Domain DEFAULT 'DOMAIN_LAND',
 	PrereqTech,
 	PrereqCivic,

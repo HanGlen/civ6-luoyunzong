@@ -44,7 +44,7 @@
 			<Text>药园</Text>
 		</Replace>
 		<Replace Tag="LOC_IMPROVEMENT_LUOYUN_YAOYUAN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>辟地三分，种药百年。守得云开，自有灵香。[NEWLINE][ICON_BULLET]食物+1，信仰+1。[NEWLINE][ICON_BULLET]每相邻一个药园或种植园：信仰+1。[NEWLINE][ICON_BULLET]与洞府相邻：科技+1。[NEWLINE][ICON_BULLET]建于平原、草原及其丘陵。</Text>
+			<Text>辟地三分，种药百年。守得云开，自有灵香。[NEWLINE][ICON_BULLET]每座城市限建一座。[NEWLINE][ICON_BULLET]食物+1，信仰+1。[NEWLINE][ICON_BULLET]每相邻一个药园或种植园：信仰+1。[NEWLINE][ICON_BULLET]与洞府相邻：科技+1。[NEWLINE][ICON_BULLET]建于平原、草原及其丘陵。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_HANLI_NAME" Language="zh_Hans_CN">
 			<Text>韩立</Text>

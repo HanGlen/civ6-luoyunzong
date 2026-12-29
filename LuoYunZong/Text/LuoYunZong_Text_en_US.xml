@@ -44,7 +44,7 @@
 			<Text>Spirit Herb Garden</Text>
 		</Replace>
 		<Replace Tag="LOC_IMPROVEMENT_LUOYUN_YAOYUAN_DESCRIPTION" Language="en_US">
-			<Text>A small plot, a hundred years of tending. Wait out the clouds, and the fragrance comes.[NEWLINE]Builders can construct it from the Ancient Era on Plains, Grassland and their Hills.[NEWLINE]+1 [ICON_Food] Food and +1 [ICON_Faith] Faith. +1 [ICON_Faith] Faith for each adjacent Spirit Herb Garden or Plantation; +1 [ICON_Science] Science if adjacent to a Cave Abode.</Text>
+			<Text>A small plot, a hundred years of tending. Wait out the clouds, and the fragrance comes.[NEWLINE]Builders can construct it from the Ancient Era on Plains, Grassland and their Hills. One per city.[NEWLINE]+1 [ICON_Food] Food and +1 [ICON_Faith] Faith. +1 [ICON_Faith] Faith for each adjacent Spirit Herb Garden or Plantation; +1 [ICON_Science] Science if adjacent to a Cave Abode.</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_HANLI_NAME" Language="en_US">
 			<Text>Han Li</Text>

@@ -216,13 +216,14 @@
 			<File priority="3">Data/LYZ_Units.sql</File>
 			<File priority="2">Data/LYZ_HanLi.sql</File>
 		</UpdateDatabase>
-		<!-- 总督分三份，错一份不连累别的 -->
+		<UpdateDatabase id="LYZ_IG_Data_Yaoyuan" criteria="LYZ_Expansion2">
+			<Properties><LoadOrder>201</LoadOrder></Properties>
+			<File>Data/LYZ_Yaoyuan.sql</File>
+		</UpdateDatabase>
+		<!-- 总督分几份，错一份不连累别的 -->
 		<UpdateDatabase id="LYZ_IG_Data_Governor" criteria="LYZ_Expansion2">
 			<Properties><LoadOrder>202</LoadOrder></Properties>
 			<File>Data/LYZ_Governor.sql</File>
-		<File>Data/LYZ_Governor_Title.sql</File>
-		<File>Data/LYZ_Governor_Units.sql</File>
-		<File>Data/LYZ_Governor_Buildings.sql</File>
 		</UpdateDatabase>
 		<UpdateDatabase id="LYZ_IG_Data_Governor_Title" criteria="LYZ_Expansion2">
 			<Properties><LoadOrder>203</LoadOrder></Properties>
@@ -455,6 +456,7 @@
 		<File>Data/LYZ_Governor_Units.sql</File>
 		<File>Data/LYZ_Governor_Buildings.sql</File>
 		<File>Data/LYZ_Moments.sql</File>
+		<File>Data/LYZ_Yaoyuan.sql</File>
 		<File>Data/LYZ_Icons.xml</File>
 		<File>Data/LYZ_Icons.sql</File>
 		<File>Text/LuoYunZong_Text_zh_Hans.xml</File>
