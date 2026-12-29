@@ -1,0 +1,49 @@
+[Title]
+Luoyun Sect - Han Li (A Record of a Mortal's Journey to Immortality)
+
+[Description] Copy everything below this line
+[h1]Luoyun Sect - Han Li[/h1]
+Ordinary talent, endless caution, and one long road to immortality.
+A new civilization, the Luoyun Sect, led by Han Li from the Chinese xianxia series A Record of a Mortal's Journey to Immortality. [b]Requires the Gathering Storm DLC.[/b]
+
+[h2]Civilization: All May Enter[/h2]
+[list]
+[*]Each city gains +1 Population when it completes its first specialty district
+[*]Spirit-Eye Tree in the Capital: its City Center tile gains +1 Science, Culture, Food and Faith, and +1 more of each in every new era
+[*]Fated Chance: clearing a Barbarian Outpost or entering a Tribal Village grants one extra random reward
+[*]Spies are never killed or captured; if they fail, they return to the Capital
+[/list]
+
+[h2]Leader: Heaven-Holding Vial[/h2]
+[list]
+[*]Plantations, Spirit Herb Gardens and Lumber Mills: +1 Science, +1 Culture
+[*]Farms: +0.5 Science, +0.5 Culture
+[*]Killing an enemy unit grants Gold equal to 30% of its Combat Strength
+[/list]
+
+[h2]Han Li takes the field[/h2]
+[list]
+[*]Start the game with Han Li and Quhun. Han Li cannot die; when defeated he escapes to the Capital
+[*]He grows with the eras: he ignores terrain, then teleports, then weakens nearby enemies, and finally splits off a Second Nascent Soul
+[/list]
+
+[h2]Governor: Nangong Wan[/h2]
+Stationed in one city, she benefits them all. Buy units and buildings with Faith, and found new cities with extra territory and a free Builder.
+
+[h2]Cave Abode and Spirit Herb Garden[/h2]
+[list]
+[*]Cave Abode: replaces the Holy Site at half the cost, +2 Housing, +2 Faith from each adjacent Mountain
+[*]Spirit Herb Garden: +1 Food, +1 Faith, and better next to Cave Abodes and Plantations
+[/list]
+
+[h2]Unique units and characters[/h2]
+Sword-Riding Disciple, Soul-Wail Beast, Thousand-Wave Cultivator, Gold-Devouring Beetles, Dayan Puppet and Divine Wind Skiff, joined by Mu Peiling, Xin Ruyin and Lü Luo.
+
+[h2]Notes[/h2]
+[list]
+[*]No drawbacks. Made for single-player games where you want a small, steady edge
+[*]For every civilization, the first unique unit, building, district or improvement now gives 1 Era Score instead of 4
+[*]Multiplayer has not been tested
+[*]A free fan mod, not affiliated with the original work or its publishers
+[/list]
+Found a problem? Leave a comment with the turn number and what you were doing.
