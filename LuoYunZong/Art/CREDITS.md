@@ -15,7 +15,7 @@ Icons made by Lorc and Delapouite. Available on https://game-icons.net
 | 南宫婉 | [moon](https://game-icons.net/1x1/lorc/moon.html) | Lorc |
 | 韩立（单位） | [angel-wings](https://game-icons.net/1x1/lorc/angel-wings.html) | Lorc |
 | 第二元婴 | [shadow-follower](https://game-icons.net/1x1/lorc/shadow-follower.html) | Lorc |
-| 御剑弟子 | [winged-sword](https://game-icons.net/1x1/lorc/winged-sword.html) | Lorc |
+| 曲魂 | [machete](https://game-icons.net/1x1/lorc/machete.html) | Lorc |
 | 啼魂兽 | [gorilla](https://game-icons.net/1x1/delapouite/gorilla.html) | Delapouite |
 | 千浪修士 | [big-wave](https://game-icons.net/1x1/lorc/big-wave.html) | Lorc |
 | 噬金虫 | [gold-scarab](https://game-icons.net/1x1/lorc/gold-scarab.html) | Lorc |

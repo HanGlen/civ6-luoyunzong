@@ -19,7 +19,7 @@ UNIT = [22, 32, 38, 50, 64, 80, 95, 200, 256]
 PORTRAIT = [38, 50, 70, 95, 200, 256]
 PLACE = [32, 38, 50, 64, 80, 128, 256]
 UNITS = {
-    "韩立单位": "HANLI", "第二元婴": "DIERYUANYING", "御剑弟子": "YUJIAN", "啼魂兽": "TIHUN",
+    "韩立单位": "HANLI", "第二元婴": "DIERYUANYING", "曲魂": "QUHUN", "啼魂兽": "TIHUN",
     "千浪修士": "QIANLANG", "噬金虫": "SHIJIN", "大衍傀儡": "KUILEI", "神风舟": "LINGZHOU",
 }
 PLACES = {
@@ -200,12 +200,18 @@ class Maker:
             self.write(body, "GOVERNOR_LUOYUN_NANGONGWAN_PORTRAIT_512")
 
         full = find(self.src, "韩立立绘")
+        back, load = find(self.src, "韩立背景"), find(self.src, "韩立加载背景")
+        back, load = back or load, load or back
         if full:
             if not is_cutout(full):
                 self.warn.append("韩立立绘 不是透明底，游戏里会带着一块方形背景")
             full = trim(full)
             self.write(contain(full, 1024, 1024, bottom=True), "LEADER_HANLI_NEUTRAL_1024")
             self.write(contain(full, 1920, 1080, bottom=True), "LEADER_HANLI_LOADING_FOREGROUND")
+        elif back:  # 人物已经画在背景里，前景用全透明图占位
+            self.write(Image.new("RGBA", (1024, 1024)), "LEADER_HANLI_NEUTRAL_1024")
+            self.write(Image.new("RGBA", (1920, 1080)), "LEADER_HANLI_LOADING_FOREGROUND")
+            self.warn.append("没放韩立立绘，前景是透明图，只显示背景图里的人物")
         else:
             self.missing.append("韩立立绘")
         head = find(self.src, "韩立头像")
@@ -213,14 +219,11 @@ class Maker:
             self.sizes(tile(head, "circle", 0.08), "ICON_LEADER_HANLI", [32, 45, 48, 50, 55, 64, 80, 256])
         else:
             self.missing.append("韩立头像")
-        back = find(self.src, "韩立背景")
-        load = find(self.src, "韩立加载背景") or back
         if back:
             self.write(cover(back, 1920, 1080), "LEADER_HANLI_BACKGROUND")
+            self.write(cover(load, 1920, 1080), "LEADER_HANLI_LOADING_BACKGROUND")
         else:
             self.missing.append("韩立背景")
-        if load:
-            self.write(cover(load, 1920, 1080), "LEADER_HANLI_LOADING_BACKGROUND")
 
 
 def preview(art, path):
