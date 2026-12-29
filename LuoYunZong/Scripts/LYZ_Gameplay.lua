@@ -5,6 +5,7 @@ local CIV, LEADER = "CIVILIZATION_LUOYUN", "LEADER_HANLI"
 local U_HANLI, U_QUHUN, U_SECOND = "UNIT_LUOYUN_HANLI", "UNIT_LUOYUN_QUHUN", "UNIT_LUOYUN_DIERYUANYING"
 local U_TIHUN, U_QIANLANG, U_LINGZHOU = "UNIT_LUOYUN_TIHUN", "UNIT_LUOYUN_QIANLANG", "UNIT_LUOYUN_LINGZHOU"
 local B_LINGYAN, B_SHRINE, D_DONGFU = "BUILDING_LUOYUN_LINGYAN", "BUILDING_SHRINE", "DISTRICT_LUOYUN_DONGFU"
+local U_BUILDER, U_ENGINEER, U_SPY = "UNIT_BUILDER", "UNIT_MILITARY_ENGINEER", "UNIT_SPY"
 local GOVERNOR, GOV_PROMO = "GOVERNOR_LUOYUN_NANGONGWAN", "GOVERNOR_PROMOTION_LUOYUN_NGW_"
 local AB, PROMO = "ABILITY_LUOYUN_", "PROMOTION_LUOYUN_HANLI_"
 
@@ -201,31 +202,49 @@ local function EachUnit(pid, fn)
 	local ok, err = pcall(function() for _, unit in units:Members() do fn(unit) end end)
 	if not ok then LogOnce("遍历单位出错：" .. tostring(err)) end
 end
-local function FindUnit(pid, unitType, exceptID, x, y)
+local function FindUnit(pid, unitType, exceptID)
 	local found
 	EachUnit(pid, function(unit)
-		if not found and unit:GetID() ~= exceptID and UnitType(unit) == unitType and IsLiving(unit)
-			and (x == nil or (unit:GetX() == x and unit:GetY() == y)) then
+		if not found and unit:GetID() ~= exceptID and UnitType(unit) == unitType and IsLiving(unit) then
 			found = unit
 		end
 	end)
 	return found
 end
-local function CreateUnit(pid, unitType, x, y)
+-- exact：就放在 (x,y)，不找旁边的空格
+local function CreateUnit(pid, unitType, x, y, exact)
 	local row = Row("Units", unitType)
 	if not row then LogOnce("数据库里没有 " .. unitType); return nil end
-	local plot = FindSpawnPlot(pid, x, y)
+	local plot = exact and S(Map, "GetPlot", x, y) or FindSpawnPlot(pid, x, y)
 	if not plot then return nil end
 	local px, py = plot:GetX(), plot:GetY()
+	local before = {}
+	EachUnit(pid, function(unit) before[unit:GetID()] = true end)
+	local function Newcomer()
+		local found
+		EachUnit(pid, function(unit)
+			if not before[unit:GetID()] and UnitType(unit) == unitType and IsLiving(unit) then found = unit end
+		end)
+		return found
+	end
 	local unit = S(UnitManager, "InitUnit", pid, unitType, px, py)
-	-- InitUnit 可能不返回单位对象，先在原地找，确定没生成才换另一个接口，免得生成两个
-	if not Method(unit, "GetID") then unit = FindUnit(pid, unitType, nil, px, py) end
+	-- InitUnit 可能不返回单位对象，先找新冒出来的，确定没生成才换另一个接口，免得生成两个
+	if not Method(unit, "GetID") then unit = Newcomer() end
 	if not unit then
 		M(M(Player(pid), "GetUnits"), "Create", row.Index, px, py)
-		unit = FindUnit(pid, unitType, nil, px, py)
+		unit = Newcomer()
 	end
 	if not unit then Log("生成单位失败：" .. unitType) end
 	return unit
+end
+local function RemoveUnit(pid, unit)
+	local id = unit:GetID()
+	S(UnitManager, "Kill", unit, false)
+	unit = GetUnit(pid, id)
+	if IsLiving(unit) then M(M(Player(pid), "GetUnits"), "Destroy", unit) end
+	local gone = not IsLiving(GetUnit(pid, id))
+	if not gone then Log("删不掉单位 " .. pid .. ":" .. id) end
+	return gone
 end
 
 -- 把能力调到指定层数，重复调用不会叠加
@@ -239,9 +258,10 @@ local function SetAbility(unit, ability, want)
 	local propKey = "LYZ_" .. ability
 	if not ok or type(now) ~= "number" then now = M(unit, "GetProperty", propKey) or 0 end
 	if now ~= want then
-		local _, done = M(abilities, "ChangeAbilityCount", ability, want - now)
-		if done then M(unit, "SetProperty", propKey, want) end
+		M(abilities, "ChangeAbilityCount", ability, want - now)
 	end
+	-- LYZ_HanLi.sql 按 LYZ_ABILITY_LUOYUN_JINGJIE / _SHILIAN 这两个属性加战斗力，所以改层数失败也要写
+	if M(unit, "GetProperty", propKey) ~= want then M(unit, "SetProperty", propKey, want) end
 end
 
 local baseTiers
@@ -270,6 +290,53 @@ local function NoteMelee(pid, unitType)
 	return false
 end
 
+-- 阵亡事件触发时单位多半已经没了，所以平时记下每个单位的类型和位置（每次移动只写一条）
+local unitCache = {}
+local function CacheKey(pid, unitID) return pid .. ":" .. unitID end
+local function CacheUnit(pid, unitID, unit, x, y)
+	local key = CacheKey(pid, unitID)
+	local entry = unitCache[key] or {}
+	unit = unit or (entry.type == nil and GetUnit(pid, unitID)) or nil
+	if unit then entry.type = UnitType(unit) or entry.type end
+	entry.x = x or (unit and M(unit, "GetX")) or entry.x
+	entry.y = y or (unit and M(unit, "GetY")) or entry.y
+	unitCache[key] = entry
+	return entry
+end
+local cacheReady = false
+local function BuildCache()
+	if cacheReady then return end
+	cacheReady = true -- 每次载入只扫一次全部单位
+	for pid = 0, MAX_PLAYER_ID + 1 do -- 63 是蛮族
+		if Player(pid) and M(Player(pid), "IsAlive") ~= false then
+			EachUnit(pid, function(unit) CacheUnit(pid, unit:GetID(), unit) end)
+		end
+	end
+end
+
+-- 返回：晋升列表（逗号分隔，读不到是 nil）、经验
+local function ReadExperience(unit, wanted)
+	local exp = M(unit, "GetExperience")
+	if not exp then return nil, nil end
+	local names, readable = {}, true
+	Each("UnitPromotions", function(row)
+		if wanted(row) then
+			local has, ok = M(exp, "HasPromotion", row.Index)
+			if not ok then readable = false elseif has then names[#names + 1] = row.UnitPromotionType end
+		end
+	end)
+	return readable and table.concat(names, ",") or nil, (M(exp, "GetExperiencePoints"))
+end
+local function WriteExperience(unit, promos, xp)
+	local exp = M(unit, "GetExperience")
+	for name in string.gmatch(promos or "", "[^,]+") do
+		local row = Row("UnitPromotions", name)
+		if row and M(exp, "HasPromotion", row.Index) ~= true then M(exp, "SetPromotion", row.Index) end
+	end
+	local missing = (xp or 0) - (M(exp, "GetExperiencePoints") or 0)
+	if missing > 0 then M(exp, "ChangeExperience", missing) end
+end
+
 ---------------------------------------------------------------- 韩立
 local HANLI_BY_TIER = {
 	{ "LUOYANBU", 0 }, { "YUQI", 1 }, { "FENGLEICHI", 2 }, { "SHENSHI", 3 }, { "WEIYA", 3 },
@@ -292,30 +359,12 @@ local function SyncHanli(pid, unit)
 end
 
 local function BackupHanli(pid, unit)
-	local exp = M(unit, "GetExperience")
-	if not exp then return end
-	local xp = M(exp, "GetExperiencePoints")
+	local promos, xp = ReadExperience(unit, function(row) return string.find(row.UnitPromotionType, PROMO, 1, true) == 1 end)
 	if xp then Set(pid, "HANLI_XP", xp) end
-	local names, readable = {}, true
-	Each("UnitPromotions", function(row)
-		if string.find(row.UnitPromotionType, PROMO, 1, true) == 1 then
-			local has, ok = M(exp, "HasPromotion", row.Index)
-			if not ok then readable = false elseif has then names[#names + 1] = row.UnitPromotionType end
-		end
-	end)
 	-- 晋升只增不减；读到空的多半是单位已经失效，不拿它覆盖备份
-	if readable and #names > 0 then Set(pid, "HANLI_PROMOS", table.concat(names, ",")) end
+	if promos and promos ~= "" then Set(pid, "HANLI_PROMOS", promos) end
 	Set(pid, "HANLI_X", unit:GetX())
 	Set(pid, "HANLI_Y", unit:GetY())
-end
-local function RestoreHanli(pid, unit)
-	local exp = M(unit, "GetExperience")
-	for name in string.gmatch(Get(pid, "HANLI_PROMOS") or "", "[^,]+") do
-		local row = Row("UnitPromotions", name)
-		if row and M(exp, "HasPromotion", row.Index) ~= true then M(exp, "SetPromotion", row.Index) end
-	end
-	local missing = (Get(pid, "HANLI_XP") or 0) - (M(exp, "GetExperiencePoints") or 0)
-	if missing > 0 then M(exp, "ChangeExperience", missing) end
 end
 
 local function SpawnHanliAt(pid, x, y)
@@ -332,7 +381,7 @@ local function ReviveHanli(pid)
 	if not home then return nil end -- 一座城都没有：下次建城或下回合再试
 	local unit = SpawnHanliAt(pid, home:GetX(), home:GetY())
 	if not unit then return nil end
-	RestoreHanli(pid, unit)
+	WriteExperience(unit, Get(pid, "HANLI_PROMOS"), Get(pid, "HANLI_XP"))
 	local early = Tier(pid) < JIEDAN_TIER
 	M(unit, "SetDamage", (M(unit, "GetMaxDamage") or 100) - (early and 1 or 50))
 	Notify(pid, "LOC_" .. U_HANLI .. "_NAME", "LOC_LUOYUN_HANLI_ESCAPE_" .. (early and 1 or 2), unit:GetX(), unit:GetY())
@@ -409,6 +458,269 @@ local function SyncDangzai(pid)
 	local quhun = not DeathTurn(pid, QUHUN) and FindCompanion(pid, QUHUN) or nil
 	local near = quhun and Distance(hanli:GetX(), hanli:GetY(), quhun:GetX(), quhun:GetY()) == 1
 	SetAbility(hanli, AB .. "QUHUN_DANGZAI", near and 1 or 0)
+end
+
+---------------------------------------------------------------- 同门：慕沛灵、辛如音
+-- 玩家得到的第一个 from 换成 unitType；建造次数用完后原地留下 stay（只能维修）；丢了就在首都重新出现。
+-- 玩家属性：_SPAWNED 换过了；_ID 当前单位；_FORM 1 是留守版；_CHARGES 最后知道的次数；_GONE 1 是玩家自己删的
+local FRIENDS = {
+	{ key = "MUPEILING", from = U_BUILDER, unitType = "UNIT_LUOYUN_MUPEILING", stay = "UNIT_LUOYUN_MUPEILING_LIUSHOU" },
+	{ key = "XINRUYIN", from = U_ENGINEER, unitType = "UNIT_LUOYUN_XINRUYIN", stay = "UNIT_LUOYUN_XINRUYIN_LIUSHOU" },
+}
+local function SetCharges(unit, want)
+	for _, name in ipairs({ "ChangeBuildCharges", "ChangeActionCharges" }) do
+		local now = M(unit, "GetBuildCharges")
+		if type(now) ~= "number" or now == want then return end
+		local _, done = M(unit, name, want - now)
+		-- 这个接口改的不是建造次数：改回去，再试下一个
+		if done and M(unit, "GetBuildCharges") == now then M(unit, name, now - want) end
+	end
+	if M(unit, "GetBuildCharges") ~= want then LogOnce("建造次数改不动") end
+end
+local function TrackFriend(pid, friend, unit, isStay)
+	Set(pid, friend.key .. "_SPAWNED", 1)
+	Set(pid, friend.key .. "_ID", unit:GetID())
+	Set(pid, friend.key .. "_FORM", isStay and 1 or 0)
+	Set(pid, friend.key .. "_GONE", 0)
+	if not isStay then
+		local charges = M(unit, "GetBuildCharges")
+		if type(charges) == "number" then Set(pid, friend.key .. "_CHARGES", charges) end
+	end
+end
+local function SwapFirst(pid, unit, unitType)
+	for _, friend in ipairs(FRIENDS) do
+		if unitType == friend.from and not Get(pid, friend.key .. "_SPAWNED") and Row("Units", friend.unitType) and IsLiving(unit) then
+			local x, y = unit:GetX(), unit:GetY()
+			local moves, charges = M(unit, "GetMovesRemaining"), M(unit, "GetBuildCharges")
+			Set(pid, friend.key .. "_SPAWNED", 1) -- 先占住，生成时的事件不会再换一次
+			local new = CreateUnit(pid, friend.unitType, x, y, true)
+			if not new then Set(pid, friend.key .. "_SPAWNED", nil); return end
+			RemoveUnit(pid, unit)
+			if new:GetX() ~= x or new:GetY() ~= y then S(UnitManager, "PlaceUnit", new, x, y) end
+			local movesNow = M(new, "GetMovesRemaining")
+			if moves and movesNow and moves ~= movesNow then M(new, "ChangeMovesRemaining", moves - movesNow) end
+			if type(charges) == "number" then
+				-- 政策、奇观给建造者加的次数照样算上，再加上她自己多的那几次
+				local extra = (Row("Units", friend.unitType).BuildCharges or 0) - (Row("Units", friend.from).BuildCharges or 0)
+				local want = charges + math.max(0, extra)
+				if (M(new, "GetBuildCharges") or want) < want then SetCharges(new, want) end
+			end
+			TrackFriend(pid, friend, new, false)
+			return
+		end
+	end
+end
+local function FriendOfType(unitType)
+	for _, friend in ipairs(FRIENDS) do
+		if unitType == friend.unitType or unitType == friend.stay then return friend end
+	end
+end
+local function FriendOfID(pid, unitID)
+	for _, friend in ipairs(FRIENDS) do
+		if Get(pid, friend.key .. "_ID") == unitID and unitID ~= -1 then return friend end
+	end
+end
+-- 别人手里的这两个人一律拿掉
+local function RemoveForeignCopies(friend, ownerPid)
+	for pid = 0, MAX_PLAYER_ID + 1 do
+		if pid ~= ownerPid and Player(pid) and M(Player(pid), "IsAlive") ~= false then
+			for _, unitType in ipairs({ friend.unitType, friend.stay }) do
+				local copy = FindUnit(pid, unitType)
+				if copy then RemoveUnit(pid, copy) end
+			end
+		end
+	end
+end
+-- 在场就更新记录；不在就按原因处理：自己删的不管，次数用完原地留守，其余在首都重新出现
+local function EnsureFriend(pid, friend)
+	if not Get(pid, friend.key .. "_SPAWNED") then return end
+	local key, oldID = friend.key, Get(pid, friend.key .. "_ID") or -1
+	local isStay = Get(pid, key .. "_FORM") == 1
+	local unit = GetUnit(pid, oldID)
+	if not IsLiving(unit) or FriendOfType(UnitType(unit)) ~= friend then
+		unit = FindUnit(pid, friend.unitType) or FindUnit(pid, friend.stay)
+	end
+	if unit then TrackFriend(pid, friend, unit, UnitType(unit) == friend.stay); return end
+	if Get(pid, key .. "_GONE") == 1 then return end
+
+	local usedUp = not isStay and Get(pid, key .. "_CHARGES") == 0
+	local last, new = unitCache[CacheKey(pid, oldID)], nil
+	if usedUp and last and last.x then
+		new = CreateUnit(pid, friend.stay, last.x, last.y, true)
+	else
+		local home = HomeCity(pid, last and last.x, last and last.y)
+		if not home then return end -- 没有城就等下次
+		RemoveForeignCopies(friend, pid)
+		new = CreateUnit(pid, (isStay or usedUp) and friend.stay or friend.unitType, home:GetX(), home:GetY())
+		local charges = Get(pid, key .. "_CHARGES")
+		if new and not isStay and not usedUp and charges then SetCharges(new, charges) end
+	end
+	if new then TrackFriend(pid, friend, new, isStay or usedUp) end
+end
+local function OnChargesChanged(pid, unitID, charges)
+	if not IsLuoyun(pid) then return end
+	local friend = FriendOfID(pid, unitID)
+	if not friend or type(charges) ~= "number" then return end
+	Set(pid, friend.key .. "_CHARGES", charges)
+	-- 「移除」比「次数变化」先到的情况：这里补上留守版
+	if charges == 0 and not IsLiving(GetUnit(pid, unitID)) then EnsureFriend(pid, friend) end
+end
+local function OnFriendRemoved(pid, friend, unitID)
+	local unit = GetUnit(pid, unitID) -- 次数用完的单位这时还读得到，处于「即将消失」
+	if IsLiving(unit) then return end -- 只是暂时离开地图
+	if unit and M(unit, "GetBuildCharges") == 0 then Set(pid, friend.key .. "_CHARGES", 0) end
+	-- 原因不明（可能是玩家删的，命令事件还没到）就等下回合开始再说
+	if Get(pid, friend.key .. "_FORM") ~= 1 and Get(pid, friend.key .. "_CHARGES") == 0 then EnsureFriend(pid, friend) end
+end
+
+---------------------------------------------------------------- 间谍
+-- 间谍出远门时会暂时离开地图，所以「不在」不等于「没了」，只认 SpyRemoved 事件。
+-- SPIES：在册间谍。SPY_LOST：没了的间谍；被扣押的以后可能赎回来，要靠它认出来，免得一个变两个。
+-- 每行一条：编号|名字|晋升|经验|是否已补回
+local function ReadList(pid, key)
+	local list = {}
+	for line in string.gmatch(Get(pid, key) or "", "[^\n]+") do
+		local id, name, promos, xp, rebuilt = string.match(line, "^(%-?%d+)|([^|]*)|([^|]*)|(%-?[%d%.]+)|(%d)$")
+		if id then
+			list[#list + 1] = { id = tonumber(id), name = name, promos = promos, xp = tonumber(xp), rebuilt = tonumber(rebuilt) }
+		end
+	end
+	return list
+end
+local function WriteList(pid, key, list)
+	local lines = {}
+	for i, e in ipairs(list) do lines[i] = table.concat({ e.id, e.name, e.promos, e.xp, e.rebuilt or 0 }, "|") end
+	Set(pid, key, table.concat(lines, "\n"))
+end
+local function IndexOf(list, id)
+	for i, e in ipairs(list) do if e.id == id then return i end end
+end
+local function DescribeSpy(unit)
+	local class = (Row("Units", U_SPY) or {}).PromotionClass
+	local promos, xp = ReadExperience(unit, function(row) return row.PromotionClass == class end)
+	local name = M(M(unit, "GetExperience"), "GetVeteranName")
+	if name == nil or name == "" then name = M(unit, "GetName") or "" end
+	return { id = unit:GetID(), name = (string.gsub(tostring(name), "[|\n]", " ")), promos = promos or "", xp = xp or 0 }
+end
+local function NoteSpy(pid, unit)
+	local list, entry = ReadList(pid, "SPIES"), DescribeSpy(unit)
+	local at = IndexOf(list, entry.id)
+	list[at or #list + 1] = entry
+	WriteList(pid, "SPIES", list)
+end
+local function ForgetSpy(pid, unitID)
+	local list = ReadList(pid, "SPIES")
+	local at = IndexOf(list, unitID)
+	if at then table.remove(list, at); WriteList(pid, "SPIES", list) end
+end
+local function RebuildSpies(pid)
+	local lost = ReadList(pid, "SPY_LOST")
+	for i, entry in ipairs(lost) do
+		if entry.rebuilt == 0 then
+			local home = HomeCity(pid)
+			if not home then return end
+			-- 先记账再生成：生成时的事件要能认出这是补回来的，不是赎回来的
+			lost[i].rebuilt = 1
+			WriteList(pid, "SPY_LOST", lost)
+			Set(pid, "SPY_BUILDING", 1)
+			local unit = CreateUnit(pid, U_SPY, home:GetX(), home:GetY(), true)
+			Set(pid, "SPY_BUILDING", 0)
+			if not unit then
+				lost[i].rebuilt = 0
+				WriteList(pid, "SPY_LOST", lost)
+				return
+			end
+			WriteExperience(unit, entry.promos, entry.xp)
+			if entry.name ~= "" then M(M(unit, "GetExperience"), "SetVeteranName", Text(entry.name)) end
+			NoteSpy(pid, unit)
+		end
+	end
+end
+-- 地图上出现一个间谍：是在册的、赎回来的，还是新训练的
+local function OnSpySeen(pid, unit)
+	if Get(pid, "SPY_BUILDING") == 1 or not IsLiving(unit) then return end
+	if IndexOf(ReadList(pid, "SPIES"), unit:GetID()) then NoteSpy(pid, unit); return end
+	local lost, seen = ReadList(pid, "SPY_LOST"), DescribeSpy(unit)
+	for i, entry in ipairs(lost) do
+		if entry.id == seen.id or (entry.name ~= "" and entry.name == seen.name and entry.promos == seen.promos) then
+			table.remove(lost, i)
+			WriteList(pid, "SPY_LOST", lost)
+			-- 首都已经有一个补回来的，赎回来的这个就收掉；还没来得及补，就留下它
+			if entry.rebuilt == 1 then RemoveUnit(pid, unit) else NoteSpy(pid, unit) end
+			return
+		end
+	end
+	for i, entry in ipairs(lost) do
+		if entry.rebuilt == 0 then -- 空出来的名额已经被新间谍占了，不再补，免得超过上限
+			table.remove(lost, i)
+			WriteList(pid, "SPY_LOST", lost)
+			break
+		end
+	end
+	NoteSpy(pid, unit)
+end
+-- 被除名的是哪一个：在册、现在不在、最后离开地图的那个
+local spyLeft, spyLeftCount = {}, 0
+local function ResolveLostSpy(pid)
+	if (Get(pid, "SPY_PENDING") or 0) <= 0 then return end
+	local list, pick = ReadList(pid, "SPIES"), nil
+	for i, entry in ipairs(list) do
+		if not IsLiving(GetUnit(pid, entry.id)) then
+			local order = spyLeft[CacheKey(pid, entry.id)] or 0
+			if not pick or order > pick.order then pick = { at = i, order = order } end
+		end
+	end
+	if not pick then return end
+	Set(pid, "SPY_PENDING", Get(pid, "SPY_PENDING") - 1)
+	local entry = table.remove(list, pick.at)
+	WriteList(pid, "SPIES", list)
+	local lost = ReadList(pid, "SPY_LOST")
+	entry.rebuilt = 0
+	lost[#lost + 1] = entry
+	WriteList(pid, "SPY_LOST", lost)
+	RebuildSpies(pid)
+end
+local function OnSpyRemoved(pid, counterSpyPlayer)
+	if not IsLuoyun(pid) then return end
+	if type(counterSpyPlayer) ~= "number" or counterSpyPlayer < 0 or counterSpyPlayer == pid then return end
+	Set(pid, "SPY_PENDING", (Get(pid, "SPY_PENDING") or 0) + 1)
+	ResolveLostSpy(pid)
+end
+local function SyncSpies(pid)
+	EachUnit(pid, function(unit) if UnitType(unit) == U_SPY then OnSpySeen(pid, unit) end end)
+	ResolveLostSpy(pid)
+	Set(pid, "SPY_PENDING", 0) -- 到这时还找不到谁没了，就当没发生，宁可不补也不多给
+	RebuildSpies(pid)
+end
+
+---------------------------------------------------------------- 单位离开、被俘、被删
+local function OnUnitRemoved(pid, unitID)
+	if not IsLuoyun(pid) then return end
+	local friend = FriendOfID(pid, unitID)
+	if friend then OnFriendRemoved(pid, friend, unitID); return end
+	if IndexOf(ReadList(pid, "SPIES"), unitID) then
+		spyLeftCount = spyLeftCount + 1
+		spyLeft[CacheKey(pid, unitID)] = spyLeftCount
+		ResolveLostSpy(pid) -- SpyRemoved 先到、单位后消失的情况
+	end
+end
+local function OnUnitCaptured(newOwner, newID, oldOwner)
+	if not IsLuoyun(oldOwner) or newOwner == oldOwner then return end
+	local unit = GetUnit(newOwner, newID)
+	local friend = FriendOfType(UnitType(unit))
+	if not friend then return end
+	RemoveUnit(newOwner, unit)
+	EnsureFriend(oldOwner, friend)
+end
+local function IsDeleteCommand(command)
+	if command == nil then return false end
+	return IsRow(Row("UnitCommands", "UNITCOMMAND_DELETE"), command) or (UnitCommandTypes and UnitCommandTypes.DELETE == command) or false
+end
+local function OnUnitCommand(pid, unitID, command)
+	if not IsLuoyun(pid) or not IsDeleteCommand(command) then return end
+	local friend = FriendOfID(pid, unitID)
+	if friend then Set(pid, friend.key .. "_GONE", 1) end
+	ForgetSpy(pid, unitID)
 end
 
 ---------------------------------------------------------------- 首个单位有名字
@@ -524,7 +836,10 @@ local function SyncPlayer(pid, city)
 		local unitType = UnitType(unit)
 		NoteMelee(pid, unitType)
 		CheckHero(pid, unit, unitType)
+		SwapFirst(pid, unit, unitType)
 	end)
+	for _, friend in ipairs(FRIENDS) do EnsureFriend(pid, friend) end
+	SyncSpies(pid)
 	local hanli = EnsureHanli(pid)
 	if hanli then SyncHanli(pid, hanli); BackupHanli(pid, hanli) end
 	for _, companion in ipairs(COMPANIONS) do EnsureCompanion(pid, companion) end
@@ -617,30 +932,6 @@ local function OnGoodyHutReward(pid, unitID, rewardType)
 end
 
 ---------------------------------------------------------------- 战斗
--- 阵亡事件触发时单位多半已经没了，所以平时记下每个单位的类型和位置（每次移动只写一条）
-local unitCache = {}
-local function CacheKey(pid, unitID) return pid .. ":" .. unitID end
-local function CacheUnit(pid, unitID, unit, x, y)
-	local key = CacheKey(pid, unitID)
-	local entry = unitCache[key] or {}
-	unit = unit or (entry.type == nil and GetUnit(pid, unitID)) or nil
-	if unit then entry.type = UnitType(unit) or entry.type end
-	entry.x = x or (unit and M(unit, "GetX")) or entry.x
-	entry.y = y or (unit and M(unit, "GetY")) or entry.y
-	unitCache[key] = entry
-	return entry
-end
-local cacheReady = false
-local function BuildCache()
-	if cacheReady then return end
-	cacheReady = true -- 每次载入只扫一次全部单位
-	for pid = 0, MAX_PLAYER_ID + 1 do -- 63 是蛮族
-		if Player(pid) and M(Player(pid), "IsAlive") ~= false then
-			EachUnit(pid, function(unit) CacheUnit(pid, unit:GetID(), unit) end)
-		end
-	end
-end
-
 local function OnCombatOccurred(attacker, attackerUnit, defender, defenderUnit)
 	if #LuoyunPlayers() == 0 then return end
 	for _, side in ipairs({ { attacker, attackerUnit }, { defender, defenderUnit } }) do
@@ -726,8 +1017,21 @@ local function OnUnitAdded(pid, unitID)
 	local unit = GetUnit(pid, unitID)
 	unitCache[CacheKey(pid, unitID)] = nil -- 编号可能被重复使用
 	local entry = CacheUnit(pid, unitID, unit)
-	if not IsLuoyun(pid) or not unit then return end
+	if not unit then return end
+	local friend = FriendOfType(entry.type)
+	if friend then
+		-- 出现在别人手里：收掉，主人那边重新出现
+		local owner = M(unit, "GetOriginalOwner")
+		if IsLuoyun(owner) and owner ~= pid then
+			RemoveUnit(pid, unit)
+			EnsureFriend(owner, friend)
+			return
+		end
+	end
+	if not IsLuoyun(pid) then return end
 	CheckHero(pid, unit, entry.type)
+	SwapFirst(pid, unit, entry.type)
+	if entry.type == U_SPY then OnSpySeen(pid, unit) end
 	if NoteMelee(pid, entry.type) then
 		local hanli = FindHanli(pid)
 		if hanli then SyncBaseStrength(pid, hanli) end
@@ -763,7 +1067,12 @@ local function OnUnitSettled(pid, unitID)
 	if unitID == Get(pid, "HANLI_ID") or unitID == Get(pid, "QUHUN_ID") then SyncDangzai(pid) end
 end
 local function OnUnitPromoted(pid, unitID)
-	if not IsLuoyun(pid) or Get(pid, "HANLI_ID") ~= unitID then return end
+	if not IsLuoyun(pid) then return end
+	if IndexOf(ReadList(pid, "SPIES"), unitID) then
+		local spy = GetUnit(pid, unitID)
+		if IsLiving(spy) then NoteSpy(pid, spy) end
+	end
+	if Get(pid, "HANLI_ID") ~= unitID then return end
 	local hanli = FindHanli(pid)
 	if hanli then BackupHanli(pid, hanli) end
 end
@@ -774,7 +1083,7 @@ local function OnCityBuilt(pid, cityID, x, y)
 	local city = GetCity(pid, cityID)
 	SyncPlayer(pid, city)
 	MarkContinent(pid, S(Map, "GetPlot", x, y))
-	if HasGovernorPower(pid, "TAOLI") then CreateUnit(pid, "UNIT_BUILDER", x, y) end
+	if HasGovernorPower(pid, "TAOLI") then CreateUnit(pid, U_BUILDER, x, y) end
 	if HasGovernorPower(pid, "KAISHAN") then ClaimSecondRing(pid, cityID, x, y) end
 end
 
@@ -863,6 +1172,11 @@ Register(Events, "Events", "UnitMoved", OnUnitMoved)
 Register(Events, "Events", "UnitMoveComplete", OnUnitSettled)
 Register(Events, "Events", "UnitTeleported", OnUnitSettled)
 Register(Events, "Events", "UnitPromoted", OnUnitPromoted)
+Register(Events, "Events", "UnitChargesChanged", OnChargesChanged)
+Register(Events, "Events", "UnitRemovedFromMap", OnUnitRemoved)
+Register(Events, "Events", "UnitCaptured", OnUnitCaptured)
+Register(Events, "Events", "UnitCommandStarted", OnUnitCommand)
+Register(Events, "Events", "SpyRemoved", OnSpyRemoved)
 Register(Events, "Events", "GovernorAssigned", OnGovernorAssigned)
 Register(Events, "Events", "GovernorEstablished", OnGovernorEstablished)
 Register(Events, "Events", "GovernorPromoted", OnGovernorPromoted)

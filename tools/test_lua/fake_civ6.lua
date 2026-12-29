@@ -16,7 +16,11 @@ end
 local function named(key, names) local r = {}; for i, n in ipairs(names) do r[i] = { [key] = n } end; return r end
 
 local units = {
-	{ UnitType = "UNIT_SETTLER", Combat = 0 }, { UnitType = "UNIT_BUILDER", Combat = 0 },
+	{ UnitType = "UNIT_SETTLER", Combat = 0 }, { UnitType = "UNIT_BUILDER", Combat = 0, BuildCharges = 3 },
+	{ UnitType = "UNIT_MILITARY_ENGINEER", Combat = 0, BuildCharges = 2 },
+	{ UnitType = "UNIT_LUOYUN_MUPEILING", Combat = 0, BuildCharges = 4 }, { UnitType = "UNIT_LUOYUN_MUPEILING_LIUSHOU", Combat = 0 },
+	{ UnitType = "UNIT_LUOYUN_XINRUYIN", Combat = 0, BuildCharges = 3 }, { UnitType = "UNIT_LUOYUN_XINRUYIN_LIUSHOU", Combat = 0 },
+	{ UnitType = "UNIT_SPY", Combat = 0, PromotionClass = "PROMOTION_CLASS_SPY" },
 	{ UnitType = "UNIT_LUOYUN_HANLI", Combat = 20, PromotionClass = "PROMOTION_CLASS_LUOYUN_HANLI" },
 	{ UnitType = "UNIT_LUOYUN_DIERYUANYING", Combat = 20 },
 	{ UnitType = "UNIT_LUOYUN_QUHUN", Combat = 20 },
@@ -38,8 +42,8 @@ GameInfo = {
 		{ DistrictType = "DISTRICT_CAMPUS", RequiresPopulation = true }, { DistrictType = "DISTRICT_LUOYUN_DONGFU", RequiresPopulation = true } }),
 	Improvements = table_of("ImprovementType", named("ImprovementType", { "IMPROVEMENT_FARM", "IMPROVEMENT_BARBARIAN_CAMP", "IMPROVEMENT_GOODY_HUT" })),
 	UnitPromotions = table_of("UnitPromotionType", named("UnitPromotionType", { "PROMOTION_BATTLECRY",
-		"PROMOTION_LUOYUN_HANLI_CHANGCHUN", "PROMOTION_LUOYUN_HANLI_QINGZHU", "PROMOTION_LUOYUN_HANLI_XUTIANDING" })),
-	UnitPromotionModifiers = table_of("x", {}),
+		"PROMOTION_LUOYUN_HANLI_CHANGCHUN", "PROMOTION_LUOYUN_HANLI_QINGZHU", "PROMOTION_LUOYUN_HANLI_XUTIANDING", "PROMOTION_SPY_ACE_DRIVER" })),
+	UnitPromotionModifiers = table_of("x", {}), UnitCommands = table_of("CommandType", named("CommandType", { "UNITCOMMAND_WAKE", "UNITCOMMAND_DELETE" })),
 	Governors = table_of("GovernorType", { { GovernorType = "GOVERNOR_X" }, { GovernorType = "GOVERNOR_LUOYUN_NANGONGWAN", TransitionStrength = 100 } }),
 	GovernorPromotions = table_of("GovernorPromotionType", named("GovernorPromotionType", {
 		"GOVERNOR_PROMOTION_LUOYUN_NGW_TAOLI", "GOVERNOR_PROMOTION_LUOYUN_NGW_KAISHAN",
@@ -52,6 +56,8 @@ GameInfo = {
 	Civics = table_of("CivicType", { { CivicType = "CIVIC_A", Name = "CIVIC_A_NAME", EraType = "ERA_ANCIENT" } }),
 	Boosts = table_of("x", { { TechnologyType = "TECH_A" }, { CivicType = "CIVIC_A" }, { TechnologyType = "TECH_FAR" } }),
 }
+
+GameInfo.UnitPromotions.PROMOTION_SPY_ACE_DRIVER.PromotionClass = "PROMOTION_CLASS_SPY"
 
 -- 对象：方法被列进 MISSING 就当不存在
 local function object(methods)
@@ -93,7 +99,8 @@ Map = { GetPlot = plot_at, GetPlotIndex = function(x, y) return y * SIZE + x end
 local function props(store) return function(_, k) return store[k] end, function(_, k, v) store[k] = v end end
 local function new_unit(pid, t, x, y)
 	local id = world.nextID; world.nextID = id + 1
-	local u = { id = id, pid = pid, type = t, x = x, y = y, damage = 0, xp = 0, promos = {}, ab = {}, name = "", props = {}, moves = 4 }
+	local u = { id = id, pid = pid, type = t, x = x, y = y, damage = 0, xp = 0, promos = {}, ab = {}, name = "", props = {}, moves = 4,
+		charges = GameInfo.Units[t].BuildCharges or 0, action = 0, original = pid, born = "SPY_NAME_" .. id }
 	local get, set = props(u.props)
 	local exp = object({ GetExperiencePoints = function() return u.xp end, ChangeExperience = function(_, n) u.xp = u.xp + n end,
 		HasPromotion = function(_, i) return u.promos[i] == true end, SetPromotion = function(_, i) u.promos[i] = true end,
@@ -103,14 +110,19 @@ local function new_unit(pid, t, x, y)
 	u.obj = object({ GetID = function() return id end, GetOwner = function() return pid end, GetX = function() return u.x end,
 		GetY = function() return u.y end, GetType = function() return GameInfo.Units[t].Index end, GetExperience = function() return exp end,
 		GetAbility = function() return ab end, GetProperty = get, SetProperty = set, IsDead = function() return u.dead == true end,
-		IsDelayedDeath = function() return false end, GetDamage = function() return u.damage end, SetDamage = function(_, n) u.damage = n end,
+		IsDelayedDeath = function() return u.delayed == true end,
+		GetOriginalOwner = function() return u.original end, GetName = function() return u.born end, GetBuildCharges = function() return u.charges end,
+		ChangeBuildCharges = function(_, n) u.charges = u.charges + n end, ChangeActionCharges = function(_, n) u.action = u.action + n end,
+		ChangeMovesRemaining = function(_, n) u.moves = u.moves + n end, GetDamage = function() return u.damage end, SetDamage = function(_, n) u.damage = n end,
 		GetMaxDamage = function() return 100 end, GetMovesRemaining = function() return u.moves end, GetMaxMoves = function() return 4 end })
 	world.units[id] = u
 	return u
 end
 local function find_unit(pid, id) local u = world.units[id]; return u and u.pid == pid and not u.gone and u.obj or nil end
 UnitManager = { GetUnit = find_unit, InitUnit = function(pid, t, x, y)
-	local u = new_unit(pid, t, x, y); fire(Events, "UnitAddedToMap", pid, u.id); return u.obj end }
+	local u = new_unit(pid, t, x, y); fire(Events, "UnitAddedToMap", pid, u.id); return u.obj end,
+	PlaceUnit = function(obj, x, y) local u = world.units[obj:GetID()]; u.x, u.y = x, y end,
+	Kill = function(obj) if W.kill_broken then return end; world.units[obj:GetID()].gone = true end }
 
 local function sorted_members(tbl, pid)
 	local ids = {}
@@ -153,6 +165,7 @@ function W.add_player(pid, civ, leader)
 		GetStartingPlot = function() return plot_at(5, 5) end,
 		AttachModifierByID = function(_, id) W.attached[#W.attached + 1] = id end,
 		GetUnits = function() return object({ Members = function() return sorted_members(world.units, pid) end,
+			Destroy = function(_, obj) world.units[obj:GetID()].gone = true end,
 			Create = function(_, i, x, y) new_unit(pid, GameInfo.Units[i].UnitType, x, y) end }) end,
 		GetCities = function() return object({ Members = function() return sorted_members(world.cities, pid) end,
 			FindID = function(_, id) local c = world.cities[id]; return c and c.pid == pid and c.obj or nil end,
@@ -177,6 +190,27 @@ function W.turn_start(pid) W.fire("G", "PlayerTurnStarted", pid) end
 function W.found(pid, x, y) local c = new_city(pid, x, y); local p = world.players[pid]
 	p.capital = p.capital or c.id; W.fire("G", "CityBuilt", pid, c.id, x, y); return c end
 function W.move(u, x, y) u.x, u.y = x, y; W.fire("E", "UnitMoved", u.pid, u.id, x, y) end
+function W.arrive(pid, t, x, y, change) local u = new_unit(pid, t, x, y)
+	for k, v in pairs(change or {}) do u[k] = v end; W.fire("E", "UnitAddedToMap", pid, u.id); return u end
+-- 建造一次。次数用完的单位在真游戏里到下回合前还读得到，处于 IsDelayedDeath
+function W.build(u, removed_first) local old = u.charges; u.charges = old - 1; local dies = u.charges == 0
+	if dies then u.delayed = true end
+	if dies and removed_first then u.gone = true; W.fire("E", "UnitRemovedFromMap", u.pid, u.id) end
+	W.fire("E", "UnitChargesChanged", u.pid, u.id, u.charges, old)
+	if dies and not removed_first then W.fire("E", "UnitRemovedFromMap", u.pid, u.id); u.gone = true end end
+function W.delete(u, late) local c = GameInfo.UnitCommands.UNITCOMMAND_DELETE.Hash
+	if not late then W.fire("E", "UnitCommandStarted", u.pid, u.id, c, 0) end
+	u.gone = true; W.fire("E", "UnitRemovedFromMap", u.pid, u.id)
+	if late then W.fire("E", "UnitCommandStarted", u.pid, u.id, c, 0) end end
+-- how：added 只有新单位事件；captured 只有被俘事件；silent 什么事件都没有
+function W.capture(u, by, how) u.gone = true; local c = new_unit(by, u.type, u.x, u.y); c.original = u.pid
+	if how ~= "silent" then W.fire("E", "UnitRemovedFromMap", u.pid, u.id) end
+	if how == "added" then W.fire("E", "UnitAddedToMap", by, c.id) end
+	if how == "captured" then W.fire("E", "UnitCaptured", by, c.id, u.pid, by) end
+	return c end
+function W.spy_gone(u, by, removed_late) if not removed_late then u.gone = true; W.fire("E", "UnitRemovedFromMap", u.pid, u.id) end
+	W.fire("E", "SpyRemoved", u.pid, by)
+	if removed_late then u.gone = true; W.fire("E", "UnitRemovedFromMap", u.pid, u.id) end end
 function W.kill(dead, killer) W.fire("G", "OnCombatOccurred", killer.pid, killer.id, dead.pid, dead.id, -1, -1)
 	dead.dead = true; dead.gone = true
 	W.fire("E", "UnitKilledInCombat", dead.pid, dead.id, killer.pid, killer.id) end
