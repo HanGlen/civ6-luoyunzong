@@ -524,10 +524,10 @@
 			<Text>机缘</Text>
 		</Replace>
 		<Replace Tag="LOC_LUOYUN_JIYUAN_EUREKA" Language="zh_Hans_CN">
-			<Text>荒山古洞，残简半卷。获得一次尤里卡。</Text>
+			<Text>荒山古洞，残简半卷。获得尤里卡：{1_Name}。</Text>
 		</Replace>
 		<Replace Tag="LOC_LUOYUN_JIYUAN_INSPIRATION" Language="zh_Hans_CN">
-			<Text>石壁留字，观之有悟。获得一次鼓舞。</Text>
+			<Text>石壁留字，观之有悟。获得鼓舞：{1_Name}。</Text>
 		</Replace>
 		<Replace Tag="LOC_LUOYUN_JIYUAN_GOLD" Language="zh_Hans_CN">
 			<Text>拾得一只无主储物袋。获得 {1_Amount} [ICON_Gold] 金币。</Text>
@@ -560,6 +560,9 @@
 			<Text>散而复聚。第二元婴重现于首都。</Text>
 		</Replace>
 		<Replace Tag="LOC_LUOYUN_ADJACENCY_PLANTATION" Language="zh_Hans_CN"><Text>+{1_num} [ICON_Faith] 信仰来自相邻的种植园</Text></Replace>
+		<Replace Tag="LOC_LUOYUN_NEWS_BREAKTHROUGH" Language="zh_Hans_CN"><Text>韩立破境</Text></Replace>
+		<Replace Tag="LOC_LUOYUN_NEWS_LINGYAN" Language="zh_Hans_CN"><Text>首都生出一株灵眼之树。科技、食物、生产力、文化各+1，每个新时代再各+1。</Text></Replace>
+		<Replace Tag="LOC_LUOYUN_NEWS_ERA_SCORE" Language="zh_Hans_CN"><Text>时代得分 +{1_Amount}</Text></Replace>
 		<Replace Tag="LOC_LUOYUN_ADJACENCY_YAOYUAN" Language="zh_Hans_CN"><Text>+{1_num} [ICON_Faith] 信仰来自相邻的药园</Text></Replace>
 		<Replace Tag="LOC_LUOYUN_QUHUN_REFORM" Language="zh_Hans_CN"><Text>残躯再炼。曲魂重归首都。</Text></Replace>
 		<Replace Tag="LOC_LUOYUN_PREVIEW_DANGZAI" Language="zh_Hans_CN"><Text>+{1_Amount} 替主挡灾</Text></Replace>

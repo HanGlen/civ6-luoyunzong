@@ -443,7 +443,15 @@
 		</ImportFiles>
 		<AddGameplayScripts id="LYZ_IG_Scripts" criteria="LYZ_Expansion2">
 			<File>Scripts/LYZ_Gameplay.lua</File>
+		<File>Scripts/LYZ_News.xml</File>
+		<File>Scripts/LYZ_News.lua</File>
 		</AddGameplayScripts>
+		<AddUserInterfaces id="LYZ_IG_News" criteria="LYZ_Expansion2">
+			<Properties>
+				<Context>InGame</Context>
+			</Properties>
+			<File>Scripts/LYZ_News.xml</File>
+		</AddUserInterfaces>
 		<AddUserInterfaces id="LYZ_IG_DiploLeader" criteria="LYZ_Expansion2">
 			<Properties>
 				<Context>InGame</Context>

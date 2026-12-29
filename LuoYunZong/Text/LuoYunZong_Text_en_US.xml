@@ -560,6 +560,9 @@
 			<Text>Scattered, then gathered; the spark was never lost. The Second Nascent Soul has re-formed in the Capital at full health.</Text>
 		</Replace>
 		<Replace Tag="LOC_LUOYUN_ADJACENCY_PLANTATION" Language="en_US"><Text>+{1_num} [ICON_Faith] Faith from the adjacent Plantation tiles.</Text></Replace>
+		<Replace Tag="LOC_LUOYUN_NEWS_BREAKTHROUGH" Language="en_US"><Text>Han Li Breaks Through</Text></Replace>
+		<Replace Tag="LOC_LUOYUN_NEWS_LINGYAN" Language="en_US"><Text>A Spirit Eye Tree has sprung up in your capital: +1 Science, Food, Production and Culture, and +1 more each in every new era.</Text></Replace>
+		<Replace Tag="LOC_LUOYUN_NEWS_ERA_SCORE" Language="en_US"><Text>+{1_Amount} Era Score</Text></Replace>
 		<Replace Tag="LOC_LUOYUN_ADJACENCY_YAOYUAN" Language="en_US"><Text>+{1_num} [ICON_Faith] Faith from the adjacent Spirit Herb Garden tiles.</Text></Replace>
 		<Replace Tag="LOC_LUOYUN_QUHUN_REFORM" Language="en_US"><Text>The broken husk is refined anew. Quhun has returned in your Capital.</Text></Replace>
 		<Replace Tag="LOC_LUOYUN_PREVIEW_DANGZAI" Language="en_US"><Text>+{1_Amount} Shielding the Master</Text></Replace>

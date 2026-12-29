@@ -18,6 +18,9 @@
 - 外交脚本曾无限循环（`SetHide` 又触发 `WhenShown`），已加锁。
 - 历史时刻插图空白：补了 `MomentIllustrations`。
 
+- 外交界面垫图已在游戏里证实：韩立盖住了克娄巴特拉（2026-12-29 截图）。图按 2560x1440 出。
+- `LYZ_News`（机缘、灵眼、破境弹窗，首都灵眼图标）没进游戏验证：看 `Lua.log` 里的 `[LYZ_News]`；不确定的是界面侧 `GetProperty`、`WorldAnchor` 的 `SetWorldPositionVal`、`/InGame/WorldViewControls`。
+
 ## 逐项核对
 
 | 文件 | 用到的表 / 类型 / 函数 | 拿不准什么 | 核对结果 |

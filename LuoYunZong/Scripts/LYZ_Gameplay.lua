@@ -15,6 +15,7 @@ local JIEDAN_TIER = 2            -- 结丹：战败留 50 血
 local HUASHEN_TIER = 4           -- 化神：第二元婴
 local REFORM_TURNS = 10
 local KILL_GOLD_PERCENT = 30
+local JIYUAN_ERA_SCORE = 1
 local NANGONGWAN_ERA_SCORE = 2    -- 首次任命南宫婉；其余特色的时代得分在 LYZ_EraScore.sql
 local JIYUAN_WEIGHTS = { { "EUREKA", 25 }, { "INSPIRATION", 25 }, { "GOLD", 25 }, { "FAITH", 20 }, { "RELIC", 5 } }
 local function JiyuanGold(era) return 40 + 30 * era end      -- era：远古 0，古典 1……
@@ -67,9 +68,16 @@ local function IsRow(row, id) return row ~= nil and id ~= nil and (row.Index == 
 local function Player(pid) return Players and Players[pid] or nil end
 local function Get(pid, key) return (M(Player(pid), "GetProperty", "LYZ_" .. key)) end
 local function Set(pid, key, value) return M(Player(pid), "SetProperty", "LYZ_" .. key, value) end
+-- 交给界面脚本 LYZ_News.lua 弹出来。格式：图|标题|正文|参数|时代得分
+local function News(pid, pic, titleKey, bodyKey, arg, score)
+	local n = (Get(pid, "NEWS_N") or 0) + 1
+	Set(pid, "NEWS_" .. n, table.concat({ pic, titleKey, bodyKey, tostring(arg or ""), tostring(score or 0) }, "|"))
+	Set(pid, "NEWS_N", n)
+end
 local function AddEraScore(pid, amount, why)
 	local _, ok = M(S(Game, "GetEras"), "ChangePlayerEraScore", pid, amount)
 	Log("时代得分 " .. amount .. "（" .. why .. "）" .. (ok and "" or "没给成"))
+	return ok
 end
 local function AddEraScoreOnce(pid, key, amount, why)
 	if Get(pid, "SCORE_" .. key) then return end
@@ -853,6 +861,7 @@ local function SyncEra(pid)
 	local tier = Tier(pid)
 	if tier > math.min(last, HUASHEN_TIER) then
 		Notify(pid, "LOC_" .. U_HANLI .. "_NAME", "LOC_LUOYUN_BREAKTHROUGH_" .. tier)
+		News(pid, "HANLI", "LOC_LUOYUN_NEWS_BREAKTHROUGH", "LOC_LUOYUN_BREAKTHROUGH_" .. tier)
 	end
 end
 
@@ -864,6 +873,9 @@ local function EnsureLingyan(pid, city)
 		capital = city
 	end
 	if not capital or not GiveBuilding(capital, B_LINGYAN) then return end
+	if not Get(pid, "LINGYAN") then
+		News(pid, "LINGYAN", "LOC_BUILDING_LUOYUN_LINGYAN_NAME", "LOC_LUOYUN_NEWS_LINGYAN")
+	end
 	Set(pid, "LINGYAN", 1)
 	EachCity(pid, function(other)
 		if other:GetID() ~= capital:GetID() then TakeBuilding(other, B_LINGYAN) end
@@ -983,7 +995,9 @@ local function GrantJiyuan(pid, x, y)
 		detail = JiyuanFaith(era)
 		M(M(Player(pid), "GetReligion"), "ChangeFaithBalance", detail)
 	end
+	local scored = AddEraScore(pid, JIYUAN_ERA_SCORE, "机缘")
 	Notify(pid, "LOC_LUOYUN_JIYUAN_TITLE", "LOC_LUOYUN_JIYUAN_" .. kind, x, y, detail)
+	News(pid, "JIYUAN", "LOC_LUOYUN_JIYUAN_TITLE", "LOC_LUOYUN_JIYUAN_" .. kind, detail, scored and JIYUAN_ERA_SCORE or 0)
 end
 
 -- 同一个村庄可能同时触发两个事件，同玩家同地块同回合只发一次

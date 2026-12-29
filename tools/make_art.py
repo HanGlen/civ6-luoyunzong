@@ -233,6 +233,9 @@ class Maker:
         for name in MOMENTS:  # 可选：历史时刻插图，边缘要自带羽化
             if im := find(self.src, f"时刻_{name}"):
                 self.write(scale(im, (380, 266)), f"MOMENT_LUOYUN_{name}")
+        for name in ("JIYUAN", "LINGYAN", "HANLI"):  # 弹窗上的横图
+            if im := find(self.src, f"提示_{name}"):
+                self.write(cover(im, 920, 320), f"NEWS_LUOYUN_{name}")
         head = find(self.src, "韩立头像")
         if head:
             self.sizes(tile(head, "circle", 0.08), "ICON_LEADER_HANLI", [32, 45, 48, 50, 55, 64, 80, 256])
@@ -241,7 +244,7 @@ class Maker:
         if back:
             self.write(cover(back, 1920, 1080), "LEADER_HANLI_BACKGROUND")
             self.write(cover(load, 1920, 1080), "LEADER_HANLI_LOADING_BACKGROUND")
-            self.write(cover(find(self.src, "韩立外交背景") or back, 1920, 1080), "LEADER_HANLI_DIPLO_BACKGROUND")
+            self.write(cover(find(self.src, "韩立外交背景") or back, 2560, 1440), "LEADER_HANLI_DIPLO_BACKGROUND")
         else:
             self.missing.append("韩立背景")
 

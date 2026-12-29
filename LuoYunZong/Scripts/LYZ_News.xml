@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context Name="LYZ_News">
+	<!-- 首都上的灵眼之树小图标 -->
+	<Container ID="LYZ_Marks" Size="Full,Full" ConsumeMouse="0">
+		<WorldAnchor ID="LYZ_LingyanAnchor" Hidden="1">
+			<Button ID="LYZ_LingyanButton" Anchor="C,C" Offset="0,38" Size="44,44" Color="0,0,0,0">
+				<Image Anchor="C,C" Size="44,44" StretchMode="Fill" Texture="ICON_BUILDING_LUOYUN_LINGYAN_64.dds"/>
+			</Button>
+		</WorldAnchor>
+	</Container>
+	<!-- 机缘、灵眼之树、破境的提示 -->
+	<Container ID="LYZ_NewsPanel" Anchor="C,T" Offset="0,110" Size="460,280" Hidden="1">
+		<Button ID="LYZ_NewsClose" Size="460,280" Color="0,0,0,0">
+			<Box Size="460,280" Color="16,24,30,240"/>
+			<Image ID="LYZ_NewsImage" Anchor="C,T" Size="460,160" StretchMode="Fill"/>
+			<Box Anchor="C,T" Offset="0,160" Size="460,2" Color="196,164,96,255"/>
+			<Label ID="LYZ_NewsTitle" Anchor="C,T" Offset="0,170" Style="FontFlair22" Color0="232,208,148,255"/>
+			<Label ID="LYZ_NewsBody" Anchor="C,T" Offset="0,204" Style="FontNormal16" WrapWidth="420" Align="Center" Color0="226,226,216,255"/>
+		</Button>
+	</Container>
+</Context>
