@@ -1,0 +1,185 @@
+-- 假的游戏对象。只能证明脚本逻辑，不能证明真游戏里有这些接口。
+local W = { turn = 1, prints = {}, notes = {}, rand = {}, attached = {} }
+local MISSING = {} -- 测试可以让某个接口“不存在”
+W.missing = MISSING
+function print(msg) W.prints[#W.prints + 1] = tostring(msg) end
+
+local function table_of(typeKey, rows)
+	local t = {}
+	for i, row in ipairs(rows) do
+		row.Index = i - 1; row.Hash = 100000 + i
+		t[i - 1] = row
+		if row[typeKey] then t[row[typeKey]] = row end
+	end
+	return setmetatable(t, { __call = function() local i = -1; return function() i = i + 1; return t[i] end end })
+end
+local function named(key, names) local r = {}; for i, n in ipairs(names) do r[i] = { [key] = n } end; return r end
+
+local units = {
+	{ UnitType = "UNIT_SETTLER", Combat = 0 }, { UnitType = "UNIT_BUILDER", Combat = 0 },
+	{ UnitType = "UNIT_LUOYUN_HANLI", Combat = 20, PromotionClass = "PROMOTION_CLASS_LUOYUN_HANLI" },
+	{ UnitType = "UNIT_LUOYUN_DIERYUANYING", Combat = 20 },
+	{ UnitType = "UNIT_LUOYUN_TIHUN", Combat = 10 }, { UnitType = "UNIT_LUOYUN_QIANLANG", Combat = 36 },
+	{ UnitType = "UNIT_LUOYUN_LINGZHOU", Combat = 50 },
+	{ UnitType = "UNIT_WARRIOR", Combat = 20, PromotionClass = "PROMOTION_CLASS_MELEE" },
+	{ UnitType = "UNIT_SWORDSMAN", Combat = 35, PromotionClass = "PROMOTION_CLASS_MELEE" },
+}
+local abilities = {}
+for _, n in ipairs({ "LUOYANBU", "YUQI", "FENGLEICHI", "SHENSHI", "WEIYA", "JINGJIE", "SHILIAN", "LVLUO",
+	"HANLI_BASE_0", "HANLI_BASE_15", "HANLI_BASE_25" }) do abilities[#abilities + 1] = { UnitAbilityType = "ABILITY_LUOYUN_" .. n } end
+local eras = named("EraType", { "ERA_ANCIENT", "ERA_CLASSICAL", "ERA_MEDIEVAL", "ERA_RENAISSANCE", "ERA_INDUSTRIAL", "ERA_MODERN" })
+for i, e in ipairs(eras) do e.ChronologyIndex = i end
+GameInfo = {
+	Units = table_of("UnitType", units), UnitAbilities = table_of("UnitAbilityType", abilities), Eras = table_of("EraType", eras),
+	Buildings = table_of("BuildingType", named("BuildingType", { "BUILDING_LUOYUN_LINGYAN", "BUILDING_SHRINE" })),
+	Districts = table_of("DistrictType", { { DistrictType = "DISTRICT_AQUEDUCT", RequiresPopulation = false },
+		{ DistrictType = "DISTRICT_CAMPUS", RequiresPopulation = true }, { DistrictType = "DISTRICT_LUOYUN_DONGFU", RequiresPopulation = true } }),
+	Improvements = table_of("ImprovementType", named("ImprovementType", { "IMPROVEMENT_FARM", "IMPROVEMENT_BARBARIAN_CAMP", "IMPROVEMENT_GOODY_HUT" })),
+	UnitPromotions = table_of("UnitPromotionType", named("UnitPromotionType", { "PROMOTION_BATTLECRY",
+		"PROMOTION_LUOYUN_HANLI_CHANGCHUN", "PROMOTION_LUOYUN_HANLI_QINGZHU", "PROMOTION_LUOYUN_HANLI_XUTIANDING" })),
+	UnitPromotionModifiers = table_of("x", {}),
+	Governors = table_of("GovernorType", { { GovernorType = "GOVERNOR_X" }, { GovernorType = "GOVERNOR_LUOYUN_NANGONGWAN", TransitionStrength = 100 } }),
+	GovernorPromotions = table_of("GovernorPromotionType", named("GovernorPromotionType", {
+		"GOVERNOR_PROMOTION_LUOYUN_NGW_TAOLI", "GOVERNOR_PROMOTION_LUOYUN_NGW_KAISHAN",
+		"GOVERNOR_PROMOTION_LUOYUN_NGW_DONGTIAN", "GOVERNOR_PROMOTION_LUOYUN_NGW_DAOLV" })),
+	GoodyHuts = table_of("GoodyHutType", named("GoodyHutType", { "GOODYHUT_GOLD", "METEOR_GOODIES" })),
+	GoodyHutSubTypes = table_of("SubTypeGoodyHut", {}),
+	Modifiers = table_of("ModifierId", named("ModifierId", { "LYZ_JIYUAN_RELIC" })),
+	Technologies = table_of("TechnologyType", { { TechnologyType = "TECH_A", Name = "TECH_A_NAME", EraType = "ERA_ANCIENT" },
+		{ TechnologyType = "TECH_FAR", Name = "FAR", EraType = "ERA_MODERN" } }),
+	Civics = table_of("CivicType", { { CivicType = "CIVIC_A", Name = "CIVIC_A_NAME", EraType = "ERA_ANCIENT" } }),
+	Boosts = table_of("x", { { TechnologyType = "TECH_A" }, { CivicType = "CIVIC_A" }, { TechnologyType = "TECH_FAR" } }),
+}
+
+-- 对象：方法被列进 MISSING 就当不存在
+local function object(methods)
+	return setmetatable({}, { __index = function(_, k) if MISSING[k] then return nil end; return methods[k] end })
+end
+local function event_table()
+	return setmetatable({}, { __index = function(t, k)
+		local e = { list = {} }; e.Add = function(f) e.list[#e.list + 1] = f end; rawset(t, k, e); return e
+	end })
+end
+local function fire(src, name, ...) for _, f in ipairs(src[name].list) do f(...) end end
+
+-- 地图：30x30 轴向坐标六边形
+local SIZE, DIRS, plots = 30, { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 }, { 1, -1 }, { -1, 1 } }, {}
+local world = { players = {}, units = {}, cities = {}, districts = {}, nextID = 1 }
+W.world = world
+local function plot_at(x, y)
+	if x < 0 or y < 0 or x >= SIZE or y >= SIZE then return nil end
+	local i = y * SIZE + x
+	if not plots[i] then
+		local d = { owner = -1, continent = -1 }
+		plots[i] = object({ GetX = function() return x end, GetY = function() return y end, GetIndex = function() return i end,
+			GetOwner = function() return d.owner end, SetOwner = function(_, p) d.owner = p end,
+			IsWater = function() return d.water == true end, IsImpassable = function() return false end,
+			GetContinentType = function() return d.continent end,
+			GetUnitCount = function() local n = 0
+				for _, u in pairs(world.units) do if u.x == x and u.y == y and not u.gone then n = n + 1 end end; return n end })
+		rawset(plots[i], "_d", d)
+	end
+	return plots[i]
+end
+W.plot = function(x, y) return plot_at(x, y)._d end
+Map = { GetPlot = plot_at, GetPlotIndex = function(x, y) return y * SIZE + x end,
+	GetPlotByIndex = function(i) return plot_at(i % SIZE, math.floor(i / SIZE)) end,
+	GetAdjacentPlot = function(x, y, d) return plot_at(x + DIRS[d + 1][1], y + DIRS[d + 1][2]) end,
+	GetPlotDistance = function(a, b, c, d) local q, r = a - c, b - d
+		return (math.abs(q) + math.abs(r) + math.abs(q + r)) / 2 end }
+
+local function props(store) return function(_, k) return store[k] end, function(_, k, v) store[k] = v end end
+local function new_unit(pid, t, x, y)
+	local id = world.nextID; world.nextID = id + 1
+	local u = { id = id, pid = pid, type = t, x = x, y = y, damage = 0, xp = 0, promos = {}, ab = {}, name = "", props = {}, moves = 4 }
+	local get, set = props(u.props)
+	local exp = object({ GetExperiencePoints = function() return u.xp end, ChangeExperience = function(_, n) u.xp = u.xp + n end,
+		HasPromotion = function(_, i) return u.promos[i] == true end, SetPromotion = function(_, i) u.promos[i] = true end,
+		GetVeteranName = function() return u.name end, SetVeteranName = function(_, n) u.name = n end })
+	local ab = object({ GetAbilityCount = function(_, a) return u.ab[a] or 0 end,
+		ChangeAbilityCount = function(_, a, n) u.ab[a] = (u.ab[a] or 0) + n end })
+	u.obj = object({ GetID = function() return id end, GetOwner = function() return pid end, GetX = function() return u.x end,
+		GetY = function() return u.y end, GetType = function() return GameInfo.Units[t].Index end, GetExperience = function() return exp end,
+		GetAbility = function() return ab end, GetProperty = get, SetProperty = set, IsDead = function() return u.dead == true end,
+		IsDelayedDeath = function() return false end, GetDamage = function() return u.damage end, SetDamage = function(_, n) u.damage = n end,
+		GetMaxDamage = function() return 100 end, GetMovesRemaining = function() return u.moves end, GetMaxMoves = function() return 4 end })
+	world.units[id] = u
+	return u
+end
+local function find_unit(pid, id) local u = world.units[id]; return u and u.pid == pid and not u.gone and u.obj or nil end
+UnitManager = { GetUnit = find_unit, InitUnit = function(pid, t, x, y)
+	local u = new_unit(pid, t, x, y); fire(Events, "UnitAddedToMap", pid, u.id); return u.obj end }
+
+local function sorted_members(tbl, pid)
+	local ids = {}
+	for id, o in pairs(tbl) do if o.pid == pid and not o.gone then ids[#ids + 1] = id end end
+	table.sort(ids)
+	local i = 0
+	return function() i = i + 1; if ids[i] then return ids[i], tbl[ids[i]].obj end end
+end
+local function new_city(pid, x, y, original)
+	local id = world.nextID; world.nextID = id + 1
+	local c = { id = id, pid = pid, x = x, y = y, pop = 1, buildings = {}, original = original or pid }
+	c.obj = object({ GetID = function() return id end, GetX = function() return x end, GetY = function() return y end,
+		GetOriginalOwner = function() return c.original end, ChangePopulation = function(_, n) c.pop = c.pop + n end,
+		GetBuildings = function() return object({ HasBuilding = function(_, b) return c.buildings[b] == true end }) end,
+		GetBuildQueue = function() return object({ CreateBuilding = function(_, b) c.buildings[b] = true end,
+			CreateIncompleteBuilding = function(_, b) c.buildings[b] = true end }) end })
+	world.cities[id] = c
+	for d = 0, 5 do W.plot(x + DIRS[d + 1][1], y + DIRS[d + 1][2]).owner = pid end
+	W.plot(x, y).owner = pid
+	return c
+end
+CityManager = { GetDistrictAt = function(x, y) local d = world.districts[x .. "," .. y]
+	return d and object({ IsComplete = function() return true end, GetCity = function() return d.city.obj end }) end }
+
+Players, PlayerConfigurations = {}, {}
+local function boosts(name, has) local done = {}
+	return { data = done, obj = object({ [has] = function() return false end, HasBoostBeenTriggered = function(_, i) return done[i] == true end,
+		TriggerBoost = function(_, i) done[i] = true end }) } end
+function W.add_player(pid, civ, leader)
+	local p = { gold = 0, faith = 0, era = 0, titles = 0, props = {}, alive = true, tech = boosts("t", "HasTech"), civic = boosts("c", "HasCivic"), start = 0 }
+	world.players[pid] = p
+	local get, set = props(p.props)
+	PlayerConfigurations[pid] = object({ GetCivilizationTypeName = function() return civ end, GetLeaderTypeName = function() return leader end })
+	Players[pid] = object({ GetProperty = get, SetProperty = set, IsAlive = function() return p.alive end, IsHuman = function() return true end,
+		GetEras = function() return object({ GetEra = function() return p.era end }) end,
+		GetTreasury = function() return object({ ChangeGoldBalance = function(_, n) p.gold = p.gold + n end }) end,
+		GetReligion = function() return object({ ChangeFaithBalance = function(_, n) p.faith = p.faith + n end }) end,
+		GetTechs = function() return p.tech.obj end, GetCulture = function() return p.civic.obj end,
+		GetGovernors = function() return object({ ChangeGovernorPoints = function(_, n) p.titles = p.titles + n end }) end,
+		GetStartingPlot = function() return plot_at(5, 5) end,
+		AttachModifierByID = function(_, id) W.attached[#W.attached + 1] = id end,
+		GetUnits = function() return object({ Members = function() return sorted_members(world.units, pid) end,
+			Create = function(_, i, x, y) new_unit(pid, GameInfo.Units[i].UnitType, x, y) end }) end,
+		GetCities = function() return object({ Members = function() return sorted_members(world.cities, pid) end,
+			FindID = function(_, id) local c = world.cities[id]; return c and c.pid == pid and c.obj or nil end,
+			GetCapitalCity = function() local id = p.capital; return id and world.cities[id].obj or nil end }) end })
+	return p
+end
+
+Game = { GetCurrentGameTurn = function() return W.turn end,
+	GetRandNum = function(n) local v = table.remove(W.rand, 1) or 0; assert(v < n, "随机数超界"); return v end }
+Locale = { Lookup = function(k, a) return a ~= nil and (k .. "|" .. tostring(a)) or k end }
+NotificationTypes = { USER_DEFINED_1 = 1 }
+NotificationManager = { SendNotification = function(pid, _, title, body) W.notes[#W.notes + 1] = { pid = pid, title = title, body = body } end }
+
+-- 测试用的操作
+W.unit, W.city = new_unit, new_city
+function W.load(path) -- 重新执行脚本 = 读档（事件表和脚本内存全新，玩家属性保留）
+	Events, GameEvents, LuaEvents = event_table(), event_table(), event_table()
+	local f = assert(loadfile(path)); f()
+end
+function W.fire(src, name, ...) fire(({ E = Events, G = GameEvents, L = LuaEvents })[src], name, ...) end
+function W.turn_start(pid) W.fire("G", "PlayerTurnStarted", pid) end
+function W.found(pid, x, y) local c = new_city(pid, x, y); local p = world.players[pid]
+	p.capital = p.capital or c.id; W.fire("G", "CityBuilt", pid, c.id, x, y); return c end
+function W.kill(dead, killer) W.fire("G", "OnCombatOccurred", killer.pid, killer.id, dead.pid, dead.id, -1, -1)
+	dead.dead = true; dead.gone = true
+	W.fire("E", "UnitKilledInCombat", dead.pid, dead.id, killer.pid, killer.id) end
+function W.district(city, t, x, y) world.districts[x .. "," .. y] = { city = city }
+	W.fire("G", "OnDistrictConstructed", city.pid, GameInfo.Districts[t].Index, x, y) end
+function W.set_era(pid, era) world.players[pid].era = era; W.fire("E", "PlayerEraChanged", pid, era) end
+function W.all(pid, t) local r = {}; for _, u in pairs(world.units) do if u.pid == pid and u.type == t and not u.gone then r[#r + 1] = u end end; return r end
+function W.count_notes(body) local n = 0; for _, m in ipairs(W.notes) do if m.body == body or m.body:sub(1, #body + 1) == body .. "|" then n = n + 1 end end; return n end
+return W
