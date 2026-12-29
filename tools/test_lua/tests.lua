@@ -1,19 +1,22 @@
 -- 每个用例都在全新的 Lua 环境里跑（见 run.py）
 local W, SCRIPT = ...
 local A = "ABILITY_LUOYUN_"
-local HAN, SEC = "UNIT_LUOYUN_HANLI", "UNIT_LUOYUN_DIERYUANYING"
+local HAN, SEC, QU = "UNIT_LUOYUN_HANLI", "UNIT_LUOYUN_DIERYUANYING", "UNIT_LUOYUN_QUHUN"
+local DANG, SHADAN = A .. "QUHUN_DANGZAI", A .. "QUHUN_SHADAN"
 local function eq(got, want, what) if got ~= want then error((what or "") .. " 期望 " .. tostring(want) .. " 实际 " .. tostring(got), 2) end end
 local function start(opts)
 	opts = opts or {}
 	W.p = W.add_player(0, "CIVILIZATION_LUOYUN", "LEADER_HANLI"); W.q = W.add_player(1, "CIVILIZATION_ROME", "LEADER_TRAJAN"); W.add_player(63, "CIVILIZATION_BARBARIAN", "LEADER_BARBARIAN")
 	W.p.era = opts.era or 0
 	W.settler = W.unit(0, "UNIT_SETTLER", 5, 5); W.unit(1, "UNIT_SETTLER", 20, 20)
+	for i = 1, opts.warriors or 0 do W.unit(0, "UNIT_WARRIOR", 5, 5 + i) end
 	for _, m in ipairs(opts.missing or {}) do W.missing[m] = true end
 	W.load(SCRIPT)
 	if not opts.late then W.fire("L", "NewGameInitialized") end
 	W.fire("E", "LoadScreenClose"); W.turn_start(0); W.turn_start(1)
 end
 local function han() local l = W.all(0, HAN); eq(#l, 1, "韩立数量"); return l[1] end
+local function quhun() local l = W.all(0, QU); eq(#l, 1, "曲魂数量"); return l[1] end
 local function city(x, y) W.settler.gone = true; return W.found(0, x or 5, y or 5) end
 local function enemy(x, y, t) local u = W.unit(1, t or "UNIT_WARRIOR", x, y); W.fire("E", "UnitAddedToMap", 1, u.id); return u end
 local function governor(promo, established)
@@ -185,7 +188,7 @@ function T.other_civ_untouched()
 	W.fire("E", "ImprovementActivated", 22, 20, 1, u.id, 1, -1, 0); W.fire("E", "GoodyHutReward", 1, u.id, 0, 0)
 	W.kill(W.unit(63, "UNIT_WARRIOR", 22, 21), u); W.fire("E", "GovernorAssigned", 1, c.id, 1, 1); W.turn = 50; W.turn_start(1); W.found(1, 25, 25)
 	eq(c.pop, 1); eq(next(c.buildings), nil); eq(W.q.gold, 0); eq(W.q.faith, 0); eq(W.q.titles, 0); eq(t.name, ""); eq(next(W.q.props), nil, "没写属性")
-	eq(#W.all(1, HAN), 0); eq(#W.all(1, SEC), 0); eq(#W.all(1, "UNIT_BUILDER"), 0); eq(#W.notes, n)
+	eq(#W.all(1, HAN), 0); eq(#W.all(1, SEC), 0); eq(#W.all(1, QU), 0); eq(u.gone, nil, "别人的勇士还在"); eq(#W.all(1, "UNIT_BUILDER"), 0); eq(#W.notes, n)
 end
 function T.missing_apis_do_not_break_the_rest()
 	start({ missing = { "GetAbilityCount", "GetVeteranName", "IsDead", "IsDelayedDeath", "GetEras", "CreateBuilding" } })
@@ -197,5 +200,41 @@ function T.no_units_iteration_never_floods()
 	-- 最坏情况：InitUnit 不返回对象
 	local real = UnitManager.InitUnit; UnitManager.InitUnit = function(...) real(...) end
 	start(); for _ = 1, 5 do W.turn_start(0) end; han()
+end
+function T.quhun_replaces_exactly_one_start_warrior()
+	start({ warriors = 3 })
+	local q, h = quhun(), han(); eq(Map.GetPlotDistance(q.x, q.y, h.x, h.y), 1, "在韩立旁"); eq(#W.all(0, "UNIT_WARRIOR"), 2); eq(W.killed, 1)
+	W.turn_start(0); W.load(SCRIPT); W.fire("E", "LoadScreenClose"); W.turn_start(0); eq(#W.all(0, "UNIT_WARRIOR"), 2, "同回合读档"); eq(quhun().id, q.id)
+	city(); W.unit(0, "UNIT_WARRIOR", 9, 9); W.unit(0, "UNIT_WARRIOR", 9, 8); W.turn = 2; W.turn_start(0); W.load(SCRIPT); W.fire("E", "LoadScreenClose"); W.turn_start(0)
+	eq(#W.all(0, "UNIT_WARRIOR"), 4, "以后造的不动"); eq(W.killed, 1); no_errors()
+end
+function T.no_start_warrior_means_later_ones_are_safe()
+	start({ era = 3 }); W.turn = 2; W.unit(0, "UNIT_WARRIOR", 9, 9); W.turn_start(0); eq(#W.all(0, "UNIT_WARRIOR"), 1); eq(quhun().ab[SHADAN], 1, "后期开局直接有煞丹")
+end
+function T.start_warrior_falls_back_to_destroy()
+	W.kill_broken = true; start({ warriors = 2 }); eq(#W.all(0, "UNIT_WARRIOR"), 1)
+end
+function T.quhun_strength_shadan_and_reform()
+	start(); W.cap = city(); local q = quhun(); eq(q.ab[A .. "HANLI_BASE_0"], 1); eq(q.ab[A .. "JINGJIE"], nil)
+	local m = W.unit(0, "UNIT_SWORDSMAN", 9, 9); W.fire("E", "UnitAddedToMap", 0, m.id); eq(q.ab[A .. "HANLI_BASE_15"], 1); eq(q.ab[A .. "HANLI_BASE_0"], 0)
+	W.set_era(0, 1); eq(q.ab[SHADAN] or 0, 0); W.set_era(0, 2); eq(q.ab[SHADAN], 1); W.turn_start(0); eq(q.ab[SHADAN], 1, "不叠加")
+	W.turn = 100; W.kill(q, enemy(q.x + 1, q.y)); W.turn_start(0); eq(#W.all(0, QU), 0)
+	W.load(SCRIPT); W.turn = 109; W.fire("E", "LoadScreenClose"); W.turn_start(0); eq(#W.all(0, QU), 0, "第 9 回合")
+	W.turn = 110; W.turn_start(0); q = quhun(); eq(q.damage, 0); eq(q.ab[SHADAN], 1, "煞丹补回"); eq(q.ab[A .. "HANLI_BASE_15"], 1)
+	eq(Map.GetPlotDistance(q.x, q.y, 5, 5) <= 2, true, "在首都"); eq(W.count_notes("LOC_LUOYUN_QUHUN_REFORM"), 1); eq(W.count_notes("LOC_LUOYUN_DIERYUANYING_REFORM"), 0)
+	W.turn = 200; W.kill(q, enemy(q.x + 1, q.y)); W.turn = 209; W.turn_start(0); eq(#W.all(0, QU), 0, "第二次也等满"); W.turn = 210; W.turn_start(0); quhun(); no_errors()
+end
+function T.dangzai_follows_adjacency()
+	start(); W.cap = city(); local h, q = han(), quhun(); local function on() return han().ab[DANG] or 0 end
+	eq(on(), 1, "开局相邻"); W.turn_start(0); eq(on(), 1, "不叠加")
+	W.move(q, 15, 15); eq(on(), 0, "曲魂走开"); W.move(h, 15, 16); eq(on(), 1, "韩立走近"); W.move(h, 15, 17); eq(on(), 0, "两格外")
+	h.x, h.y = 15, 16; W.fire("E", "UnitTeleported", 0, h.id, 15, 16); eq(on(), 1, "瞬移")
+	W.kill(h, enemy(16, 16)); eq(on(), 0, "韩立遁走后离开曲魂"); h = han(); W.move(q, h.x + 1, h.y); eq(on(), 1)
+	W.turn = 50; W.kill(q, enemy(h.x + 2, h.y)); eq(on(), 0, "曲魂阵亡"); eq(h.ab[A .. "SHILIAN"], 1)
+	W.turn = 60; W.turn_start(0); q = quhun(); eq(on(), Map.GetPlotDistance(h.x, h.y, q.x, q.y) == 1 and 1 or 0, "重生当回合"); W.move(q, h.x + 1, h.y); eq(on(), 1, "重生后"); no_errors()
+end
+function T.dangzai_yields_to_data()
+	GameInfo.UnitAbilities[DANG].Inactive = false; start(); eq(han().ab[DANG], nil, "数据常开带条件时不插手")
+	GameInfo.UnitAbilities[DANG] = nil; W.turn_start(0); W.move(quhun(), 15, 15); eq(han().ab[DANG], nil, "数据没有这个能力也不报错"); no_errors()
 end
 return T

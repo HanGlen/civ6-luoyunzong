@@ -19,14 +19,15 @@ local units = {
 	{ UnitType = "UNIT_SETTLER", Combat = 0 }, { UnitType = "UNIT_BUILDER", Combat = 0 },
 	{ UnitType = "UNIT_LUOYUN_HANLI", Combat = 20, PromotionClass = "PROMOTION_CLASS_LUOYUN_HANLI" },
 	{ UnitType = "UNIT_LUOYUN_DIERYUANYING", Combat = 20 },
+	{ UnitType = "UNIT_LUOYUN_QUHUN", Combat = 20 },
 	{ UnitType = "UNIT_LUOYUN_TIHUN", Combat = 10 }, { UnitType = "UNIT_LUOYUN_QIANLANG", Combat = 36 },
 	{ UnitType = "UNIT_LUOYUN_LINGZHOU", Combat = 50 },
 	{ UnitType = "UNIT_WARRIOR", Combat = 20, PromotionClass = "PROMOTION_CLASS_MELEE" },
 	{ UnitType = "UNIT_SWORDSMAN", Combat = 35, PromotionClass = "PROMOTION_CLASS_MELEE" },
 }
 local abilities = {}
-for _, n in ipairs({ "LUOYANBU", "YUQI", "FENGLEICHI", "SHENSHI", "WEIYA", "JINGJIE", "SHILIAN", "LVLUO",
-	"HANLI_BASE_0", "HANLI_BASE_15", "HANLI_BASE_25" }) do abilities[#abilities + 1] = { UnitAbilityType = "ABILITY_LUOYUN_" .. n } end
+for _, n in ipairs({ "LUOYANBU", "YUQI", "FENGLEICHI", "SHENSHI", "WEIYA", "JINGJIE", "SHILIAN", "LVLUO", "QUHUN_SHADAN", "QUHUN_DANGZAI",
+	"HANLI_BASE_0", "HANLI_BASE_15", "HANLI_BASE_25" }) do abilities[#abilities + 1] = { UnitAbilityType = "ABILITY_LUOYUN_" .. n, Inactive = true } end
 local eras = named("EraType", { "ERA_ANCIENT", "ERA_CLASSICAL", "ERA_MEDIEVAL", "ERA_RENAISSANCE", "ERA_INDUSTRIAL", "ERA_MODERN" })
 for i, e in ipairs(eras) do e.ChronologyIndex = i end
 GameInfo = {
@@ -108,7 +109,8 @@ local function new_unit(pid, t, x, y)
 end
 local function find_unit(pid, id) local u = world.units[id]; return u and u.pid == pid and not u.gone and u.obj or nil end
 UnitManager = { GetUnit = find_unit, InitUnit = function(pid, t, x, y)
-	local u = new_unit(pid, t, x, y); fire(Events, "UnitAddedToMap", pid, u.id); return u.obj end }
+	local u = new_unit(pid, t, x, y); fire(Events, "UnitAddedToMap", pid, u.id); return u.obj end,
+	Kill = function(obj) if W.kill_broken then return end; W.killed = (W.killed or 0) + 1; world.units[obj:GetID()].gone = true end }
 
 local function sorted_members(tbl, pid)
 	local ids = {}
@@ -151,6 +153,7 @@ function W.add_player(pid, civ, leader)
 		GetStartingPlot = function() return plot_at(5, 5) end,
 		AttachModifierByID = function(_, id) W.attached[#W.attached + 1] = id end,
 		GetUnits = function() return object({ Members = function() return sorted_members(world.units, pid) end,
+			Destroy = function(_, obj) W.killed = (W.killed or 0) + 1; world.units[obj:GetID()].gone = true end,
 			Create = function(_, i, x, y) new_unit(pid, GameInfo.Units[i].UnitType, x, y) end }) end,
 		GetCities = function() return object({ Members = function() return sorted_members(world.cities, pid) end,
 			FindID = function(_, id) local c = world.cities[id]; return c and c.pid == pid and c.obj or nil end,
@@ -174,6 +177,7 @@ function W.fire(src, name, ...) fire(({ E = Events, G = GameEvents, L = LuaEvent
 function W.turn_start(pid) W.fire("G", "PlayerTurnStarted", pid) end
 function W.found(pid, x, y) local c = new_city(pid, x, y); local p = world.players[pid]
 	p.capital = p.capital or c.id; W.fire("G", "CityBuilt", pid, c.id, x, y); return c end
+function W.move(u, x, y) u.x, u.y = x, y; W.fire("E", "UnitMoved", u.pid, u.id, x, y) end
 function W.kill(dead, killer) W.fire("G", "OnCombatOccurred", killer.pid, killer.id, dead.pid, dead.id, -1, -1)
 	dead.dead = true; dead.gone = true
 	W.fire("E", "UnitKilledInCombat", dead.pid, dead.id, killer.pid, killer.id) end

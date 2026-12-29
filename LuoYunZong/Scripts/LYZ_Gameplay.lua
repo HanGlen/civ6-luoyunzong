@@ -2,7 +2,7 @@
 -- 编号照 docs/DESIGN.md，和数据的接口照 docs/TECH.md，没在游戏里证实的接口见 docs/VERIFY.lua.md。
 
 local CIV, LEADER = "CIVILIZATION_LUOYUN", "LEADER_HANLI"
-local U_HANLI, U_SECOND = "UNIT_LUOYUN_HANLI", "UNIT_LUOYUN_DIERYUANYING"
+local U_HANLI, U_QUHUN, U_SECOND = "UNIT_LUOYUN_HANLI", "UNIT_LUOYUN_QUHUN", "UNIT_LUOYUN_DIERYUANYING"
 local U_TIHUN, U_QIANLANG, U_LINGZHOU = "UNIT_LUOYUN_TIHUN", "UNIT_LUOYUN_QIANLANG", "UNIT_LUOYUN_LINGZHOU"
 local B_LINGYAN, B_SHRINE, D_DONGFU = "BUILDING_LUOYUN_LINGYAN", "BUILDING_SHRINE", "DISTRICT_LUOYUN_DONGFU"
 local GOVERNOR, GOV_PROMO = "GOVERNOR_LUOYUN_NANGONGWAN", "GOVERNOR_PROMOTION_LUOYUN_NGW_"
@@ -282,7 +282,6 @@ local function FindTracked(pid, unitType, idKey)
 	return unit
 end
 local function FindHanli(pid) return FindTracked(pid, U_HANLI, "HANLI_ID") end
-local function FindSecond(pid) return FindTracked(pid, U_SECOND, "SECOND_ID") end
 
 local function SyncHanli(pid, unit)
 	local tier = Tier(pid)
@@ -358,36 +357,76 @@ local function AddTrial(pid, hanli)
 	SetAbility(hanli, AB .. "SHILIAN", trial + 1)
 end
 
----------------------------------------------------------------- 第二元婴
-local function EnsureSecond(pid)
-	local unit = FindSecond(pid)
-	if unit then
-		Set(pid, "SECOND_SPAWNED", 1)
-		SyncBaseStrength(pid, unit)
-		return
-	end
-	local capital = M(M(Player(pid), "GetCities"), "GetCapitalCity")
-	local x, y, reform
-	if Get(pid, "SECOND_SPAWNED") then
-		local died = Get(pid, "SECOND_DIED")
-		if not died then Set(pid, "SECOND_DIED", Turn()); return end -- 天灾等没有战斗事件的死法
-		if Turn() < died + REFORM_TURNS or not capital then return end
-		x, y, reform = capital:GetX(), capital:GetY(), true
-	else
-		if Tier(pid) < HUASHEN_TIER then return end
-		local anchor = FindHanli(pid) or capital
-		if not anchor then return end
-		x, y = anchor:GetX(), anchor:GetY()
-	end
-	unit = CreateUnit(pid, U_SECOND, x, y)
-	if not unit then return end
-	Set(pid, "SECOND_SPAWNED", 1)
-	Set(pid, "SECOND_ID", unit:GetID())
-	Set(pid, "SECOND_DIED", nil)
+---------------------------------------------------------------- 随从：曲魂、第二元婴
+-- 都是全场唯一，基础战斗力跟随最强近战，阵亡后过 10 回合在首都满血重生
+local COMPANIONS = {
+	{ unitType = U_QUHUN, key = "QUHUN", tier = 0, reformText = "LOC_LUOYUN_QUHUN_REFORM", abilities = { { "QUHUN_SHADAN", 2 } } },
+	{ unitType = U_SECOND, key = "SECOND", tier = HUASHEN_TIER, reformText = "LOC_LUOYUN_DIERYUANYING_REFORM", abilities = {} },
+}
+local QUHUN = COMPANIONS[1]
+-- 阵亡回合；活着是 nil
+local function DeathTurn(pid, companion)
+	local turn = Get(pid, companion.key .. "_DIED")
+	return turn and turn >= 0 and turn or nil
+end
+local function FindCompanion(pid, companion) return FindTracked(pid, companion.unitType, companion.key .. "_ID") end
+local function SyncCompanion(pid, companion, unit)
+	Set(pid, companion.key .. "_SPAWNED", 1)
+	Set(pid, companion.key .. "_ID", unit:GetID())
+	Set(pid, companion.key .. "_DIED", -1)
+	local tier = Tier(pid)
+	for _, entry in ipairs(companion.abilities) do SetAbility(unit, AB .. entry[1], tier >= entry[2] and 1 or 0) end
 	SyncBaseStrength(pid, unit)
+end
+local function EnsureCompanion(pid, companion)
+	local unit = FindCompanion(pid, companion)
+	if unit then SyncCompanion(pid, companion, unit); return end
+	local capital = M(M(Player(pid), "GetCities"), "GetCapitalCity")
+	local anchor, reform = capital, Get(pid, companion.key .. "_SPAWNED") ~= nil
 	if reform then
-		Notify(pid, "LOC_" .. U_SECOND .. "_NAME", "LOC_LUOYUN_DIERYUANYING_REFORM", unit:GetX(), unit:GetY())
+		local died = DeathTurn(pid, companion)
+		if not died then Set(pid, companion.key .. "_DIED", Turn()); return end -- 天灾等没有战斗事件的死法
+		if Turn() < died + REFORM_TURNS then return end
+	else
+		if Tier(pid) < companion.tier then return end
+		anchor = FindHanli(pid) or capital
 	end
+	if not anchor then return end
+	unit = CreateUnit(pid, companion.unitType, anchor:GetX(), anchor:GetY())
+	if not unit then return end
+	SyncCompanion(pid, companion, unit)
+	if reform then
+		Notify(pid, "LOC_" .. companion.unitType .. "_NAME", companion.reformText, unit:GetX(), unit:GetY())
+	elseif companion == QUHUN and not HomeCity(pid) then
+		Set(pid, "START_TURN", Turn()) -- 还没建城才算开局，要顶掉一个勇士
+	end
+end
+
+-- 曲魂顶掉开局送的那一个勇士。只在开局那一回合做，认准一个编号，绝不碰第二个
+local function RemoveStartWarrior(pid)
+	if Get(pid, "WARRIOR_GONE") or Get(pid, "START_TURN") ~= Turn() or HomeCity(pid) then return end
+	local id = Get(pid, "WARRIOR_ID")
+	local warrior
+	if id then warrior = GetUnit(pid, id) else warrior = FindUnit(pid, "UNIT_WARRIOR") end
+	if warrior then
+		id = warrior:GetID()
+		Set(pid, "WARRIOR_ID", id)
+		S(UnitManager, "Kill", warrior, false)
+		warrior = GetUnit(pid, id)
+		if IsLiving(warrior) then M(M(Player(pid), "GetUnits"), "Destroy", warrior) end
+	end
+	if id and not IsLiving(GetUnit(pid, id)) then Set(pid, "WARRIOR_GONE", 1) end
+end
+
+-- 替主挡灾：曲魂和韩立相邻时打开。数据没建这个能力，或没设 Inactive（自带条件、常开），就不插手
+local function SyncDangzai(pid)
+	local row = Row("UnitAbilities", AB .. "QUHUN_DANGZAI")
+	if not row or not (row.Inactive == true or row.Inactive == 1) then return end
+	local hanli = FindHanli(pid)
+	if not hanli then return end
+	local quhun = not DeathTurn(pid, QUHUN) and FindCompanion(pid, QUHUN) or nil
+	local near = quhun and Distance(hanli:GetX(), hanli:GetY(), quhun:GetX(), quhun:GetY()) == 1
+	SetAbility(hanli, AB .. "QUHUN_DANGZAI", near and 1 or 0)
 end
 
 ---------------------------------------------------------------- 首个单位有名字
@@ -428,10 +467,9 @@ local function OnGovernorAssigned(cityOwner, cityID, governorOwner, governorType
 		Set(governorOwner, "NGW_CITY", cityID)
 		Set(governorOwner, "NGW_TURN", Turn())
 	else
-		Set(governorOwner, "NGW_CITY", nil)
-		Set(governorOwner, "NGW_TURN", nil)
+		Set(governorOwner, "NGW_CITY", -1)
 	end
-	Set(governorOwner, "NGW_EST", nil)
+	Set(governorOwner, "NGW_EST", 0)
 end
 local function OnGovernorEstablished(cityOwner, cityID, governorOwner, governorType)
 	if not IsLuoyun(governorOwner) or not IsRow(Row("Governors", GOVERNOR), governorType) then return end
@@ -507,7 +545,9 @@ local function SyncPlayer(pid, city)
 	end)
 	local hanli = EnsureHanli(pid)
 	if hanli then SyncHanli(pid, hanli); BackupHanli(pid, hanli) end
-	EnsureSecond(pid)
+	for _, companion in ipairs(COMPANIONS) do EnsureCompanion(pid, companion) end
+	RemoveStartWarrior(pid)
+	SyncDangzai(pid)
 	EnsureLingyan(pid, city)
 end
 
@@ -677,15 +717,20 @@ local function OnUnitKilled(deadOwner, deadID, killerOwner, killerID)
 	if hanliDied then
 		-- 先把旧编号清掉，免得把正在消失的单位当成还活着
 		Set(deadOwner, "HANLI_SPAWNED", 1)
-		Set(deadOwner, "HANLI_ID", nil)
+		Set(deadOwner, "HANLI_ID", -1)
 		Set(deadOwner, "HANLI_X", dead.x)
 		Set(deadOwner, "HANLI_Y", dead.y)
 		if not FindUnit(deadOwner, U_HANLI, deadID) then ReviveHanli(deadOwner) end
-	elseif IsLuoyun(deadOwner) and (dead.type == U_SECOND or Get(deadOwner, "SECOND_ID") == deadID) then
-		Set(deadOwner, "SECOND_SPAWNED", 1)
-		Set(deadOwner, "SECOND_ID", nil)
-		Set(deadOwner, "SECOND_DIED", Turn())
+	elseif IsLuoyun(deadOwner) then
+		for _, companion in ipairs(COMPANIONS) do
+			if dead.type == companion.unitType or Get(deadOwner, companion.key .. "_ID") == deadID then
+				Set(deadOwner, companion.key .. "_SPAWNED", 1)
+				Set(deadOwner, companion.key .. "_ID", -1)
+				Set(deadOwner, companion.key .. "_DIED", Turn())
+			end
+		end
 	end
+	if IsLuoyun(deadOwner) then SyncDangzai(deadOwner) end
 	unitCache[CacheKey(deadOwner, deadID)] = nil
 end
 
@@ -698,9 +743,12 @@ local function OnUnitAdded(pid, unitID)
 	if not IsLuoyun(pid) or not unit then return end
 	CheckHero(pid, unit, entry.type)
 	if NoteMelee(pid, entry.type) then
-		local hanli, second = FindHanli(pid), FindSecond(pid)
+		local hanli = FindHanli(pid)
 		if hanli then SyncBaseStrength(pid, hanli) end
-		if second then SyncBaseStrength(pid, second) end
+		for _, companion in ipairs(COMPANIONS) do
+			local follower = FindCompanion(pid, companion)
+			if follower then SyncBaseStrength(pid, follower) end
+		end
 	end
 end
 local function OnUnitUpgraded(pid, unitID)
@@ -710,6 +758,7 @@ local function OnUnitMoved(pid, unitID, x, y)
 	if #LuoyunPlayers() == 0 then return end
 	local entry = CacheUnit(pid, unitID, nil, x, y)
 	if not IsLuoyun(pid) then return end
+	if entry.type == U_HANLI or entry.type == U_QUHUN then SyncDangzai(pid) end
 	if entry.type ~= U_LINGZHOU then
 		MarkContinent(pid, S(Map, "GetPlot", x, y)) -- 别的单位先踏上去的不算神风舟发现
 		return
@@ -721,6 +770,11 @@ local function OnUnitMoved(pid, unitID, x, y)
 			M(M(Player(pid), "GetReligion"), "ChangeFaithBalance", NewLandFaith(EraIndex(pid) or 0))
 		end
 	end
+end
+-- 走完或瞬移后再对一次位置：UnitMoved 触发时坐标可能还没更新
+local function OnUnitSettled(pid, unitID)
+	if not IsLuoyun(pid) then return end
+	if unitID == Get(pid, "HANLI_ID") or unitID == Get(pid, "QUHUN_ID") then SyncDangzai(pid) end
 end
 local function OnUnitPromoted(pid, unitID)
 	if not IsLuoyun(pid) or Get(pid, "HANLI_ID") ~= unitID then return end
@@ -820,6 +874,8 @@ Register(Events, "Events", "UnitKilledInCombat", OnUnitKilled)
 Register(Events, "Events", "UnitAddedToMap", OnUnitAdded)
 Register(Events, "Events", "UnitUpgraded", OnUnitUpgraded)
 Register(Events, "Events", "UnitMoved", OnUnitMoved)
+Register(Events, "Events", "UnitMoveComplete", OnUnitSettled)
+Register(Events, "Events", "UnitTeleported", OnUnitSettled)
 Register(Events, "Events", "UnitPromoted", OnUnitPromoted)
 Register(Events, "Events", "GovernorAssigned", OnGovernorAssigned)
 Register(Events, "Events", "GovernorEstablished", OnGovernorEstablished)
