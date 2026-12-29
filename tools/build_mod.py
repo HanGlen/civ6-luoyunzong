@@ -1,11 +1,12 @@
 """打包能装进游戏的 mod：复制 LuoYunZong/，用 素材/ 里的图重做美术，按实际文件改写清单，压成 zip。
 
 用法：python tools/build_mod.py
-成品在 输出/LuoYunZong 和 输出/LuoYunZong.zip，不进仓库。
+成品在 输出/，不进仓库：LuoYunZong/ 是 mod 本体，落云宗试玩包.zip 带安装程序，发给玩的人。
 """
 import re
 import shutil
 import sys
+import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -60,6 +61,32 @@ def rewrite_modinfo(friends):
     return sorted({f for f in listed if not (MOD / f).exists()})
 
 
+def bat(script):
+    """批处理只写英文，中文 Windows 不会乱码。"""
+    return ("@echo off\r\nchcp 65001 >nul\r\n"
+            f'powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0files\\{script}"\r\n'
+            "if errorlevel 1 pause\r\n").encode("ascii")
+
+
+def pack():
+    """带安装程序的试玩包。ps1 和 txt 要带 BOM、CRLF，Windows 自带的 PowerShell 5.1 才认中文。"""
+    src, path = ROOT / "tools/installer", OUT / "落云宗试玩包.zip"
+    win = lambda n: ("\ufeff" + (src / n).read_text("utf-8").replace("\r\n", "\n").replace("\n", "\r\n")).encode("utf-8")
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("落云宗/双击安装.bat", bat("install.ps1"))
+        z.writestr("落云宗/收集日志.bat", bat("collect.ps1"))
+        z.writestr("落云宗/使用说明.txt", win("使用说明.txt"))
+        for n in ("install.ps1", "collect.ps1"):
+            z.writestr(f"落云宗/files/{n}", win(n))
+        cover = ROOT / "素材/工坊封面.jpg"
+        if cover.exists():
+            z.write(cover, "落云宗/工坊封面.jpg")
+        for f in sorted(MOD.rglob("*")):
+            if f.is_file():
+                z.write(f, f"落云宗/files/LuoYunZong/{f.relative_to(MOD).as_posix()}")
+    return path
+
+
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -71,9 +98,9 @@ def main():
     for p in (MOD / "Art").glob("*.png"):  # 游戏只读 DDS
         p.unlink()
     lost = rewrite_modinfo(friend_icons())
-    shutil.make_archive(str(OUT / "LuoYunZong"), "zip", OUT, "LuoYunZong")
-    size = (OUT / "LuoYunZong.zip").stat().st_size / 1e6
-    print(f"成品：{MOD}，zip {size:.1f} MB，图 {maker.count} 张")
+    done = pack()
+    size = done.stat().st_size / 1e6
+    print(f"成品：{done}，zip {size:.1f} MB，图 {maker.count} 张")
     if maker.missing:
         print("缺图：" + "、".join(maker.missing))
     if lost:

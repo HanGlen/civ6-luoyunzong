@@ -39,21 +39,12 @@
 | LYZ_Icons.xml | `_FOW`、`_WHITE`、`_BLACK`、`_FILL`、`_SLOT` 后缀和各处尺寸 | 缺哪个会显示问号 | 未核对 |
 | LYZ_Icons.sql | 从图标库抄 `ICON_UNIT_BUILDER`、`ICON_UNIT_MILITARY_ENGINEER` | 载入 mod 时原版图标是否已经在库里（选人界面尤其要看） | 未核对 |
 
-## 模型（还没做）
+## 模型（安装时在本机借老单位的）
 
-mod 里没有 ArtDef，所以新单位、洞府、药园、灵眼之树在地图上没有模型。数据库没有「借用原版模型」的列，要用官方 ModBuddy 的 Asset Editor 生成 `Mod.Art.xml`、`.dep` 和下面这些 artdef，再在 modinfo 里加 `UpdateArt`。
+`tools/installer/install.ps1` 在玩家电脑上从游戏自带的 artdef 里抄条目、改名，生成 `ArtDefs/` 和 `LuoYunZong.dep`，再给 modinfo 加 `UpdateArt`。对照表在脚本开头。仓库里不放游戏原文件。只用自编的迷你目录测过（`tools/test_installer/run.py`），**没在真游戏里验证**：`.dep` 游戏认不认、洞府和药园的外观对不对，都要进游戏看。
 
-| artdef | 要加的条目 | 建议借用 |
-|---|---|---|
-| Units.artdef | YUJIAN、QUHUN、HANLI、DIERYUANYING | 勇士（或剑客） |
-| Units.artdef | TIHUN / QIANLANG / SHIJIN / KUILEI / LINGZHOU | 侦察兵 / 骑手 / 骑士 / 投石车 / 轻快帆船 |
-| Units.artdef | MUPEILING、XINRUYIN 和两个留守版 | 建造者 / 军事工程师 |
-| Districts.artdef | DISTRICT_LUOYUN_DONGFU | 圣地 |
-| Improvements.artdef | IMPROVEMENT_LUOYUN_YAOYUAN | 种植园 |
-| Buildings.artdef | BUILDING_LUOYUN_LINGYAN | 可以不做（市中心里的小建筑） |
-| Civilizations / Leaders / Cultures.artdef | CIVILIZATION_LUOYUN、LEADER_HANLI | 中国；领袖用静态立绘 |
+外交界面没有 3D 领袖，`Scripts/LYZ_DiploLeader.lua` 在轮到韩立时藏掉 3D 模型，露出画着韩立的背景图。要看：跟韩立谈判时有没有冒出别的领袖；看完别的文明后，他们的 3D 领袖还在不在。
 
-两件要注意的事（都没试过）：
+要注意（没试过）：
 
-- **留守版会没有模型。** `BuildCharges = 0` 时，建造者的模型会消失。补 artdef 时，两个留守版都要设 `DoNotDisplayCharges = true`。
-- **做法：** 复制原版 artdef 里的条目，改成我们的名字；手写 `.dep`；在 modinfo 里加 `UpdateArt`。先只做御剑弟子一个，地图上看得到了，再照样做其余的。
+- **留守版会没有模型。** `BuildCharges = 0` 时，建造者的模型会消失。安装程序已给两个留守版设 `DoNotDisplayCharges = true`，进游戏看是否有效。

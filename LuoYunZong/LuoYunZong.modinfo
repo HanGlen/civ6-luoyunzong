@@ -412,6 +412,12 @@
 		<AddGameplayScripts id="LYZ_IG_Scripts" criteria="LYZ_Expansion2">
 			<File>Scripts/LYZ_Gameplay.lua</File>
 		</AddGameplayScripts>
+		<AddUserInterfaces id="LYZ_IG_DiploLeader" criteria="LYZ_Expansion2">
+			<Properties>
+				<Context>InGame</Context>
+			</Properties>
+			<File>Scripts/LYZ_DiploLeader.xml</File>
+		</AddUserInterfaces>
 	</InGameActions>
 	<Files>
 		<File>Data/LYZ_Config.sql</File>
@@ -427,6 +433,8 @@
 		<File>Text/LuoYunZong_Text_zh_Hans.xml</File>
 		<File>Text/LuoYunZong_Text_en_US.xml</File>
 		<File>Scripts/LYZ_Gameplay.lua</File>
+		<File>Scripts/LYZ_DiploLeader.lua</File>
+		<File>Scripts/LYZ_DiploLeader.xml</File>
 		<File>Art/ICON_BUILDING_LUOYUN_LINGYAN_128.dds</File>
 		<File>Art/ICON_BUILDING_LUOYUN_LINGYAN_256.dds</File>
 		<File>Art/ICON_BUILDING_LUOYUN_LINGYAN_32.dds</File>
