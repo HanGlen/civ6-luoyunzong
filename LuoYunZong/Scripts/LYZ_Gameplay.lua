@@ -15,6 +15,7 @@ local JIEDAN_TIER = 2            -- 结丹：战败留 50 血
 local HUASHEN_TIER = 4           -- 化神：第二元婴
 local REFORM_TURNS = 10
 local KILL_GOLD_PERCENT = 30
+local HANLI_ERA_SCORE = 4        -- 开局只留韩立这一份时代得分
 local JIYUAN_WEIGHTS = { { "EUREKA", 25 }, { "INSPIRATION", 25 }, { "GOLD", 25 }, { "FAITH", 20 }, { "RELIC", 5 } }
 local function JiyuanGold(era) return 40 + 30 * era end      -- era：远古 0，古典 1……
 local function JiyuanFaith(era) return 25 + 20 * era end
@@ -1190,8 +1191,31 @@ local function OnTurnStarted(pid)
 	MarkHomeContinents(pid)
 	SyncPlayer(pid)
 end
+-- 开局送的韩立、曲魂、御剑弟子各触发一次「特色单位」历史时刻，共 12 分。车主定只留韩立的 4 分。
+-- 只在新开局、还没建城时看一次；那时分数还没记上，就等第一回合结束再看一次。
+local function TrimOpeningScore(pid, last)
+	local state = Get(pid, "OPENING")
+	if state == 2 then return end
+	if not state then
+		local settled = false
+		EachCity(pid, function() settled = true end)
+		if settled then Set(pid, "OPENING", 2); return end
+		Set(pid, "OPENING", 1)
+	end
+	local eras = S(Game, "GetEras")
+	local score = M(eras, "GetPlayerCurrentScore", pid) or 0
+	local extra = math.min(score - HANLI_ERA_SCORE, 2 * HANLI_ERA_SCORE)
+	if extra >= HANLI_ERA_SCORE then
+		local _, ok = M(eras, "ChangePlayerEraScore", pid, -extra)
+		Log("开局时代得分 " .. score .. "，收回 " .. extra .. (ok and "" or " 失败"))
+		Set(pid, "OPENING", 2)
+	elseif last then
+		Set(pid, "OPENING", 2)
+	end
+end
 local function OnTurnEnded(pid)
 	if not IsLuoyun(pid) then return end
+	TrimOpeningScore(pid, true)
 	local hanli = FindHanli(pid)
 	if not hanli then return end
 	-- 长春功的脚本版：这回合动过，原版不会回血，补 10
@@ -1218,7 +1242,10 @@ local function Register(source, sourceName, event, handler)
 end
 
 Register(LuaEvents, "LuaEvents", "NewGameInitialized", SyncAll)
-Register(Events, "Events", "LoadScreenClose", SyncAll)
+Register(Events, "Events", "LoadScreenClose", function()
+	SyncAll()
+	for _, pid in ipairs(LuoyunPlayers()) do TrimOpeningScore(pid) end
+end)
 Register(GameEvents, "GameEvents", "PlayerTurnStarted", OnTurnStarted)
 Register(Events, "Events", "PlayerTurnDeactivated", OnTurnEnded)
 Register(Events, "Events", "PlayerEraChanged", OnEraChanged)

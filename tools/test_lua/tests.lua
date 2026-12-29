@@ -399,5 +399,18 @@ function T.absent_luoyun_is_remembered_only_when_readable()
 	W.fire("E", "UnitMoved", 0, u.id, 9, 13); Players = real; eq(asked, 0, "不再逐个玩家问")
 	W.add_player(3, "CIVILIZATION_LUOYUN", "LEADER_HANLI"); W.load(SCRIPT); W.unit(3, "UNIT_SETTLER", 5, 5); W.fire("E", "LoadScreenClose"); eq(#W.all(3, HAN), 1, "读档重新判断")
 end
+local function eras(score)
+	W.score = score
+	Game.GetEras = function() return { GetPlayerCurrentScore = function() return W.score end, ChangePlayerEraScore = function(_, _, n) W.score = W.score + n end } end
+end
+function T.opening_score_keeps_only_hanli()
+	eras(12); start(); eq(W.score, 4, "开局"); W.score = 12; W.load(SCRIPT); W.fire("E", "LoadScreenClose"); W.fire("E", "PlayerTurnDeactivated", 0); eq(W.score, 12, "只收一次，读档不再扣"); no_errors()
+end
+function T.opening_score_recorded_late()
+	eras(0); start(); eq(W.score, 0); W.score = 13; W.fire("E", "PlayerTurnDeactivated", 0); eq(W.score, 5, "自己挣的 1 分留着"); no_errors()
+end
+function T.opening_score_ignores_running_games()
+	eras(4); start(); eq(W.score, 4); W.fire("E", "PlayerTurnDeactivated", 0); eq(W.score, 4); W.score = 20; W.fire("E", "PlayerTurnDeactivated", 0); eq(W.score, 20)
+end
 for name, f in pairs(T) do T[name] = function() f(); eq(W.bad[1], nil, "危险做法") end end
 return T
