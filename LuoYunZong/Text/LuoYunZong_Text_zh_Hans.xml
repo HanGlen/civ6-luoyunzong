@@ -20,7 +20,7 @@
 			<Text>有教无类</Text>
 		</Replace>
 		<Replace Tag="LOC_TRAIT_CIVILIZATION_LUOYUN_YOUJIAOWULEI_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>仙道渺渺，不问灵根。凡有向道之心者，皆可入我山门。[NEWLINE]每座城市建好第一个专业化区域时，+1 [ICON_Citizen] 人口。[NEWLINE]首都自带灵眼之树：[ICON_Science] 科技、[ICON_Food] 食物、[ICON_Production] 生产力、[ICON_Culture] 文化各 +1，每进入一个新时代再各 +1。[NEWLINE]机缘：任何单位清除蛮族营地或进入部落村庄时，额外随机获得一份收获：尤里卡、鼓舞、[ICON_Gold] 金币或 [ICON_Faith] 信仰，另有小概率得到遗物。数额随时代增长。</Text>
+			<Text>仙道渺渺，不问灵根。凡有向道之心者，皆可入我山门。[NEWLINE]每座城市建好第一个专业化区域时，+1 [ICON_Citizen] 人口。[NEWLINE]首都自带灵眼之树：[ICON_Science] 科技、[ICON_Food] 食物、[ICON_Production] 生产力、[ICON_Culture] 文化各 +1，每进入一个新时代再各 +1。[NEWLINE]机缘：任何单位清除蛮族营地或进入部落村庄时，额外随机获得一份收获：尤里卡、鼓舞、[ICON_Gold] 金币或 [ICON_Faith] 信仰，另有小概率得到遗物。数额随时代增长。[NEWLINE]同门故交：第一个建造者是慕沛灵，第一个军事工程师是辛如音。二人建造次数各多 1 次，用完后留下继续维修，也不会被俘。我方间谍不会死，也不会被扣押；任务失败时直接回到首都，等级保留。</Text>
 		</Replace>
 		<Replace Tag="LOC_TRAIT_LEADER_HANLI_ZHANGTIANPING_NAME" Language="zh_Hans_CN">
 			<Text>掌天瓶</Text>
@@ -242,7 +242,7 @@
 			<Text>生死历练</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_SHILIAN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>修行之路，多在生死之间。[NEWLINE]相邻 1 格内每有一个单位阵亡，永久 +1 [ICON_Strength] 战斗力，上限 +6。</Text>
+			<Text>修行之路，多在生死之间。[NEWLINE]相邻 1 格内每有一个单位阵亡，永久 +1 [ICON_Strength] 战斗力，上限 +6。曲魂和第二元婴阵亡不算。</Text>
 		</Replace>
 		<Replace Tag="LOC_PROMOTION_LUOYUN_HANLI_CHANGCHUN_NAME" Language="zh_Hans_CN">
 			<Text>长春功</Text>
@@ -416,7 +416,7 @@
 			<Text>宋玉</Text>
 		</Replace>
 		<Replace Tag="LOC_CITIZEN_LUOYUN_FEMALE_2" Language="zh_Hans_CN">
-			<Text>慕沛灵</Text>
+			<Text>墨凤舞</Text>
 		</Replace>
 		<Replace Tag="LOC_CITIZEN_LUOYUN_FEMALE_3" Language="zh_Hans_CN">
 			<Text>柳玉</Text>
@@ -425,7 +425,7 @@
 			<Text>田琴儿</Text>
 		</Replace>
 		<Replace Tag="LOC_CITIZEN_LUOYUN_FEMALE_5" Language="zh_Hans_CN">
-			<Text>辛如音</Text>
+			<Text>墨玉珠</Text>
 		</Replace>
 		<Replace Tag="LOC_CITIZEN_LUOYUN_FEMALE_6" Language="zh_Hans_CN">
 			<Text>墨彩环</Text>
@@ -578,6 +578,45 @@
 		</Replace>
 		<Replace Tag="LOC_PEDIA_UNITS_PAGE_UNIT_LUOYUN_YUJIAN_CHAPTER_HISTORY_PARA_1" Language="zh_Hans_CN">
 			<Text>御剑而行，是低阶弟子最盼着学会的本事。初时东倒西歪，摔得鼻青脸肿也是常事；待到心神与剑相合，山涧密林便都成了坦途。宗门巡山、传讯、护药诸般杂务，多交由他们奔走，也算是一番历练。</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_MUPEILING_NAME" Language="zh_Hans_CN">
+			<Text>慕沛灵</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_MUPEILING_DESCRIPTION" Language="zh_Hans_CN">
+			<Text>素手栽芝，朝露为期。药香深处，自有故人。[NEWLINE]你得到的第一个建造者便是她，不可另行建造。建造次数比普通建造者多 1 次（基础 4 次）。[NEWLINE]次数用完后不会消失，而是留守宗门，可以一直维修，但不能再新建。[NEWLINE]不会被俘：敌人碰到她时，她会退回最近的己方城市；退不回去，便在首都重新出现。</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_XINRUYIN_NAME" Language="zh_Hans_CN">
+			<Text>辛如音</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_XINRUYIN_DESCRIPTION" Language="zh_Hans_CN">
+			<Text>阵旗数面，可抵雄关；巧思一缕，能困千军。[NEWLINE]你得到的第一个军事工程师便是她，不可另行建造。建造次数比普通军事工程师多 1 次。[NEWLINE]次数用完后不会消失，而是留守宗门，可以一直维修，但不能再新建。[NEWLINE]不会被俘：敌人碰到她时，她会退回最近的己方城市；退不回去，便在首都重新出现。</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_MUPEILING_LIUSHOU_NAME" Language="zh_Hans_CN">
+			<Text>慕沛灵</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_MUPEILING_LIUSHOU_DESCRIPTION" Language="zh_Hans_CN">
+			<Text>新圃已成，旧园犹待人扶。[NEWLINE]建造次数已用完，留守宗门。只能维修，次数不限，不能再新建。不会消失，也不会被俘。</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_XINRUYIN_LIUSHOU_NAME" Language="zh_Hans_CN">
+			<Text>辛如音</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_XINRUYIN_LIUSHOU_DESCRIPTION" Language="zh_Hans_CN">
+			<Text>阵成人未去，灯下补残图。[NEWLINE]建造次数已用完，留守宗门。只能维修，次数不限，不能再新建。不会消失，也不会被俘。</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_UNITS_PAGE_UNIT_LUOYUN_MUPEILING_CHAPTER_HISTORY_PARA_1" Language="zh_Hans_CN">
+			<Text>慕沛灵是落云宗女修，掌管宗门药园。灵草性情各异，有的畏光，有的喜阴，差上一分水土便难成活，她却能一一照料妥帖。韩立平生最重灵药，对药园之事自然格外上心，二人因此渐渐熟识。她言语不多，做事极有分寸，园中之物交到她手里，向来叫人放心。</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_UNITS_PAGE_UNIT_LUOYUN_XINRUYIN_CHAPTER_HISTORY_PARA_1" Language="zh_Hans_CN">
+			<Text>辛如音自幼体弱，修为难有寸进，便将一腔心力尽付阵法之道。寻常人眼中繁复难解的阵图，她略作推演便能看出关窍，还能改旧创新，另成一家。她与擅长炼器的齐云霄相知相惜，一人布阵，一人制器，正是天作之合。韩立曾得她相助，对其阵法造诣深为叹服，也始终记着这份人情。</Text>
+		</Replace>
+		<Replace Tag="LOC_LUOYUN_MUPEILING_LIUSHOU" Language="zh_Hans_CN">
+			<Text>药圃已遍，她却不肯离去。慕沛灵的建造次数已用完，自此留守，仍可一直维修。</Text>
+		</Replace>
+		<Replace Tag="LOC_LUOYUN_XINRUYIN_LIUSHOU" Language="zh_Hans_CN">
+			<Text>阵基俱已布下，余生且守此阵。辛如音的建造次数已用完，自此留守，仍可一直维修。</Text>
+		</Replace>
+		<Replace Tag="LOC_LUOYUN_SPY_RETURN" Language="zh_Hans_CN">
+			<Text>行迹虽露，人已远遁。我方间谍脱身，现已回到首都，等级不变。</Text>
 		</Replace>
 	</LocalizedText>
 </GameData>

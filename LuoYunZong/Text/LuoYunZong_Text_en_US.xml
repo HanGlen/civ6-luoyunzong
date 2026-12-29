@@ -20,7 +20,7 @@
 			<Text>All May Enter</Text>
 		</Replace>
 		<Replace Tag="LOC_TRAIT_CIVILIZATION_LUOYUN_YOUJIAOWULEI_DESCRIPTION" Language="en_US">
-			<Text>The Way is distant and asks nothing of one's roots. All who seek it may enter our gate.[NEWLINE]Each city gains +1 [ICON_Citizen] Population when it completes its first specialty district.[NEWLINE]The Capital starts with the Spirit-Eye Tree: +1 [ICON_Science] Science, [ICON_Food] Food, [ICON_Production] Production and [ICON_Culture] Culture, and +1 more of each on entering every new era.[NEWLINE]Fated Chance: when any unit clears a Barbarian Outpost or enters a Tribal Village, gain one extra random reward: a Eureka, an Inspiration, [ICON_Gold] Gold or [ICON_Faith] Faith, with a small chance of a Relic. Amounts grow with the era.</Text>
+			<Text>The Way is distant and asks nothing of one's roots. All who seek it may enter our gate.[NEWLINE]Each city gains +1 [ICON_Citizen] Population when it completes its first specialty district.[NEWLINE]The Capital starts with the Spirit-Eye Tree: +1 [ICON_Science] Science, [ICON_Food] Food, [ICON_Production] Production and [ICON_Culture] Culture, and +1 more of each on entering every new era.[NEWLINE]Fated Chance: when any unit clears a Barbarian Outpost or enters a Tribal Village, gain one extra random reward: a Eureka, an Inspiration, [ICON_Gold] Gold or [ICON_Faith] Faith, with a small chance of a Relic. Amounts grow with the era.[NEWLINE]Old Companions: your first Builder is Mu Peiling and your first Military Engineer is Xin Ruyin. Each has 1 extra build charge, stays on to repair when her charges run out, and cannot be captured. Your Spies cannot be killed or held captive; when a mission fails they return directly to the Capital and keep their level.</Text>
 		</Replace>
 		<Replace Tag="LOC_TRAIT_LEADER_HANLI_ZHANGTIANPING_NAME" Language="en_US">
 			<Text>Heaven-Holding Vial</Text>
@@ -242,7 +242,7 @@
 			<Text>Tempered by Death</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_SHILIAN_DESCRIPTION" Language="en_US">
-			<Text>Most of the path is walked between life and death.[NEWLINE]Permanently gains +1 [ICON_Strength] Combat Strength each time a unit dies within 1 tile, up to +6.</Text>
+			<Text>Most of the path is walked between life and death.[NEWLINE]Permanently gains +1 [ICON_Strength] Combat Strength each time a unit dies within 1 tile, up to +6. Quhun and the Second Nascent Soul do not count.</Text>
 		</Replace>
 		<Replace Tag="LOC_PROMOTION_LUOYUN_HANLI_CHANGCHUN_NAME" Language="en_US">
 			<Text>Evergreen Art</Text>
@@ -416,7 +416,7 @@
 			<Text>Song Yu</Text>
 		</Replace>
 		<Replace Tag="LOC_CITIZEN_LUOYUN_FEMALE_2" Language="en_US">
-			<Text>Mu Peiling</Text>
+			<Text>Mo Fengwu</Text>
 		</Replace>
 		<Replace Tag="LOC_CITIZEN_LUOYUN_FEMALE_3" Language="en_US">
 			<Text>Liu Yu</Text>
@@ -425,7 +425,7 @@
 			<Text>Tian Qin'er</Text>
 		</Replace>
 		<Replace Tag="LOC_CITIZEN_LUOYUN_FEMALE_5" Language="en_US">
-			<Text>Xin Ruyin</Text>
+			<Text>Mo Yuzhu</Text>
 		</Replace>
 		<Replace Tag="LOC_CITIZEN_LUOYUN_FEMALE_6" Language="en_US">
 			<Text>Mo Caihuan</Text>
@@ -563,7 +563,7 @@
 		<Replace Tag="LOC_LUOYUN_ADJACENCY_YAOYUAN" Language="en_US"><Text>+{1_num} [ICON_Faith] Faith from the adjacent Spirit Herb Garden tiles.</Text></Replace>
 		<Replace Tag="LOC_LUOYUN_QUHUN_REFORM" Language="en_US"><Text>The broken husk is refined anew. Quhun has returned in your Capital.</Text></Replace>
 		<Replace Tag="LOC_LUOYUN_PREVIEW_DANGZAI" Language="en_US"><Text>+{1_Amount} Shielding the Master</Text></Replace>
-		<Replace Tag="LOC_LUOYUN_PREVIEW_SHADAN" Language="en_US"><Text>+{1_Amount} Sha Core</Text></Replace>
+		<Replace Tag="LOC_LUOYUN_PREVIEW_SHADAN" Language="en_US"><Text>+{1_Amount} Baleful Core</Text></Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_YUJIAN_NAME" Language="en_US">
 			<Text>Sword-Riding Disciple</Text>
 		</Replace>
@@ -578,6 +578,45 @@
 		</Replace>
 		<Replace Tag="LOC_PEDIA_UNITS_PAGE_UNIT_LUOYUN_YUJIAN_CHAPTER_HISTORY_PARA_1" Language="en_US">
 			<Text>To ride a sword is what every junior disciple longs to learn. At first they wobble and fall, and bruises are common; once mind and blade agree, ravine and forest become a level road. Patrols, messages and the guarding of herbs fall to them, and that too is training.</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_MUPEILING_NAME" Language="en_US">
+			<Text>Mu Peiling</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_MUPEILING_DESCRIPTION" Language="en_US">
+			<Text>She plants the spirit herbs by hand and keeps time by the morning dew; where the fragrance is deepest, an old friend waits.[NEWLINE]The first Builder you receive is Mu Peiling; she cannot be built separately. She has 1 more build charge than an ordinary Builder (4 at base).[NEWLINE]When her charges run out she does not vanish but stays on, able to repair without limit, though no longer able to build.[NEWLINE]Cannot be captured: when an enemy reaches her she withdraws to your nearest city, or failing that reappears in the Capital.</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_XINRUYIN_NAME" Language="en_US">
+			<Text>Xin Ruyin</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_XINRUYIN_DESCRIPTION" Language="en_US">
+			<Text>A few formation flags may serve for a fortress; a single clever thought may snare an army.[NEWLINE]The first Military Engineer you receive is Xin Ruyin; she cannot be built separately. She has 1 more build charge than an ordinary Military Engineer.[NEWLINE]When her charges run out she does not vanish but stays on, able to repair without limit, though no longer able to build.[NEWLINE]Cannot be captured: when an enemy reaches her she withdraws to your nearest city, or failing that reappears in the Capital.</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_MUPEILING_LIUSHOU_NAME" Language="en_US">
+			<Text>Mu Peiling</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_MUPEILING_LIUSHOU_DESCRIPTION" Language="en_US">
+			<Text>The new beds are planted; the old garden still wants tending.[NEWLINE]Her build charges are spent and she has stayed on. She can only repair, without limit, and can no longer build. She will not vanish and cannot be captured.</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_XINRUYIN_LIUSHOU_NAME" Language="en_US">
+			<Text>Xin Ruyin</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_XINRUYIN_LIUSHOU_DESCRIPTION" Language="en_US">
+			<Text>The formation stands, yet she remains, mending worn diagrams by lamplight.[NEWLINE]Her build charges are spent and she has stayed on. She can only repair, without limit, and can no longer build. She will not vanish and cannot be captured.</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_UNITS_PAGE_UNIT_LUOYUN_MUPEILING_CHAPTER_HISTORY_PARA_1" Language="en_US">
+			<Text>Mu Peiling is a cultivator of the Luoyun Sect who keeps its herb garden. Every spirit herb has its own temper: some shun the light, some love the shade, and a little wrong in soil or water will kill them, yet she tends each as it needs. Han Li valued spirit herbs above most things and took a close interest in the garden, and so the two came to know each other. She speaks little and judges well, and whatever is left in her hands is safe.</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_UNITS_PAGE_UNIT_LUOYUN_XINRUYIN_CHAPTER_HISTORY_PARA_1" Language="en_US">
+			<Text>Frail from childhood and slow to advance, Xin Ruyin gave all her heart to the art of formations. Diagrams that baffle others yield to her after a little reckoning, and she could remake old designs into something wholly her own. She and Qi Yunxiao, a gifted maker of artifacts, understood and cherished one another: she laid the formations, he forged the tools. Han Li once had her help, deeply admired her skill, and never forgot the debt.</Text>
+		</Replace>
+		<Replace Tag="LOC_LUOYUN_MUPEILING_LIUSHOU" Language="en_US">
+			<Text>The gardens are all planted, yet she will not leave. Mu Peiling has used her last build charge and stays on; she can still repair without limit.</Text>
+		</Replace>
+		<Replace Tag="LOC_LUOYUN_XINRUYIN_LIUSHOU" Language="en_US">
+			<Text>The formations are laid, and she will remain to keep them. Xin Ruyin has used her last build charge and stays on; she can still repair without limit.</Text>
+		</Replace>
+		<Replace Tag="LOC_LUOYUN_SPY_RETURN" Language="en_US">
+			<Text>The trail was found, but the quarry was gone. Your Spy has slipped away and is back in the Capital, level intact.</Text>
 		</Replace>
 	</LocalizedText>
 </GameData>
