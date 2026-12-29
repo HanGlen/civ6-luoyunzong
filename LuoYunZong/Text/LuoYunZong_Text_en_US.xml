@@ -104,7 +104,7 @@
 			<Text>Nangong Wan</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_LUOYUN_NANGONGWAN_DESCRIPTION" Language="en_US">
-			<Text>The moon is as it was, and an old friend stands near. Within the sect and without, all is in order.[NEWLINE]A Governor devoted to growth. While she is established in any of your cities, her effects apply to your entire civilization.</Text>
+			<Text>Fairy of the Moon-Veil Sect and Han Li's companion. From one city, she serves them all.</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_LUOYUN_NANGONGWAN_TITLE" Language="en_US">
 			<Text>Fairy of the Veiled Moon</Text>

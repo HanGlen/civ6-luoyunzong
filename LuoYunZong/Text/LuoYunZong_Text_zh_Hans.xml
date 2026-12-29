@@ -20,55 +20,55 @@
 			<Text>有教无类</Text>
 		</Replace>
 		<Replace Tag="LOC_TRAIT_CIVILIZATION_LUOYUN_YOUJIAOWULEI_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>仙道渺渺，不问灵根。凡有向道之心者，皆可入我山门。[NEWLINE][ICON_BULLET]收徒：城市建成首个专业化区域时，人口+1。[NEWLINE][ICON_BULLET]灵眼之树：首都科技、食物、生产力、文化各+1，每入新时代再各+1。[NEWLINE][ICON_BULLET]机缘：清除蛮族营地或进入部落村庄时，随机多得一份尤里卡、鼓舞、金币或信仰，偶得遗物。[NEWLINE][ICON_BULLET]同门：首个建造者是慕沛灵，首个军事工程师是辛如音。[NEWLINE][ICON_BULLET]间谍不死不俘，失手便回首都。</Text>
+			<Text>凡有向道之心者，皆可入我山门。[NEWLINE][ICON_BULLET]城市首个专业化区域建成时，人口+1。[NEWLINE][ICON_BULLET]首都生有灵眼之树，随时代成长。[NEWLINE][ICON_BULLET]机缘：清除蛮族营地、探访部落村庄时，随机多得一份奖励。[NEWLINE][ICON_BULLET]首个建造者为慕沛灵，首个军事工程师为辛如音。[NEWLINE][ICON_BULLET]间谍不死不俘，失手即返回首都。</Text>
 		</Replace>
 		<Replace Tag="LOC_TRAIT_LEADER_HANLI_ZHANGTIANPING_NAME" Language="zh_Hans_CN">
 			<Text>掌天瓶</Text>
 		</Replace>
 		<Replace Tag="LOC_TRAIT_LEADER_HANLI_ZHANGTIANPING_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>夜承月华，凝露一滴；草木得之，一夕百年。[NEWLINE][ICON_BULLET]种植园、药园、伐木场：科技+1，文化+1。[NEWLINE][ICON_BULLET]农场：科技+0.5，文化+0.5。[NEWLINE][ICON_BULLET]杀人夺宝：击杀敌方单位，得其战斗力30%的金币。[NEWLINE][ICON_BULLET]开局便有韩立、曲魂和一名御剑弟子。</Text>
+			<Text>凝露一滴，草木百年。[NEWLINE][ICON_BULLET]种植园、药园、伐木场：科技+1，文化+1。[NEWLINE][ICON_BULLET]农场：科技+0.5，文化+0.5。[NEWLINE][ICON_BULLET]击杀敌方单位，获得其战斗力30%的金币。[NEWLINE][ICON_BULLET]开局拥有韩立、曲魂。</Text>
 		</Replace>
 		<Replace Tag="LOC_BUILDING_LUOYUN_LINGYAN_NAME" Language="zh_Hans_CN">
 			<Text>灵眼之树</Text>
 		</Replace>
 		<Replace Tag="LOC_BUILDING_LUOYUN_LINGYAN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>灵脉所钟，生此一木。根连地肺，叶落云间。[NEWLINE][ICON_BULLET]首都自动拥有，无需建造。[NEWLINE][ICON_BULLET]科技、食物、生产力、文化各+1，每入新时代再各+1。</Text>
+			<Text>灵脉所钟，生此一木。[NEWLINE][ICON_BULLET]首都专属，自行生长。[NEWLINE][ICON_BULLET]科技、食物、生产力、文化各+1，每个新时代再各+1。</Text>
 		</Replace>
 		<Replace Tag="LOC_DISTRICT_LUOYUN_DONGFU_NAME" Language="zh_Hans_CN">
 			<Text>洞府</Text>
 		</Replace>
 		<Replace Tag="LOC_DISTRICT_LUOYUN_DONGFU_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>依山而辟，引脉而居。山愈深，灵气愈盛。[NEWLINE][ICON_BULLET]替代圣地，造价减半。[NEWLINE][ICON_BULLET]每座相邻山脉：信仰+2。[NEWLINE][ICON_BULLET]每个相邻药园或种植园：信仰+1。[NEWLINE][ICON_BULLET]其余相邻加成与圣地相同。</Text>
+			<Text>山愈深，灵气愈盛。[NEWLINE][ICON_BULLET]替代圣地，造价减半。[NEWLINE][ICON_BULLET]每座相邻山脉：信仰+2。[NEWLINE][ICON_BULLET]每个相邻药园、种植园：信仰+1。</Text>
 		</Replace>
 		<Replace Tag="LOC_IMPROVEMENT_LUOYUN_YAOYUAN_NAME" Language="zh_Hans_CN">
 			<Text>药园</Text>
 		</Replace>
 		<Replace Tag="LOC_IMPROVEMENT_LUOYUN_YAOYUAN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>辟地三分，种药百年。守得云开，自有灵香。[NEWLINE][ICON_BULLET]每座城市限建一座。[NEWLINE][ICON_BULLET]食物+1，信仰+1。[NEWLINE][ICON_BULLET]每相邻一个药园或种植园：信仰+1。[NEWLINE][ICON_BULLET]与洞府相邻：科技+1。[NEWLINE][ICON_BULLET]建于平原、草原及其丘陵。</Text>
+			<Text>种药百年，自有灵香。[NEWLINE][ICON_BULLET]每城限一座，建于平原、草原及其丘陵。[NEWLINE][ICON_BULLET]食物+1，信仰+1。[NEWLINE][ICON_BULLET]每个相邻药园、种植园：信仰+1。[NEWLINE][ICON_BULLET]与洞府相邻：科技+1。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_HANLI_NAME" Language="zh_Hans_CN">
 			<Text>韩立</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_HANLI_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>山路独行，不与人争；真到争时，不留后患。[NEWLINE][ICON_BULLET]全场唯一，战败不死，遁回首都。[NEWLINE][ICON_BULLET]战斗力随我方最强近战单位提升，另加境界加成。[NEWLINE][ICON_BULLET]身旁有单位阵亡，战斗力永久+1，至多+6。[NEWLINE][ICON_BULLET]古典筑基：无视地形。[NEWLINE][ICON_BULLET]中世纪结丹：瞬移远处。[NEWLINE][ICON_BULLET]文艺复兴元婴：助友压敌。[NEWLINE][ICON_BULLET]工业化神：分出第二元婴。</Text>
+			<Text>不与人争；真到争时，不留后患。[NEWLINE][ICON_BULLET]唯一。战败不死，遁回首都。[NEWLINE][ICON_BULLET]战斗力随我方最强近战单位提升。[NEWLINE][ICON_BULLET]相邻单位阵亡，战斗力永久+1，至多+6。[NEWLINE][ICON_BULLET]筑基（古典）：无视地形。[NEWLINE][ICON_BULLET]结丹（中世纪）：瞬移。[NEWLINE][ICON_BULLET]元婴（文艺复兴）：神识助友，威压制敌。[NEWLINE][ICON_BULLET]化神（工业）：分出第二元婴。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_DIERYUANYING_NAME" Language="zh_Hans_CN">
 			<Text>第二元婴</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_DIERYUANYING_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>一念分身，化为二我。本尊未动，分神已至。[NEWLINE][ICON_BULLET]韩立化神时现身，全场唯一，不可建造。[NEWLINE][ICON_BULLET]战斗力同我方最强近战单位；移动力4，无视地形。[NEWLINE][ICON_BULLET]阵亡10回合后，在首都重新凝聚。</Text>
+			<Text>本尊未动，分神已至。[NEWLINE][ICON_BULLET]唯一。韩立化神时现身。[NEWLINE][ICON_BULLET]战斗力同我方最强近战单位。[NEWLINE][ICON_BULLET]无视地形。[NEWLINE][ICON_BULLET]阵亡后10回合，于首都重聚。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_QUHUN_NAME" Language="zh_Hans_CN">
 			<Text>曲魂</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_QUHUN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>形骸虽异，步履犹随。不问来处，只守一人。[NEWLINE][ICON_BULLET]开局跟随韩立，全场唯一，不可建造。[NEWLINE][ICON_BULLET]战斗力同我方最强近战单位；移动力3。[NEWLINE][ICON_BULLET]受伤不减战斗力；中世纪起战斗力+3。[NEWLINE][ICON_BULLET]与韩立相邻时，韩立防御+5。[NEWLINE][ICON_BULLET]阵亡10回合后，在首都重新炼成。</Text>
+			<Text>不问来处，只守一人。[NEWLINE][ICON_BULLET]唯一。开局跟随韩立。[NEWLINE][ICON_BULLET]战斗力同我方最强近战单位，中世纪起再+3。[NEWLINE][ICON_BULLET]受伤不减战斗力。[NEWLINE][ICON_BULLET]与韩立相邻时，韩立防御+5。[NEWLINE][ICON_BULLET]阵亡后10回合，于首都重炼。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_TIHUN_NAME" Language="zh_Hans_CN">
 			<Text>啼魂兽</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_TIHUN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>一声低啼，百鬼噤声。[NEWLINE][ICON_BULLET]替代侦察兵。对蛮族战斗力+12。[NEWLINE][ICON_BULLET]第一只名为「啼魂」。</Text>
+			<Text>一声低啼，百鬼噤声。[NEWLINE][ICON_BULLET]替代侦察兵。[NEWLINE][ICON_BULLET]对蛮族战斗力+12。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_TIHUN_HERO_NAME" Language="zh_Hans_CN">
 			<Text>啼魂</Text>
@@ -77,7 +77,7 @@
 			<Text>千浪修士</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_QIANLANG_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>身随浪起，一浪未平，人在千里。[NEWLINE][ICON_BULLET]替代骑手，不需要马。[NEWLINE][ICON_BULLET]无视地形；攻击后仍可移动。[NEWLINE][ICON_BULLET]第一位是吕洛，战斗力+5。</Text>
+			<Text>一浪未平，人在千里。[NEWLINE][ICON_BULLET]替代骑手，不需要马。[NEWLINE][ICON_BULLET]无视地形，攻击后仍可移动。[NEWLINE][ICON_BULLET]首位为吕洛，战斗力+5。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_QIANLANG_HERO_NAME" Language="zh_Hans_CN">
 			<Text>吕洛</Text>
@@ -86,25 +86,25 @@
 			<Text>噬金虫</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_SHIJIN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>金铁入口，不过一餐。[NEWLINE][ICON_BULLET]替代骑士，不需要铁。[NEWLINE][ICON_BULLET]移动力5；无视地形和敌方控制区。</Text>
+			<Text>金铁入口，不过一餐。[NEWLINE][ICON_BULLET]替代骑士，不需要铁。[NEWLINE][ICON_BULLET]无视地形和敌方控制区。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_KUILEI_NAME" Language="zh_Hans_CN">
 			<Text>大衍傀儡</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_KUILEI_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>木石为骨，神念为引。不言不惧，令出即行。[NEWLINE][ICON_BULLET]替代投石机，没有维护费。[NEWLINE][ICON_BULLET]移动后仍可攻击。</Text>
+			<Text>不言不惧，令出即行。[NEWLINE][ICON_BULLET]替代投石机，无维护费。[NEWLINE][ICON_BULLET]移动后仍可攻击。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_LINGZHOU_NAME" Language="zh_Hans_CN">
 			<Text>神风舟</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_LINGZHOU_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>乘风而起，沧海不过一苇之遥。[NEWLINE][ICON_BULLET]替代轻快帆船，早一个时代即可建造。[NEWLINE][ICON_BULLET]每发现一块新大陆，获得信仰。</Text>
+			<Text>沧海不过一苇之遥。[NEWLINE][ICON_BULLET]替代轻快帆船，提前一个时代解锁。[NEWLINE][ICON_BULLET]每发现一块新大陆，获得信仰。</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_LUOYUN_NANGONGWAN_NAME" Language="zh_Hans_CN">
 			<Text>南宫婉</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_LUOYUN_NANGONGWAN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>月色如旧，故人在侧。宗门内外，自此井然。[NEWLINE][ICON_BULLET]专管发育的总督。派驻任意一城，效果惠及全文明。</Text>
+			<Text>掩月宗仙子，韩立道侣。居一城，而惠及全宗。</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_LUOYUN_NANGONGWAN_TITLE" Language="zh_Hans_CN">
 			<Text>掩月仙子</Text>
@@ -116,175 +116,175 @@
 			<Text>掩月仙子</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_YANYUE_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>轻云掩月，一诺千山。[NEWLINE]全文明可用 [ICON_Faith] 信仰购买平民单位，享 8 折；也可用 [ICON_Faith] 信仰原价购买陆地战斗单位。用 [ICON_Gold] 金币购买平民单位，同享 8 折。</Text>
+			<Text>轻云掩月，一诺千山。[NEWLINE][ICON_BULLET]所有城市可用 [ICON_Faith] 信仰购买平民单位和陆地战斗单位。[NEWLINE][ICON_BULLET]平民单位的 [ICON_Faith] 信仰、[ICON_Gold] 金币价格 -20%。</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_DIYUN_NAME" Language="zh_Hans_CN">
 			<Text>宗门底蕴</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_DIYUN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>千年积累，不在一朝；一朝取用，如探囊中。[NEWLINE]全文明可用 [ICON_Faith] 信仰购买建筑，享 8 折；用 [ICON_Gold] 金币购买，同享 8 折。</Text>
+			<Text>千年积累，取用如探囊。[NEWLINE][ICON_BULLET]所有城市可用 [ICON_Faith] 信仰购买建筑。[NEWLINE][ICON_BULLET]建筑的 [ICON_Faith] 信仰、[ICON_Gold] 金币价格 -20%。</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_TAOLI_NAME" Language="zh_Hans_CN">
 			<Text>桃李满天下</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_TAOLI_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>桃李不言，下自成蹊。[NEWLINE]每建立一座新城，获得一个建造者。</Text>
+			<Text>桃李不言，下自成蹊。[NEWLINE][ICON_BULLET]新城建立时，获得一名建造者。</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_KAISHAN_NAME" Language="zh_Hans_CN">
 			<Text>开山立派</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_KAISHAN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>劈石为门，划地为界。自此一方山水，归我宗门。[NEWLINE]新城建立时，额外多占一圈地块。</Text>
+			<Text>劈石为门，划地为界。[NEWLINE][ICON_BULLET]新城建立时，领土外扩一圈。</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_DONGTIAN_NAME" Language="zh_Hans_CN">
 			<Text>洞天福地</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_DONGTIAN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>洞中别有日月，开门即是仙家。[NEWLINE]洞府建成时，自带第一级建筑（神社）。</Text>
+			<Text>洞中别有日月。[NEWLINE][ICON_BULLET]洞府建成时，自带神社。</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_DAOLV_NAME" Language="zh_Hans_CN">
 			<Text>双修道侣</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_DAOLV_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>大道漫漫，幸得一人同行。[NEWLINE]每进入一个新时代，获得一个总督头衔。</Text>
+			<Text>大道漫漫，幸得一人同行。[NEWLINE][ICON_BULLET]每个新时代，获得一个总督头衔。</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_QUHUN_WUWEI_NAME" Language="zh_Hans_CN">
 			<Text>尸身无畏</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_QUHUN_WUWEI_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>不知痛楚，何来退意。[NEWLINE]受伤时战斗力不会降低。</Text>
+			<Text>受伤不减战斗力。</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_QUHUN_DANGZAI_NAME" Language="zh_Hans_CN">
 			<Text>替主挡灾</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_QUHUN_DANGZAI_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>刀剑加身，先过此躯。[NEWLINE]曲魂与韩立相邻时，韩立防御 +5 [ICON_Strength] 战斗力。</Text>
+			<Text>与曲魂相邻时，韩立防御 +5 [ICON_Strength] 战斗力。</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_QUHUN_SHADAN_NAME" Language="zh_Hans_CN">
 			<Text>煞丹</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_QUHUN_SHADAN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>煞气凝丹，凶威自生。[NEWLINE]进入中世纪后，自身 +3 [ICON_Strength] 战斗力。</Text>
+			<Text>+3 [ICON_Strength] 战斗力。</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_TIHUN_NAME" Language="zh_Hans_CN">
 			<Text>啼魂</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_TIHUN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>凶戾之徒，闻声胆丧。[NEWLINE]与蛮族作战时 +12 [ICON_Strength] 战斗力。</Text>
+			<Text>对蛮族 +12 [ICON_Strength] 战斗力。</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_QIANLANG_NAME" Language="zh_Hans_CN">
 			<Text>千浪诀</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_QIANLANG_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>一浪方落，一浪又起。[NEWLINE]无视地形的 [ICON_Movement] 移动力消耗；攻击后仍可移动。</Text>
+			<Text>无视地形，攻击后仍可移动。</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_LVLUO_NAME" Language="zh_Hans_CN">
 			<Text>吕洛</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_LVLUO_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>宗门长老，修为自非寻常弟子可比。[NEWLINE]+5 [ICON_Strength] 战斗力。</Text>
+			<Text>+5 [ICON_Strength] 战斗力。</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_SHIJIN_NAME" Language="zh_Hans_CN">
 			<Text>噬金</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_SHIJIN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>振翅成云，坚城利刃皆不能阻。[NEWLINE]无视地形的 [ICON_Movement] 移动力消耗；无视敌方控制区。</Text>
+			<Text>无视地形和敌方控制区。</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_KUILEI_NAME" Language="zh_Hans_CN">
 			<Text>傀儡术</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_KUILEI_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>一念既动，且行且战。[NEWLINE]移动后仍可攻击。</Text>
+			<Text>移动后仍可攻击。</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_LINGZHOU_NAME" Language="zh_Hans_CN">
 			<Text>御风</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_LINGZHOU_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>海外有山，山外有缘。[NEWLINE]每发现一块新大陆，获得 [ICON_Faith] 信仰。</Text>
+			<Text>每发现一块新大陆，获得 [ICON_Faith] 信仰。</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_LUOYANBU_NAME" Language="zh_Hans_CN">
 			<Text>罗烟步</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_LUOYANBU_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>步若轻烟，来去无痕。打不过，总还走得掉。[NEWLINE]炼气期神通。[ICON_Movement] 移动力为 4；战败不死，遁回首都，只剩 1 点生命值。</Text>
+			<Text>战败不死，遁回首都，生命值仅余 1。</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_YUQI_NAME" Language="zh_Hans_CN">
 			<Text>御器飞行</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_YUQI_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>足踏法器，俯看群山。[NEWLINE]筑基期神通。移动时无视地形的 [ICON_Movement] 移动力消耗。</Text>
+			<Text>无视地形。</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_FENGLEICHI_NAME" Language="zh_Hans_CN">
 			<Text>风雷翅</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_FENGLEICHI_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>风雷一动，人已在百里之外。[NEWLINE]结丹期神通。可从己方领土瞬移到远处，如同空降；战败遁回首都时，保留 50 点生命值。</Text>
+			<Text>可从己方领土瞬移至远处。战败遁回首都时，保留 50 点生命值。</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_SHENSHI_NAME" Language="zh_Hans_CN">
 			<Text>神识</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_SHENSHI_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>神识所覆，纤毫毕现；同门得之，如有神助。[NEWLINE]元婴期神通。2 格内的友军 +5 [ICON_Strength] 战斗力、+2 [ICON_Movement] 移动力。</Text>
+			<Text>2 格内友军 +5 [ICON_Strength] 战斗力、+2 [ICON_Movement] 移动力。</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_WEIYA_NAME" Language="zh_Hans_CN">
 			<Text>神识威压</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_WEIYA_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>不发一招，四座皆寒。[NEWLINE]元婴期神通。相邻敌方单位 -5 [ICON_Strength] 战斗力、-1 [ICON_Movement] 移动力。</Text>
+			<Text>相邻敌军 -5 [ICON_Strength] 战斗力、-1 [ICON_Movement] 移动力。</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_JINGJIE_NAME" Language="zh_Hans_CN">
 			<Text>境界加成</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_JINGJIE_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>一重境界，一重天地。[NEWLINE][ICON_Strength] 战斗力随境界提升：炼气 +0，筑基 +1，结丹 +2，元婴 +3，化神 +4。</Text>
+			<Text>[ICON_Strength] 战斗力：筑基 +1，结丹 +2，元婴 +3，化神 +4。</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_SHILIAN_NAME" Language="zh_Hans_CN">
 			<Text>生死历练</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_SHILIAN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>修行之路，多在生死之间。[NEWLINE]相邻 1 格内每有一个单位阵亡，永久 +1 [ICON_Strength] 战斗力，上限 +6。曲魂和第二元婴阵亡不算。</Text>
+			<Text>相邻单位阵亡时，永久 +1 [ICON_Strength] 战斗力，至多 +6。曲魂、第二元婴除外。</Text>
 		</Replace>
 		<Replace Tag="LOC_PROMOTION_LUOYUN_HANLI_CHANGCHUN_NAME" Language="zh_Hans_CN">
 			<Text>长春功</Text>
 		</Replace>
 		<Replace Tag="LOC_PROMOTION_LUOYUN_HANLI_CHANGCHUN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>草木长春，气息绵长。[NEWLINE]行动之后，仍可回复生命值。</Text>
+			<Text>行动后仍可回复生命值。</Text>
 		</Replace>
 		<Replace Tag="LOC_PROMOTION_LUOYUN_HANLI_LIANQI_NAME" Language="zh_Hans_CN">
 			<Text>敛气术</Text>
 		</Replace>
 		<Replace Tag="LOC_PROMOTION_LUOYUN_HANLI_LIANQI_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>锋芒尽敛，泯然众人。[NEWLINE]敌人只有与韩立相邻时，才能看见他。</Text>
+			<Text>仅相邻的敌人能看见韩立。</Text>
 		</Replace>
 		<Replace Tag="LOC_PROMOTION_LUOYUN_HANLI_DAYAN_NAME" Language="zh_Hans_CN">
 			<Text>大衍诀</Text>
 		</Replace>
 		<Replace Tag="LOC_PROMOTION_LUOYUN_HANLI_DAYAN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>分神化念，洞察入微。[NEWLINE]视野 +2；相邻友军 +3 [ICON_Strength] 战斗力。</Text>
+			<Text>视野 +2。相邻友军 +3 [ICON_Strength] 战斗力。</Text>
 		</Replace>
 		<Replace Tag="LOC_PROMOTION_LUOYUN_HANLI_MINGWANG_NAME" Language="zh_Hans_CN">
 			<Text>明王诀</Text>
 		</Replace>
 		<Replace Tag="LOC_PROMOTION_LUOYUN_HANLI_MINGWANG_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>身如金刚，不动如山。[NEWLINE]防御时 +7 [ICON_Strength] 战斗力。</Text>
+			<Text>防御时 +7 [ICON_Strength] 战斗力。</Text>
 		</Replace>
 		<Replace Tag="LOC_PROMOTION_LUOYUN_HANLI_QINGZHU_NAME" Language="zh_Hans_CN">
 			<Text>青竹蜂云剑</Text>
 		</Replace>
 		<Replace Tag="LOC_PROMOTION_LUOYUN_HANLI_QINGZHU_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>青光乍起，剑鸣如蜂。[NEWLINE]每回合可多攻击一次。</Text>
+			<Text>每回合可多攻击一次。</Text>
 		</Replace>
 		<Replace Tag="LOC_PROMOTION_LUOYUN_HANLI_FANSHENG_NAME" Language="zh_Hans_CN">
 			<Text>梵圣真魔功</Text>
 		</Replace>
 		<Replace Tag="LOC_PROMOTION_LUOYUN_HANLI_FANSHENG_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>愈战愈凶，百创不退。[NEWLINE]受伤时战斗力不会降低。</Text>
+			<Text>受伤不减战斗力。</Text>
 		</Replace>
 		<Replace Tag="LOC_PROMOTION_LUOYUN_HANLI_XUTIANDING_NAME" Language="zh_Hans_CN">
 			<Text>虚天鼎</Text>
 		</Replace>
 		<Replace Tag="LOC_PROMOTION_LUOYUN_HANLI_XUTIANDING_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>鼎中乾坤，敌尽则元气自复。[NEWLINE]击杀单位后，回复 50 点生命值。</Text>
+			<Text>击杀单位后，回复 50 点生命值。</Text>
 		</Replace>
 		<Replace Tag="LOC_LUOYUN_PREVIEW_TIHUN" Language="zh_Hans_CN">
 			<Text>+{1_Amount} 啼魂克蛮</Text>
@@ -518,63 +518,63 @@
 			<Text>藏拙</Text>
 		</Replace>
 		<Replace Tag="LOC_AGENDA_HANLI_CANGZHUO_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>锋芒不露，各自清修。[NEWLINE]喜欢不来招惹他的邻居，不喜欢四处宣战的文明。</Text>
+			<Text>喜欢与世无争的文明，不喜欢四处宣战的文明。</Text>
 		</Replace>
 		<Replace Tag="LOC_LUOYUN_JIYUAN_TITLE" Language="zh_Hans_CN">
 			<Text>机缘</Text>
 		</Replace>
 		<Replace Tag="LOC_LUOYUN_JIYUAN_EUREKA" Language="zh_Hans_CN">
-			<Text>荒山古洞，残简半卷。道友，此物与你有缘。获得一次尤里卡。</Text>
+			<Text>荒山古洞，残简半卷。获得一次尤里卡。</Text>
 		</Replace>
 		<Replace Tag="LOC_LUOYUN_JIYUAN_INSPIRATION" Language="zh_Hans_CN">
-			<Text>石壁之上，前人留字数行，观之若有所悟。获得一次鼓舞。</Text>
+			<Text>石壁留字，观之有悟。获得一次鼓舞。</Text>
 		</Replace>
 		<Replace Tag="LOC_LUOYUN_JIYUAN_GOLD" Language="zh_Hans_CN">
-			<Text>角落里遗下一只储物袋，禁制已消，主人想是不会回来了。获得 {1_Amount} [ICON_Gold] 金币。</Text>
+			<Text>拾得一只无主储物袋。获得 {1_Amount} [ICON_Gold] 金币。</Text>
 		</Replace>
 		<Replace Tag="LOC_LUOYUN_JIYUAN_FAITH" Language="zh_Hans_CN">
-			<Text>此地竟有一缕灵脉未散，静坐片刻，心神俱清。获得 {1_Amount} [ICON_Faith] 信仰。</Text>
+			<Text>此地灵脉未散。获得 {1_Amount} [ICON_Faith] 信仰。</Text>
 		</Replace>
 		<Replace Tag="LOC_LUOYUN_JIYUAN_RELIC" Language="zh_Hans_CN">
-			<Text>尘土之下，宝光隐隐，竟是一件古修遗宝。获得一件遗物。</Text>
+			<Text>尘土之下，竟是古修遗宝。获得一件遗物。</Text>
 		</Replace>
 		<Replace Tag="LOC_LUOYUN_BREAKTHROUGH_1" Language="zh_Hans_CN">
-			<Text>道基初成，仙途方启。韩立晋入筑基期，习得「御器飞行」，境界加成升至 +1 [ICON_Strength] 战斗力。</Text>
+			<Text>道基初成。韩立晋入筑基期，习得「御器飞行」，[ICON_Strength] 战斗力+1。</Text>
 		</Replace>
 		<Replace Tag="LOC_LUOYUN_BREAKTHROUGH_2" Language="zh_Hans_CN">
-			<Text>丹成一粒，气象一新。韩立晋入结丹期，炼成「风雷翅」，境界加成升至 +2 [ICON_Strength] 战斗力。</Text>
+			<Text>金丹既成。韩立晋入结丹期，炼成「风雷翅」，[ICON_Strength] 战斗力+1。</Text>
 		</Replace>
 		<Replace Tag="LOC_LUOYUN_BREAKTHROUGH_3" Language="zh_Hans_CN">
-			<Text>丹破婴生，天象为之变色。韩立晋入元婴期，习得「神识」与「神识威压」，境界加成升至 +3 [ICON_Strength] 战斗力。</Text>
+			<Text>丹破婴生。韩立晋入元婴期，习得「神识」「神识威压」，[ICON_Strength] 战斗力+1。</Text>
 		</Replace>
 		<Replace Tag="LOC_LUOYUN_BREAKTHROUGH_4" Language="zh_Hans_CN">
-			<Text>神与天合，此界已近巅峰。韩立晋入化神期，分出「第二元婴」，现身于他身旁；境界加成升至 +4 [ICON_Strength] 战斗力。</Text>
+			<Text>神与天合。韩立晋入化神期，分出「第二元婴」，[ICON_Strength] 战斗力+1。</Text>
 		</Replace>
 		<Replace Tag="LOC_LUOYUN_HANLI_ESCAPE_1" Language="zh_Hans_CN">
-			<Text>留得青山在。韩立借罗烟步脱身，已遁回首都，只余 1 点生命值，须好生调养。</Text>
+			<Text>留得青山在。韩立遁回首都，仅余 1 点生命值。</Text>
 		</Replace>
 		<Replace Tag="LOC_LUOYUN_HANLI_ESCAPE_2" Language="zh_Hans_CN">
-			<Text>风雷一闪，人已无踪。韩立展动风雷翅遁回首都，尚余 50 点生命值。</Text>
+			<Text>风雷一闪。韩立遁回首都，尚余 50 点生命值。</Text>
 		</Replace>
 		<Replace Tag="LOC_LUOYUN_DIERYUANYING_REFORM" Language="zh_Hans_CN">
-			<Text>散而复聚，一灵不灭。第二元婴已在首都重新凝聚，生命值全满。</Text>
+			<Text>散而复聚。第二元婴重现于首都。</Text>
 		</Replace>
 		<Replace Tag="LOC_LUOYUN_ADJACENCY_PLANTATION" Language="zh_Hans_CN"><Text>+{1_num} [ICON_Faith] 信仰来自相邻的种植园</Text></Replace>
 		<Replace Tag="LOC_LUOYUN_ADJACENCY_YAOYUAN" Language="zh_Hans_CN"><Text>+{1_num} [ICON_Faith] 信仰来自相邻的药园</Text></Replace>
-		<Replace Tag="LOC_LUOYUN_QUHUN_REFORM" Language="zh_Hans_CN"><Text>残躯再炼，旧仆归来。曲魂已在首都重新炼成。</Text></Replace>
+		<Replace Tag="LOC_LUOYUN_QUHUN_REFORM" Language="zh_Hans_CN"><Text>残躯再炼。曲魂重归首都。</Text></Replace>
 		<Replace Tag="LOC_LUOYUN_PREVIEW_DANGZAI" Language="zh_Hans_CN"><Text>+{1_Amount} 替主挡灾</Text></Replace>
 		<Replace Tag="LOC_LUOYUN_PREVIEW_SHADAN" Language="zh_Hans_CN"><Text>+{1_Amount} 煞丹</Text></Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_YUJIAN_NAME" Language="zh_Hans_CN">
 			<Text>御剑弟子</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_YUJIAN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>初学御剑，已觉千山不远。[NEWLINE][ICON_BULLET]替代勇士。移动时无视地形。</Text>
+			<Text>初学御剑，已觉千山不远。[NEWLINE][ICON_BULLET]替代勇士。[NEWLINE][ICON_BULLET]无视地形。</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_YUJIAN_NAME" Language="zh_Hans_CN">
 			<Text>御剑术</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_YUJIAN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>剑光所至，山川无阻。[NEWLINE]移动时无视地形的 [ICON_Movement] 移动力消耗。</Text>
+			<Text>无视地形。</Text>
 		</Replace>
 		<Replace Tag="LOC_PEDIA_UNITS_PAGE_UNIT_LUOYUN_YUJIAN_CHAPTER_HISTORY_PARA_1" Language="zh_Hans_CN">
 			<Text>御剑而行，是低阶弟子最盼着学会的本事。初时东倒西歪，摔得鼻青脸肿也是常事；待到心神与剑相合，山涧密林便都成了坦途。宗门巡山、传讯、护药诸般杂务，多交由他们奔走，也算是一番历练。</Text>
@@ -583,25 +583,25 @@
 			<Text>慕沛灵</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_MUPEILING_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>素手栽芝，朝露为期。药香深处，自有故人。[NEWLINE][ICON_BULLET]你的第一个建造者，不可另行建造。[NEWLINE][ICON_BULLET]建造次数+1；用完后留守宗门，可一直维修。[NEWLINE][ICON_BULLET]不会被俘，遇敌便退回己方城市。</Text>
+			<Text>药香深处，自有故人。[NEWLINE][ICON_BULLET]唯一。首个建造者即为慕沛灵。[NEWLINE][ICON_BULLET]建造次数+1，用尽后仍可维修。[NEWLINE][ICON_BULLET]不会被俘。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_XINRUYIN_NAME" Language="zh_Hans_CN">
 			<Text>辛如音</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_XINRUYIN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>阵旗数面，可抵雄关；巧思一缕，能困千军。[NEWLINE][ICON_BULLET]你的第一个军事工程师，不可另行建造。[NEWLINE][ICON_BULLET]建造次数+1；用完后留守宗门，可一直维修。[NEWLINE][ICON_BULLET]不会被俘，遇敌便退回己方城市。</Text>
+			<Text>阵旗数面，可抵雄关。[NEWLINE][ICON_BULLET]唯一。首个军事工程师即为辛如音。[NEWLINE][ICON_BULLET]建造次数+1，用尽后仍可维修。[NEWLINE][ICON_BULLET]不会被俘。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_MUPEILING_LIUSHOU_NAME" Language="zh_Hans_CN">
 			<Text>慕沛灵</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_MUPEILING_LIUSHOU_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>新圃已成，旧园犹待人扶。[NEWLINE]建造次数已用完，留守宗门。只能维修，次数不限，不能再新建。不会消失，也不会被俘。</Text>
+			<Text>新圃已成，旧园犹待人扶。[NEWLINE][ICON_BULLET]可无限次维修。[NEWLINE][ICON_BULLET]不会被俘。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_XINRUYIN_LIUSHOU_NAME" Language="zh_Hans_CN">
 			<Text>辛如音</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_XINRUYIN_LIUSHOU_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>阵成人未去，灯下补残图。[NEWLINE]建造次数已用完，留守宗门。只能维修，次数不限，不能再新建。不会消失，也不会被俘。</Text>
+			<Text>阵成人未去，灯下补残图。[NEWLINE][ICON_BULLET]可无限次维修。[NEWLINE][ICON_BULLET]不会被俘。</Text>
 		</Replace>
 		<Replace Tag="LOC_PEDIA_UNITS_PAGE_UNIT_LUOYUN_MUPEILING_CHAPTER_HISTORY_PARA_1" Language="zh_Hans_CN">
 			<Text>慕沛灵是落云宗女修，掌管宗门药园。灵草性情各异，有的畏光，有的喜阴，差上一分水土便难成活，她却能一一照料妥帖。韩立平生最重灵药，对药园之事自然格外上心，二人因此渐渐熟识。她言语不多，做事极有分寸，园中之物交到她手里，向来叫人放心。</Text>
@@ -610,13 +610,13 @@
 			<Text>辛如音自幼体弱，修为难有寸进，便将一腔心力尽付阵法之道。寻常人眼中繁复难解的阵图，她略作推演便能看出关窍，还能改旧创新，另成一家。她与擅长炼器的齐云霄相知相惜，一人布阵，一人制器，正是天作之合。韩立曾得她相助，对其阵法造诣深为叹服，也始终记着这份人情。</Text>
 		</Replace>
 		<Replace Tag="LOC_LUOYUN_MUPEILING_LIUSHOU" Language="zh_Hans_CN">
-			<Text>药圃已遍，她却不肯离去。慕沛灵的建造次数已用完，自此留守，仍可一直维修。</Text>
+			<Text>药圃已遍，她却不肯离去。慕沛灵此后仍可维修。</Text>
 		</Replace>
 		<Replace Tag="LOC_LUOYUN_XINRUYIN_LIUSHOU" Language="zh_Hans_CN">
-			<Text>阵基俱已布下，余生且守此阵。辛如音的建造次数已用完，自此留守，仍可一直维修。</Text>
+			<Text>阵基已布，余生守此。辛如音此后仍可维修。</Text>
 		</Replace>
 		<Replace Tag="LOC_LUOYUN_SPY_RETURN" Language="zh_Hans_CN">
-			<Text>行迹虽露，人已远遁。我方间谍脱身，现已回到首都，等级不变。</Text>
+			<Text>行迹虽露，人已远遁。间谍返回首都，等级不变。</Text>
 		</Replace>
 	</LocalizedText>
 </GameData>
