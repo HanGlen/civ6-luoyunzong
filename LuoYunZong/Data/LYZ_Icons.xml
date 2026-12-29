@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 图标。每张图一个图标，图集名 = ATLAS_ + 图标名，文件名 = 图标名_尺寸.dds。慕沛灵、辛如音的图标在 LYZ_Icons.sql。 -->
+<GameData>
+	<IconTextureAtlases>
+		<Row Name="ATLAS_ICON_BUILDING_LUOYUN_LINGYAN" IconSize="32" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_BUILDING_LUOYUN_LINGYAN_32.dds"/>
+		<Row Name="ATLAS_ICON_BUILDING_LUOYUN_LINGYAN" IconSize="38" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_BUILDING_LUOYUN_LINGYAN_38.dds"/>
+		<Row Name="ATLAS_ICON_BUILDING_LUOYUN_LINGYAN" IconSize="50" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_BUILDING_LUOYUN_LINGYAN_50.dds"/>
+		<Row Name="ATLAS_ICON_BUILDING_LUOYUN_LINGYAN" IconSize="64" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_BUILDING_LUOYUN_LINGYAN_64.dds"/>
+		<Row Name="ATLAS_ICON_BUILDING_LUOYUN_LINGYAN" IconSize="80" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_BUILDING_LUOYUN_LINGYAN_80.dds"/>
+		<Row Name="ATLAS_ICON_BUILDING_LUOYUN_LINGYAN" IconSize="128" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_BUILDING_LUOYUN_LINGYAN_128.dds"/>
+		<Row Name="ATLAS_ICON_BUILDING_LUOYUN_LINGYAN" IconSize="256" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_BUILDING_LUOYUN_LINGYAN_256.dds"/>
+		<Row Name="ATLAS_ICON_CIVILIZATION_LUOYUN" IconSize="22" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_CIVILIZATION_LUOYUN_22.dds"/>
+		<Row Name="ATLAS_ICON_CIVILIZATION_LUOYUN" IconSize="30" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_CIVILIZATION_LUOYUN_30.dds"/>
+		<Row Name="ATLAS_ICON_CIVILIZATION_LUOYUN" IconSize="32" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_CIVILIZATION_LUOYUN_32.dds"/>
+		<Row Name="ATLAS_ICON_CIVILIZATION_LUOYUN" IconSize="36" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_CIVILIZATION_LUOYUN_36.dds"/>
+		<Row Name="ATLAS_ICON_CIVILIZATION_LUOYUN" IconSize="44" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_CIVILIZATION_LUOYUN_44.dds"/>
+		<Row Name="ATLAS_ICON_CIVILIZATION_LUOYUN" IconSize="45" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_CIVILIZATION_LUOYUN_45.dds"/>
+		<Row Name="ATLAS_ICON_CIVILIZATION_LUOYUN" IconSize="48" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_CIVILIZATION_LUOYUN_48.dds"/>
+		<Row Name="ATLAS_ICON_CIVILIZATION_LUOYUN" IconSize="50" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_CIVILIZATION_LUOYUN_50.dds"/>
+		<Row Name="ATLAS_ICON_CIVILIZATION_LUOYUN" IconSize="64" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_CIVILIZATION_LUOYUN_64.dds"/>
+		<Row Name="ATLAS_ICON_CIVILIZATION_LUOYUN" IconSize="80" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_CIVILIZATION_LUOYUN_80.dds"/>
+		<Row Name="ATLAS_ICON_CIVILIZATION_LUOYUN" IconSize="200" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_CIVILIZATION_LUOYUN_200.dds"/>
+		<Row Name="ATLAS_ICON_CIVILIZATION_LUOYUN" IconSize="256" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_CIVILIZATION_LUOYUN_256.dds"/>
+		<Row Name="ATLAS_ICON_DISTRICT_LUOYUN_DONGFU" IconSize="32" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_DISTRICT_LUOYUN_DONGFU_32.dds"/>
+		<Row Name="ATLAS_ICON_DISTRICT_LUOYUN_DONGFU" IconSize="38" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_DISTRICT_LUOYUN_DONGFU_38.dds"/>
+		<Row Name="ATLAS_ICON_DISTRICT_LUOYUN_DONGFU" IconSize="50" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_DISTRICT_LUOYUN_DONGFU_50.dds"/>
+		<Row Name="ATLAS_ICON_DISTRICT_LUOYUN_DONGFU" IconSize="64" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_DISTRICT_LUOYUN_DONGFU_64.dds"/>
+		<Row Name="ATLAS_ICON_DISTRICT_LUOYUN_DONGFU" IconSize="80" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_DISTRICT_LUOYUN_DONGFU_80.dds"/>
+		<Row Name="ATLAS_ICON_DISTRICT_LUOYUN_DONGFU" IconSize="128" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_DISTRICT_LUOYUN_DONGFU_128.dds"/>
+		<Row Name="ATLAS_ICON_DISTRICT_LUOYUN_DONGFU" IconSize="256" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_DISTRICT_LUOYUN_DONGFU_256.dds"/>
+		<Row Name="ATLAS_ICON_GOVERNOR_LUOYUN_NANGONGWAN" IconSize="22" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_GOVERNOR_LUOYUN_NANGONGWAN_22.dds"/>
+		<Row Name="ATLAS_ICON_GOVERNOR_LUOYUN_NANGONGWAN" IconSize="32" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_GOVERNOR_LUOYUN_NANGONGWAN_32.dds"/>
+		<Row Name="ATLAS_ICON_GOVERNOR_LUOYUN_NANGONGWAN" IconSize="64" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_GOVERNOR_LUOYUN_NANGONGWAN_64.dds"/>
+		<Row Name="ATLAS_ICON_GOVERNOR_LUOYUN_NANGONGWAN" IconSize="100" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_GOVERNOR_LUOYUN_NANGONGWAN_100.dds"/>
+		<Row Name="ATLAS_ICON_GOVERNOR_LUOYUN_NANGONGWAN" IconSize="200" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_GOVERNOR_LUOYUN_NANGONGWAN_200.dds"/>
+		<Row Name="ATLAS_ICON_GOVERNOR_LUOYUN_NANGONGWAN" IconSize="256" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_GOVERNOR_LUOYUN_NANGONGWAN_256.dds"/>
+		<Row Name="ATLAS_ICON_IMPROVEMENT_LUOYUN_YAOYUAN" IconSize="32" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_IMPROVEMENT_LUOYUN_YAOYUAN_32.dds"/>
+		<Row Name="ATLAS_ICON_IMPROVEMENT_LUOYUN_YAOYUAN" IconSize="38" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_IMPROVEMENT_LUOYUN_YAOYUAN_38.dds"/>
+		<Row Name="ATLAS_ICON_IMPROVEMENT_LUOYUN_YAOYUAN" IconSize="50" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_IMPROVEMENT_LUOYUN_YAOYUAN_50.dds"/>
+		<Row Name="ATLAS_ICON_IMPROVEMENT_LUOYUN_YAOYUAN" IconSize="64" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_IMPROVEMENT_LUOYUN_YAOYUAN_64.dds"/>
+		<Row Name="ATLAS_ICON_IMPROVEMENT_LUOYUN_YAOYUAN" IconSize="80" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_IMPROVEMENT_LUOYUN_YAOYUAN_80.dds"/>
+		<Row Name="ATLAS_ICON_IMPROVEMENT_LUOYUN_YAOYUAN" IconSize="128" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_IMPROVEMENT_LUOYUN_YAOYUAN_128.dds"/>
+		<Row Name="ATLAS_ICON_IMPROVEMENT_LUOYUN_YAOYUAN" IconSize="256" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_IMPROVEMENT_LUOYUN_YAOYUAN_256.dds"/>
+		<Row Name="ATLAS_ICON_LEADER_HANLI" IconSize="32" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_LEADER_HANLI_32.dds"/>
+		<Row Name="ATLAS_ICON_LEADER_HANLI" IconSize="45" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_LEADER_HANLI_45.dds"/>
+		<Row Name="ATLAS_ICON_LEADER_HANLI" IconSize="48" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_LEADER_HANLI_48.dds"/>
+		<Row Name="ATLAS_ICON_LEADER_HANLI" IconSize="50" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_LEADER_HANLI_50.dds"/>
+		<Row Name="ATLAS_ICON_LEADER_HANLI" IconSize="55" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_LEADER_HANLI_55.dds"/>
+		<Row Name="ATLAS_ICON_LEADER_HANLI" IconSize="64" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_LEADER_HANLI_64.dds"/>
+		<Row Name="ATLAS_ICON_LEADER_HANLI" IconSize="80" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_LEADER_HANLI_80.dds"/>
+		<Row Name="ATLAS_ICON_LEADER_HANLI" IconSize="256" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_LEADER_HANLI_256.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_DIERYUANYING" IconSize="22" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_DIERYUANYING_22.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_DIERYUANYING" IconSize="32" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_DIERYUANYING_32.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_DIERYUANYING" IconSize="38" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_DIERYUANYING_38.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_DIERYUANYING" IconSize="50" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_DIERYUANYING_50.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_DIERYUANYING" IconSize="64" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_DIERYUANYING_64.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_DIERYUANYING" IconSize="80" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_DIERYUANYING_80.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_DIERYUANYING" IconSize="95" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_DIERYUANYING_95.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_DIERYUANYING" IconSize="200" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_DIERYUANYING_200.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_DIERYUANYING" IconSize="256" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_DIERYUANYING_256.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_DIERYUANYING_PORTRAIT" IconSize="38" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_DIERYUANYING_PORTRAIT_38.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_DIERYUANYING_PORTRAIT" IconSize="50" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_DIERYUANYING_PORTRAIT_50.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_DIERYUANYING_PORTRAIT" IconSize="70" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_DIERYUANYING_PORTRAIT_70.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_DIERYUANYING_PORTRAIT" IconSize="95" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_DIERYUANYING_PORTRAIT_95.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_DIERYUANYING_PORTRAIT" IconSize="200" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_DIERYUANYING_PORTRAIT_200.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_DIERYUANYING_PORTRAIT" IconSize="256" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_DIERYUANYING_PORTRAIT_256.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_HANLI" IconSize="22" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_HANLI_22.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_HANLI" IconSize="32" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_HANLI_32.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_HANLI" IconSize="38" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_HANLI_38.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_HANLI" IconSize="50" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_HANLI_50.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_HANLI" IconSize="64" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_HANLI_64.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_HANLI" IconSize="80" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_HANLI_80.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_HANLI" IconSize="95" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_HANLI_95.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_HANLI" IconSize="200" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_HANLI_200.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_HANLI" IconSize="256" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_HANLI_256.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_HANLI_PORTRAIT" IconSize="38" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_HANLI_PORTRAIT_38.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_HANLI_PORTRAIT" IconSize="50" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_HANLI_PORTRAIT_50.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_HANLI_PORTRAIT" IconSize="70" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_HANLI_PORTRAIT_70.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_HANLI_PORTRAIT" IconSize="95" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_HANLI_PORTRAIT_95.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_HANLI_PORTRAIT" IconSize="200" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_HANLI_PORTRAIT_200.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_HANLI_PORTRAIT" IconSize="256" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_HANLI_PORTRAIT_256.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_KUILEI" IconSize="22" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_KUILEI_22.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_KUILEI" IconSize="32" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_KUILEI_32.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_KUILEI" IconSize="38" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_KUILEI_38.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_KUILEI" IconSize="50" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_KUILEI_50.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_KUILEI" IconSize="64" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_KUILEI_64.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_KUILEI" IconSize="80" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_KUILEI_80.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_KUILEI" IconSize="95" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_KUILEI_95.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_KUILEI" IconSize="200" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_KUILEI_200.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_KUILEI" IconSize="256" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_KUILEI_256.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_KUILEI_PORTRAIT" IconSize="38" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_KUILEI_PORTRAIT_38.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_KUILEI_PORTRAIT" IconSize="50" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_KUILEI_PORTRAIT_50.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_KUILEI_PORTRAIT" IconSize="70" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_KUILEI_PORTRAIT_70.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_KUILEI_PORTRAIT" IconSize="95" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_KUILEI_PORTRAIT_95.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_KUILEI_PORTRAIT" IconSize="200" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_KUILEI_PORTRAIT_200.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_KUILEI_PORTRAIT" IconSize="256" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_KUILEI_PORTRAIT_256.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_LINGZHOU" IconSize="22" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_LINGZHOU_22.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_LINGZHOU" IconSize="32" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_LINGZHOU_32.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_LINGZHOU" IconSize="38" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_LINGZHOU_38.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_LINGZHOU" IconSize="50" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_LINGZHOU_50.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_LINGZHOU" IconSize="64" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_LINGZHOU_64.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_LINGZHOU" IconSize="80" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_LINGZHOU_80.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_LINGZHOU" IconSize="95" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_LINGZHOU_95.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_LINGZHOU" IconSize="200" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_LINGZHOU_200.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_LINGZHOU" IconSize="256" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_LINGZHOU_256.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_LINGZHOU_PORTRAIT" IconSize="38" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_LINGZHOU_PORTRAIT_38.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_LINGZHOU_PORTRAIT" IconSize="50" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_LINGZHOU_PORTRAIT_50.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_LINGZHOU_PORTRAIT" IconSize="70" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_LINGZHOU_PORTRAIT_70.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_LINGZHOU_PORTRAIT" IconSize="95" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_LINGZHOU_PORTRAIT_95.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_LINGZHOU_PORTRAIT" IconSize="200" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_LINGZHOU_PORTRAIT_200.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_LINGZHOU_PORTRAIT" IconSize="256" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_LINGZHOU_PORTRAIT_256.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_QIANLANG" IconSize="22" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_QIANLANG_22.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_QIANLANG" IconSize="32" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_QIANLANG_32.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_QIANLANG" IconSize="38" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_QIANLANG_38.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_QIANLANG" IconSize="50" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_QIANLANG_50.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_QIANLANG" IconSize="64" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_QIANLANG_64.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_QIANLANG" IconSize="80" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_QIANLANG_80.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_QIANLANG" IconSize="95" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_QIANLANG_95.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_QIANLANG" IconSize="200" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_QIANLANG_200.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_QIANLANG" IconSize="256" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_QIANLANG_256.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_QIANLANG_PORTRAIT" IconSize="38" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_QIANLANG_PORTRAIT_38.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_QIANLANG_PORTRAIT" IconSize="50" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_QIANLANG_PORTRAIT_50.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_QIANLANG_PORTRAIT" IconSize="70" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_QIANLANG_PORTRAIT_70.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_QIANLANG_PORTRAIT" IconSize="95" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_QIANLANG_PORTRAIT_95.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_QIANLANG_PORTRAIT" IconSize="200" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_QIANLANG_PORTRAIT_200.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_QIANLANG_PORTRAIT" IconSize="256" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_QIANLANG_PORTRAIT_256.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_QUHUN" IconSize="22" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_QUHUN_22.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_QUHUN" IconSize="32" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_QUHUN_32.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_QUHUN" IconSize="38" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_QUHUN_38.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_QUHUN" IconSize="50" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_QUHUN_50.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_QUHUN" IconSize="64" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_QUHUN_64.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_QUHUN" IconSize="80" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_QUHUN_80.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_QUHUN" IconSize="95" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_QUHUN_95.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_QUHUN" IconSize="200" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_QUHUN_200.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_QUHUN" IconSize="256" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_QUHUN_256.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_QUHUN_PORTRAIT" IconSize="38" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_QUHUN_PORTRAIT_38.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_QUHUN_PORTRAIT" IconSize="50" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_QUHUN_PORTRAIT_50.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_QUHUN_PORTRAIT" IconSize="70" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_QUHUN_PORTRAIT_70.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_QUHUN_PORTRAIT" IconSize="95" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_QUHUN_PORTRAIT_95.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_QUHUN_PORTRAIT" IconSize="200" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_QUHUN_PORTRAIT_200.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_QUHUN_PORTRAIT" IconSize="256" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_QUHUN_PORTRAIT_256.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_SHIJIN" IconSize="22" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_SHIJIN_22.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_SHIJIN" IconSize="32" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_SHIJIN_32.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_SHIJIN" IconSize="38" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_SHIJIN_38.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_SHIJIN" IconSize="50" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_SHIJIN_50.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_SHIJIN" IconSize="64" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_SHIJIN_64.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_SHIJIN" IconSize="80" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_SHIJIN_80.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_SHIJIN" IconSize="95" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_SHIJIN_95.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_SHIJIN" IconSize="200" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_SHIJIN_200.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_SHIJIN" IconSize="256" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_SHIJIN_256.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_SHIJIN_PORTRAIT" IconSize="38" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_SHIJIN_PORTRAIT_38.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_SHIJIN_PORTRAIT" IconSize="50" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_SHIJIN_PORTRAIT_50.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_SHIJIN_PORTRAIT" IconSize="70" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_SHIJIN_PORTRAIT_70.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_SHIJIN_PORTRAIT" IconSize="95" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_SHIJIN_PORTRAIT_95.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_SHIJIN_PORTRAIT" IconSize="200" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_SHIJIN_PORTRAIT_200.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_SHIJIN_PORTRAIT" IconSize="256" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_SHIJIN_PORTRAIT_256.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_TIHUN" IconSize="22" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_TIHUN_22.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_TIHUN" IconSize="32" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_TIHUN_32.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_TIHUN" IconSize="38" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_TIHUN_38.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_TIHUN" IconSize="50" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_TIHUN_50.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_TIHUN" IconSize="64" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_TIHUN_64.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_TIHUN" IconSize="80" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_TIHUN_80.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_TIHUN" IconSize="95" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_TIHUN_95.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_TIHUN" IconSize="200" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_TIHUN_200.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_TIHUN" IconSize="256" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_TIHUN_256.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_TIHUN_PORTRAIT" IconSize="38" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_TIHUN_PORTRAIT_38.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_TIHUN_PORTRAIT" IconSize="50" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_TIHUN_PORTRAIT_50.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_TIHUN_PORTRAIT" IconSize="70" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_TIHUN_PORTRAIT_70.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_TIHUN_PORTRAIT" IconSize="95" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_TIHUN_PORTRAIT_95.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_TIHUN_PORTRAIT" IconSize="200" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_TIHUN_PORTRAIT_200.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_TIHUN_PORTRAIT" IconSize="256" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_TIHUN_PORTRAIT_256.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_YUJIAN" IconSize="22" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_YUJIAN_22.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_YUJIAN" IconSize="32" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_YUJIAN_32.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_YUJIAN" IconSize="38" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_YUJIAN_38.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_YUJIAN" IconSize="50" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_YUJIAN_50.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_YUJIAN" IconSize="64" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_YUJIAN_64.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_YUJIAN" IconSize="80" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_YUJIAN_80.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_YUJIAN" IconSize="95" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_YUJIAN_95.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_YUJIAN" IconSize="200" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_YUJIAN_200.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_YUJIAN" IconSize="256" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_YUJIAN_256.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_YUJIAN_PORTRAIT" IconSize="38" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_YUJIAN_PORTRAIT_38.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_YUJIAN_PORTRAIT" IconSize="50" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_YUJIAN_PORTRAIT_50.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_YUJIAN_PORTRAIT" IconSize="70" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_YUJIAN_PORTRAIT_70.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_YUJIAN_PORTRAIT" IconSize="95" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_YUJIAN_PORTRAIT_95.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_YUJIAN_PORTRAIT" IconSize="200" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_YUJIAN_PORTRAIT_200.dds"/>
+		<Row Name="ATLAS_ICON_UNIT_LUOYUN_YUJIAN_PORTRAIT" IconSize="256" IconsPerRow="1" IconsPerColumn="1" Filename="ICON_UNIT_LUOYUN_YUJIAN_PORTRAIT_256.dds"/>
+	</IconTextureAtlases>
+	<IconDefinitions>
+		<Row Name="ICON_BUILDING_LUOYUN_LINGYAN" Atlas="ATLAS_ICON_BUILDING_LUOYUN_LINGYAN" Index="0"/>
+		<Row Name="ICON_BUILDING_LUOYUN_LINGYAN_FOW" Atlas="ATLAS_ICON_BUILDING_LUOYUN_LINGYAN" Index="0"/>
+		<Row Name="ICON_CIVILIZATION_LUOYUN" Atlas="ATLAS_ICON_CIVILIZATION_LUOYUN" Index="0"/>
+		<Row Name="ICON_DISTRICT_LUOYUN_DONGFU" Atlas="ATLAS_ICON_DISTRICT_LUOYUN_DONGFU" Index="0"/>
+		<Row Name="ICON_DISTRICT_LUOYUN_DONGFU_FOW" Atlas="ATLAS_ICON_DISTRICT_LUOYUN_DONGFU" Index="0"/>
+		<Row Name="ICON_GOVERNOR_LUOYUN_NANGONGWAN" Atlas="ATLAS_ICON_GOVERNOR_LUOYUN_NANGONGWAN" Index="0"/>
+		<Row Name="ICON_GOVERNOR_LUOYUN_NANGONGWAN_FILL" Atlas="ATLAS_ICON_GOVERNOR_LUOYUN_NANGONGWAN" Index="0"/>
+		<Row Name="ICON_GOVERNOR_LUOYUN_NANGONGWAN_SLOT" Atlas="ATLAS_ICON_GOVERNOR_LUOYUN_NANGONGWAN" Index="0"/>
+		<Row Name="ICON_IMPROVEMENT_LUOYUN_YAOYUAN" Atlas="ATLAS_ICON_IMPROVEMENT_LUOYUN_YAOYUAN" Index="0"/>
+		<Row Name="ICON_IMPROVEMENT_LUOYUN_YAOYUAN_FOW" Atlas="ATLAS_ICON_IMPROVEMENT_LUOYUN_YAOYUAN" Index="0"/>
+		<Row Name="ICON_LEADER_HANLI" Atlas="ATLAS_ICON_LEADER_HANLI" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_DIERYUANYING" Atlas="ATLAS_ICON_UNIT_LUOYUN_DIERYUANYING" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_DIERYUANYING_WHITE" Atlas="ATLAS_ICON_UNIT_LUOYUN_DIERYUANYING" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_DIERYUANYING_BLACK" Atlas="ATLAS_ICON_UNIT_LUOYUN_DIERYUANYING" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_DIERYUANYING_PORTRAIT" Atlas="ATLAS_ICON_UNIT_LUOYUN_DIERYUANYING_PORTRAIT" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_HANLI" Atlas="ATLAS_ICON_UNIT_LUOYUN_HANLI" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_HANLI_WHITE" Atlas="ATLAS_ICON_UNIT_LUOYUN_HANLI" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_HANLI_BLACK" Atlas="ATLAS_ICON_UNIT_LUOYUN_HANLI" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_HANLI_PORTRAIT" Atlas="ATLAS_ICON_UNIT_LUOYUN_HANLI_PORTRAIT" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_KUILEI" Atlas="ATLAS_ICON_UNIT_LUOYUN_KUILEI" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_KUILEI_WHITE" Atlas="ATLAS_ICON_UNIT_LUOYUN_KUILEI" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_KUILEI_BLACK" Atlas="ATLAS_ICON_UNIT_LUOYUN_KUILEI" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_KUILEI_PORTRAIT" Atlas="ATLAS_ICON_UNIT_LUOYUN_KUILEI_PORTRAIT" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_LINGZHOU" Atlas="ATLAS_ICON_UNIT_LUOYUN_LINGZHOU" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_LINGZHOU_WHITE" Atlas="ATLAS_ICON_UNIT_LUOYUN_LINGZHOU" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_LINGZHOU_BLACK" Atlas="ATLAS_ICON_UNIT_LUOYUN_LINGZHOU" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_LINGZHOU_PORTRAIT" Atlas="ATLAS_ICON_UNIT_LUOYUN_LINGZHOU_PORTRAIT" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_QIANLANG" Atlas="ATLAS_ICON_UNIT_LUOYUN_QIANLANG" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_QIANLANG_WHITE" Atlas="ATLAS_ICON_UNIT_LUOYUN_QIANLANG" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_QIANLANG_BLACK" Atlas="ATLAS_ICON_UNIT_LUOYUN_QIANLANG" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_QIANLANG_PORTRAIT" Atlas="ATLAS_ICON_UNIT_LUOYUN_QIANLANG_PORTRAIT" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_QUHUN" Atlas="ATLAS_ICON_UNIT_LUOYUN_QUHUN" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_QUHUN_WHITE" Atlas="ATLAS_ICON_UNIT_LUOYUN_QUHUN" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_QUHUN_BLACK" Atlas="ATLAS_ICON_UNIT_LUOYUN_QUHUN" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_QUHUN_PORTRAIT" Atlas="ATLAS_ICON_UNIT_LUOYUN_QUHUN_PORTRAIT" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_SHIJIN" Atlas="ATLAS_ICON_UNIT_LUOYUN_SHIJIN" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_SHIJIN_WHITE" Atlas="ATLAS_ICON_UNIT_LUOYUN_SHIJIN" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_SHIJIN_BLACK" Atlas="ATLAS_ICON_UNIT_LUOYUN_SHIJIN" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_SHIJIN_PORTRAIT" Atlas="ATLAS_ICON_UNIT_LUOYUN_SHIJIN_PORTRAIT" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_TIHUN" Atlas="ATLAS_ICON_UNIT_LUOYUN_TIHUN" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_TIHUN_WHITE" Atlas="ATLAS_ICON_UNIT_LUOYUN_TIHUN" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_TIHUN_BLACK" Atlas="ATLAS_ICON_UNIT_LUOYUN_TIHUN" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_TIHUN_PORTRAIT" Atlas="ATLAS_ICON_UNIT_LUOYUN_TIHUN_PORTRAIT" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_YUJIAN" Atlas="ATLAS_ICON_UNIT_LUOYUN_YUJIAN" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_YUJIAN_WHITE" Atlas="ATLAS_ICON_UNIT_LUOYUN_YUJIAN" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_YUJIAN_BLACK" Atlas="ATLAS_ICON_UNIT_LUOYUN_YUJIAN" Index="0"/>
+		<Row Name="ICON_UNIT_LUOYUN_YUJIAN_PORTRAIT" Atlas="ATLAS_ICON_UNIT_LUOYUN_YUJIAN_PORTRAIT" Index="0"/>
+	</IconDefinitions>
+</GameData>
