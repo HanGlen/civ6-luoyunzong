@@ -5,6 +5,7 @@
 """
 import re
 import shutil
+import subprocess
 import sys
 import zipfile
 from pathlib import Path
@@ -90,6 +91,10 @@ def pack():
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
+    # 检查有错就不打包，免得把坏包发出去
+    check = subprocess.run([sys.executable, str(ROOT / "tools" / "check_mod.py")], capture_output=True, text=True, encoding="utf-8")
+    if check.returncode:
+        sys.exit("检查没过，不打包：\n" + check.stdout + check.stderr)
     if MOD.exists():
         shutil.rmtree(MOD)
     shutil.copytree(ROOT / "LuoYunZong", MOD, ignore=shutil.ignore_patterns("*.png", "Art"))
