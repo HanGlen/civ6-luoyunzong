@@ -7,7 +7,7 @@
 3. 打开它，选 **Steam Workshop Uploader** → Upload。
 4. 选 `文档\My Games\Sid Meier's Civilization VI\Mods\LuoYunZong\LuoYunZong.modinfo`。要选装好的这份，里面才有单位模型的设置。
 5. 预览图选试玩包里的 `工坊封面.jpg`。预览图只能在上传工具里换。
-6. 点 Upload，传完去 Steam 个人主页 → 创意工坊物品查看。标题如果显示成 `LOC_…`，在网页上点「编辑标题和描述」改成中文。
+6. 点 Upload，传完去 Steam 个人主页 → 创意工坊物品查看。点「编辑标题和描述」，把 `docs/WORKSHOP.txt` 里的标题和介绍粘贴进去。
 7. 可见性先设「隐藏」或「仅好友」，自己订阅试一遍，再改成「公开」。第一次发布要在网页上同意 Steam 创意工坊协议，不同意别人看不到。
 
 更新：先装新版，再打开上传工具，选中这个 mod → Upload a new version。
