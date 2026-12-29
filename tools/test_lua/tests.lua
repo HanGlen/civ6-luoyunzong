@@ -26,6 +26,9 @@ local function governor(promo, established)
 end
 local function no_errors() for _, p in ipairs(W.prints) do if p:find("出错") or p:find("失败") then error(p, 2) end end end
 
+-- 新单位出现后，等有单位走完再看结果
+local function arrive(...) local u = W.arrive(...); W.settle(); return u end
+
 local T = {}
 function T.start_spawns_once_and_survives_reload()
 	start(); local h = han()
@@ -252,31 +255,31 @@ local function next_turn() W.turn = W.turn + 1; W.turn_start(0) end
 function T.first_builder_and_engineer_are_swapped_once()
 	for _, c in ipairs({ { "UNIT_BUILDER", MU, 3 }, { "UNIT_MILITARY_ENGINEER", XIN, 2 } }) do
 		if c[2] == MU then start(); W.cap = city() end
-		local b = W.arrive(0, c[1], 9, 9, { charges = c[3] + 2, moves = 1 }); eq(b.gone, true)
+		local b = arrive(0, c[1], 9, 9, { charges = c[3] + 2, moves = 1 }); eq(b.gone, true)
 		local m = one(c[2]); eq(m.x, 9); eq(m.y, 9); eq(m.moves, 1, "剩余移动力"); eq(m.charges, c[3] + 3, "政策多给的 2 次还在，再加自己的 1 次"); eq(m.action, 0)
-		W.arrive(0, c[1], 9, 10); W.load(SCRIPT); W.fire("E", "LoadScreenClose"); next_turn(); W.arrive(0, c[1], 9, 11)
+		arrive(0, c[1], 9, 10); W.load(SCRIPT); W.fire("E", "LoadScreenClose"); next_turn(); arrive(0, c[1], 9, 11)
 		eq(one(c[2]).id, m.id, "读档不重复"); eq(#W.all(0, c[1]), 2, "第二个起是普通的")
 	end
 	no_errors()
 end
 function T.taoli_builder_can_be_the_first()
-	start(); W.cap = city(); governor("TAOLI", true); local c = W.found(0, 12, 15); local m = one(MU); eq(m.x, c.x); eq(m.charges, 4); eq(#W.all(0, "UNIT_BUILDER"), 0)
+	start(); W.cap = city(); governor("TAOLI", true); local c = W.found(0, 12, 15); W.settle(); local m = one(MU); eq(m.x, c.x); eq(m.charges, 4); eq(#W.all(0, "UNIT_BUILDER"), 0)
 	W.found(0, 20, 8); one(MU); eq(#W.all(0, "UNIT_BUILDER"), 1)
 end
 function T.swap_works_when_unit_event_is_missed()
 	start(); W.cap = city(); W.unit(0, "UNIT_BUILDER", 9, 9); next_turn(); one(MU); eq(#W.all(0, "UNIT_BUILDER"), 0)
 end
 function T.no_swap_without_data()
-	GameInfo.Units[MU] = nil; start(); W.cap = city(); W.arrive(0, "UNIT_BUILDER", 9, 9); eq(#W.all(0, "UNIT_BUILDER"), 1); no_errors()
+	GameInfo.Units[MU] = nil; start(); W.cap = city(); arrive(0, "UNIT_BUILDER", 9, 9); eq(#W.all(0, "UNIT_BUILDER"), 1); no_errors()
 end
 function T.charges_api_missing_keeps_unit_and_action_charges()
-	W.missing.ChangeBuildCharges = true; start(); W.cap = city(); W.arrive(0, "UNIT_BUILDER", 9, 9, { charges = 5 }); local m = one(MU); eq(m.charges, 4); eq(m.action, 0, "没用的改动要撤回")
+	W.missing.ChangeBuildCharges = true; start(); W.cap = city(); arrive(0, "UNIT_BUILDER", 9, 9, { charges = 5 }); local m = one(MU); eq(m.charges, 4); eq(m.action, 0, "没用的改动要撤回")
 end
 function T.used_up_friend_stays_in_place()
 	for _, late in ipairs({ false, true }) do
 		for i, c in ipairs({ { "UNIT_BUILDER", MU, MUS, 4 }, { "UNIT_MILITARY_ENGINEER", XIN, XINS, 3 } }) do
 			if i == 1 then for id in pairs(W.world.units) do W.world.units[id].gone = true end; W.settler = nil; start(); W.cap = city() end
-			W.arrive(0, c[1], 9, 9); local m = one(c[2]); W.move(m, 15, 9 + i)
+			arrive(0, c[1], 9, 9); local m = one(c[2]); W.move(m, 15, 9 + i)
 			for _ = 1, c[4] - 1 do W.build(m, late) end; eq(#W.all(0, c[3]), 0); W.build(m, late)
 			local s = one(c[3]); eq(s.x, 15); eq(s.y, 9 + i, "原地"); eq(#W.all(0, c[2]), 0)
 			W.load(SCRIPT); W.fire("E", "LoadScreenClose"); next_turn(); eq(one(c[3]).id, s.id, "只有一个")
@@ -288,9 +291,9 @@ function T.deleted_friend_never_returns()
 	for _, late in ipairs({ false, true }) do
 		for _, stay in ipairs({ false, true }) do
 			for id in pairs(W.world.units) do W.world.units[id].gone = true end; W.world.players[0] = nil; start(); W.cap = city()
-			W.arrive(0, "UNIT_BUILDER", 9, 9); local m = one(MU); if stay then for _ = 1, 4 do W.build(m) end; m = one(MUS) end
+			arrive(0, "UNIT_BUILDER", 9, 9); local m = one(MU); if stay then for _ = 1, 4 do W.build(m) end; m = one(MUS) end
 			W.delete(m, late); next_turn(); W.load(SCRIPT); W.fire("E", "LoadScreenClose"); next_turn(); eq(#W.all(0, MU) + #W.all(0, MUS), 0, "删了就不再出现")
-			W.arrive(0, "UNIT_BUILDER", 9, 9); eq(#W.all(0, MU), 0, "也不再换下一个")
+			arrive(0, "UNIT_BUILDER", 9, 9); eq(#W.all(0, MU), 0, "也不再换下一个")
 		end
 	end
 	no_errors()
@@ -299,8 +302,8 @@ function T.captured_friend_returns_to_capital()
 	for _, how in ipairs({ "added", "captured", "silent" }) do
 		for _, stay in ipairs({ false, true }) do
 			for id in pairs(W.world.units) do W.world.units[id].gone = true end; start(); W.cap = city()
-			W.arrive(0, "UNIT_BUILDER", 9, 9); local m = one(MU); for _ = 1, stay and 4 or 2 do W.build(m) end
-			local t = stay and MUS or MU; m = one(t); W.move(m, 15, 15); W.capture(m, stay and 63 or 1, how); if how == "silent" then next_turn() end
+			arrive(0, "UNIT_BUILDER", 9, 9); local m = one(MU); for _ = 1, stay and 4 or 2 do W.build(m) end
+			local t = stay and MUS or MU; m = one(t); W.move(m, 15, 15); W.capture(m, stay and 63 or 1, how); W.settle(); if how == "silent" then next_turn() end
 			local n = one(t); eq(Map.GetPlotDistance(n.x, n.y, 5, 5) <= 3, true, "首都附近"); if not stay then eq(n.charges, 2, "次数不重置") end
 			for _, enemyID in ipairs({ 1, 63 }) do eq(#W.all(enemyID, t), 0, "敌方不留") end
 			next_turn(); eq(one(t).id, n.id); eq(#W.all(0, stay and MU or MUS), 0)
@@ -311,13 +314,13 @@ end
 function T.captured_friend_waits_for_a_city()
 	for _, how in ipairs({ "added", "captured" }) do
 		for id in pairs(W.world.units) do W.world.units[id].gone = true end; for id in pairs(W.world.cities) do W.world.cities[id].gone = true end
-		start(); W.arrive(0, "UNIT_BUILDER", 9, 9); local m = one(MU); W.capture(m, 1, how); eq(#W.all(0, MU), 0); eq(#W.all(1, MU), 0, "没城时敌方也不留")
+		start(); arrive(0, "UNIT_BUILDER", 9, 9); local m = one(MU); W.capture(m, 1, how); W.settle(); eq(#W.all(0, MU), 0); eq(#W.all(1, MU), 0, "没城时敌方也不留")
 		next_turn(); eq(#W.all(0, MU), 0); city(); one(MU)
 	end
 end
 ---------------------------------------------------------------- 间谍
 local SPY, ACE = "UNIT_SPY", GameInfo.UnitPromotions.PROMOTION_SPY_ACE_DRIVER.Index
-local function trained() local u = W.arrive(0, SPY, 5, 5); u.promos[ACE] = true; u.xp = 12; W.fire("E", "UnitPromoted", 0, u.id); return u end
+local function trained() local u = arrive(0, SPY, 5, 5); u.promos[ACE] = true; u.xp = 12; W.fire("E", "UnitPromoted", 0, u.id); return u end
 function T.lost_spy_returns_with_level_and_name()
 	start(); W.cap = city()
 	for _, late in ipairs({ false, true }) do
@@ -333,8 +336,8 @@ function T.ransomed_spy_does_not_double()
 	start(); W.cap = city()
 	for _, same_id in ipairs({ true, false }) do
 		local b = trained(); W.spy_gone(b, 1); eq(#W.all(0, SPY), 1); W.load(SCRIPT); W.fire("E", "LoadScreenClose")
-		if same_id then b.gone = nil; b.born = "名字变了"; W.fire("E", "UnitAddedToMap", 0, b.id) else W.arrive(0, SPY, 5, 5, { born = b.born, promos = b.promos, xp = 12 }) end
-		eq(#W.all(0, SPY), 1, "赎回后仍是一个"); next_turn(); eq(#W.all(0, SPY), 1); W.arrive(0, SPY, 5, 5); eq(#W.all(0, SPY), 2, "新训练的不受影响")
+		if same_id then b.gone = nil; b.born = "名字变了"; W.fire("E", "UnitAddedToMap", 0, b.id); W.settle() else arrive(0, SPY, 5, 5, { born = b.born, promos = b.promos, xp = 12 }) end
+		eq(#W.all(0, SPY), 1, "赎回后仍是一个"); next_turn(); eq(#W.all(0, SPY), 1); arrive(0, SPY, 5, 5); eq(#W.all(0, SPY), 2, "新训练的不受影响")
 		for _, u in ipairs(W.all(0, SPY)) do W.delete(u) end
 	end
 end
@@ -347,7 +350,54 @@ function T.travelling_or_deleted_spy_is_not_rebuilt()
 end
 function T.lost_spy_without_city_never_exceeds_limit()
 	start(); local a = trained(); W.spy_gone(a, 1); eq(#W.all(0, SPY), 0); W.cap = city(); eq(#W.all(0, SPY), 1, "建城后补回")
-	W.world.cities[W.cap.id].gone = true; W.p.capital = nil; local b = W.all(0, SPY)[1]; W.spy_gone(b, 1); W.arrive(0, SPY, 9, 9); eq(#W.all(0, SPY), 1)
+	W.world.cities[W.cap.id].gone = true; W.p.capital = nil; local b = W.all(0, SPY)[1]; W.spy_gone(b, 1); arrive(0, SPY, 9, 9); eq(#W.all(0, SPY), 1)
 	W.settler = {}; W.found(0, 12, 12); next_turn(); eq(#W.all(0, SPY), 1, "名额被新人占了就不补")
 end
+---------------------------------------------------------------- 评审后补的
+function T.first_builder_waits_for_a_safe_moment()
+	start(); W.cap = city(); local b = W.arrive(0, "UNIT_BUILDER", 9, 9, { charges = 5 }); eq(b.gone, nil, "事件里不动"); eq(#W.all(0, MU), 0)
+	W.load(SCRIPT); W.settle(); eq(#W.all(0, MU), 0, "读档后内存里的记录没了"); next_turn(); eq(one(MU).charges, 6, "回合开始补换"); eq(b.gone, true)
+	local e = W.arrive(0, "UNIT_MILITARY_ENGINEER", 9, 10); W.settle(); one(XIN); eq(e.gone, true, "走完就换"); no_errors()
+end
+function T.friend_of_another_luoyun_player_is_left_alone()
+	start(); W.cap = city(); W.add_player(2, "CIVILIZATION_LUOYUN", "LEADER_HANLI"); W.load(SCRIPT)
+	arrive(0, "UNIT_BUILDER", 9, 9); arrive(2, "UNIT_BUILDER", 20, 9); local theirs = W.all(2, MU)[1]; local m = one(MU)
+	W.capture(m, 2, "added"); W.settle(); one(MU); local l = W.all(2, MU); eq(#l, 1, "只收走抢来的"); eq(l[1].id, theirs.id)
+end
+function T.stay_and_spy_return_are_announced_once()
+	start(); W.cap = city()
+	for _, c in ipairs({ { "UNIT_BUILDER", MU, "MUPEILING", 4 }, { "UNIT_MILITARY_ENGINEER", XIN, "XINRUYIN", 3 } }) do
+		arrive(0, c[1], 9, 9); local m, key = one(c[2]), "LOC_LUOYUN_" .. c[3] .. "_LIUSHOU"
+		for _ = 1, c[4] do eq(W.count_notes(key), 0); W.build(m) end; eq(W.count_notes(key), 1)
+		W.capture(one(c[2] .. "_LIUSHOU"), 1, "added"); W.settle(); one(c[2] .. "_LIUSHOU"); next_turn(); eq(W.count_notes(key), 1, "留守版回来不再报")
+	end
+	local s = trained(); eq(W.count_notes("LOC_LUOYUN_SPY_RETURN"), 0); W.spy_gone(s, 1); eq(W.count_notes("LOC_LUOYUN_SPY_RETURN"), 1); next_turn(); eq(W.count_notes("LOC_LUOYUN_SPY_RETURN"), 1); no_errors()
+end
+function T.lingyan_follows_the_capital()
+	for _, how in ipairs({ "事件", "回合", "备用拆除" }) do
+		for _, u in pairs(W.world.units) do u.gone = true end; for _, c in pairs(W.world.cities) do c.gone = true end
+		start(); W.p.props = {}; local a = city(); local b = W.found(0, 12, 5); eq(a.buildings[0], true); eq(b.buildings[0], nil)
+		if how == "备用拆除" then W.p.capital = nil; next_turn(); eq(a.buildings[0], true, "暂时没有首都就不动"); eq(b.buildings[0], nil) end
+		W.p.capital = b.id; if how == "事件" then W.fire("E", "CapitalCityChanged", 0, b.id) else next_turn() end
+		eq(b.buildings[0], true, "新首都补发"); eq(a.buildings[0], nil, "旧首都的拆掉")
+		a.pid = 1; W.p.capital = b.id; next_turn(); a.pid = 0; W.p.capital = a.id; next_turn(); eq(a.buildings[0], true, "打回来"); eq(b.buildings[0], nil); eq(W.p.gold, 0)
+	end
+	no_errors()
+end
+function T.lingyan_stays_when_it_cannot_be_moved()
+	start({ missing = { "RemoveBuilding" } }); local a = city(); local b = W.found(0, 12, 5); W.p.capital = b.id; next_turn(); eq(a.buildings[0], true); eq(b.buildings[0], true); W.turn_start(0)
+end
+function T.moving_does_not_rescan_players()
+	start(); local u = W.unit(1, "UNIT_WARRIOR", 20, 20); W.move(u, 20, 21); W.config_reads = 0
+	for i = 1, 20 do W.move(u, 20, i) end; eq(W.config_reads, 0)
+end
+function T.absent_luoyun_is_remembered_only_when_readable()
+	W.add_player(0, "CIVILIZATION_ROME", "LEADER_TRAJAN"); local cfg = PlayerConfigurations; PlayerConfigurations = nil; W.load(SCRIPT)
+	local u = W.unit(0, "UNIT_WARRIOR", 9, 9); W.move(u, 9, 10); PlayerConfigurations = cfg; W.config_reads = 0; W.move(u, 9, 11); eq(W.config_reads, 1, "配置刚能读，要重新问")
+	W.world.players = {}; W.move(u, 9, 12); eq(W.config_reads, 1, "记住没有")
+	local real, asked = Players, 0; Players = setmetatable({}, { __index = function(_, k) asked = asked + 1; return real[k] end })
+	W.fire("E", "UnitMoved", 0, u.id, 9, 13); Players = real; eq(asked, 0, "不再逐个玩家问")
+	W.add_player(3, "CIVILIZATION_LUOYUN", "LEADER_HANLI"); W.load(SCRIPT); W.unit(3, "UNIT_SETTLER", 5, 5); W.fire("E", "LoadScreenClose"); eq(#W.all(3, HAN), 1, "读档重新判断")
+end
+for name, f in pairs(T) do T[name] = function() f(); eq(W.bad[1], nil, "危险做法") end end
 return T

@@ -91,6 +91,22 @@ local function LuoyunPlayers()
 	return list
 end
 
+-- 场上有没有落云宗。每走一格都要问，所以记住答案；配置还没读全时不记「没有」
+local anyLuoyun
+local function AnyLuoyun()
+	if anyLuoyun ~= nil then return anyLuoyun end
+	local readable = false
+	for pid = 0, MAX_PLAYER_ID do
+		if IsLuoyun(pid) then anyLuoyun = true; return true end
+		if Player(pid) then
+			if luoyunCache[pid] == nil then return false end
+			readable = true
+		end
+	end
+	if readable then anyLuoyun = false end
+	return false
+end
+
 ---------------------------------------------------------------- 通知
 local function Text(key, ...) return (S(Locale, "Lookup", key, ...)) or key end
 local function Notify(pid, titleKey, bodyKey, x, y, ...)
@@ -155,12 +171,18 @@ local function FindSpawnPlot(pid, x, y)
 	return (S(Map, "GetPlot", x, y))
 end
 
-local function EachCity(pid, fn)
-	local cities = M(Player(pid), "GetCities")
-	if not Method(cities, "Members") then return end
-	local ok, err = pcall(function() for _, city in cities:Members() do fn(city) end end)
-	if not ok then LogOnce("遍历城市出错：" .. tostring(err)) end
+-- 先收进普通表再逐个处理：处理时可能增删单位或城市，不能边遍历集合边改
+local function EachMember(collection, what, fn)
+	if not Method(collection, "Members") then return end
+	local list = {}
+	local ok, err = pcall(function() for _, member in collection:Members() do list[#list + 1] = member end end)
+	if not ok then LogOnce("遍历" .. what .. "出错：" .. tostring(err)); return end
+	for _, member in ipairs(list) do
+		ok, err = pcall(fn, member)
+		if not ok then LogOnce("处理" .. what .. "出错：" .. tostring(err)) end
+	end
 end
+local function EachCity(pid, fn) EachMember(M(Player(pid), "GetCities"), "城市", fn) end
 local function GetCity(pid, cityID) return (M(M(Player(pid), "GetCities"), "FindID", cityID)) end
 -- 首都；没有就取离 (x,y) 最近的己方城市
 local function HomeCity(pid, x, y)
@@ -186,6 +208,15 @@ local function GiveBuilding(city, buildingType)
 	end
 	return HasBuilding(city, row.Index)
 end
+local function TakeBuilding(city, buildingType)
+	local row = Row("Buildings", buildingType)
+	if not row or not HasBuilding(city, row.Index) then return end
+	for _, getter in ipairs({ "GetBuildings", "GetBuildQueue" }) do
+		M(M(city, getter), "RemoveBuilding", row.Index)
+		if not HasBuilding(city, row.Index) then return end
+	end
+	LogOnce("拆不掉 " .. buildingType)
+end
 
 ---------------------------------------------------------------- 单位
 local function UnitType(unit)
@@ -196,12 +227,7 @@ local function IsLiving(unit)
 	return unit ~= nil and M(unit, "IsDead") ~= true and M(unit, "IsDelayedDeath") ~= true
 end
 local function GetUnit(pid, unitID) return (S(UnitManager, "GetUnit", pid, unitID)) end
-local function EachUnit(pid, fn)
-	local units = M(Player(pid), "GetUnits")
-	if not Method(units, "Members") then return end
-	local ok, err = pcall(function() for _, unit in units:Members() do fn(unit) end end)
-	if not ok then LogOnce("遍历单位出错：" .. tostring(err)) end
-end
+local function EachUnit(pid, fn) EachMember(M(Player(pid), "GetUnits"), "单位", fn) end
 local function FindUnit(pid, unitType, exceptID)
 	local found
 	EachUnit(pid, function(unit)
@@ -520,14 +546,22 @@ local function FriendOfID(pid, unitID)
 		if Get(pid, friend.key .. "_ID") == unitID and unitID ~= -1 then return friend end
 	end
 end
--- 别人手里的这两个人一律拿掉
+-- 刚出现的单位不当场删换，记下来，等有单位走完或回合开始再处理。只存在内存里：读档后回合开始会整个扫一遍。
+-- .units：有要换或要收的单位；.friends：有同门落到别人手里
+local pending = {}
+local function Defer(pid, what)
+	pending[pid] = pending[pid] or {}
+	pending[pid][what] = true
+end
+-- 被别人抓走的这两个人一律拿掉；对方也是落云宗时，不动他自己的那个
 local function RemoveForeignCopies(friend, ownerPid)
 	for pid = 0, MAX_PLAYER_ID + 1 do
 		if pid ~= ownerPid and Player(pid) and M(Player(pid), "IsAlive") ~= false then
-			for _, unitType in ipairs({ friend.unitType, friend.stay }) do
-				local copy = FindUnit(pid, unitType)
-				if copy then RemoveUnit(pid, copy) end
-			end
+			EachUnit(pid, function(unit)
+				if FriendOfType(UnitType(unit)) ~= friend or not IsLiving(unit) then return end
+				local original = M(unit, "GetOriginalOwner")
+				if original == ownerPid or (original == nil and not IsLuoyun(pid)) then RemoveUnit(pid, unit) end
+			end)
 		end
 	end
 end
@@ -549,13 +583,17 @@ local function EnsureFriend(pid, friend)
 		new = CreateUnit(pid, friend.stay, last.x, last.y, true)
 	else
 		local home = HomeCity(pid, last and last.x, last and last.y)
-		if not home then return end -- 没有城就等下次
 		RemoveForeignCopies(friend, pid)
+		if not home then return end -- 没有城就等下次
 		new = CreateUnit(pid, (isStay or usedUp) and friend.stay or friend.unitType, home:GetX(), home:GetY())
 		local charges = Get(pid, key .. "_CHARGES")
 		if new and not isStay and not usedUp and charges then SetCharges(new, charges) end
 	end
-	if new then TrackFriend(pid, friend, new, isStay or usedUp) end
+	if not new then return end
+	TrackFriend(pid, friend, new, isStay or usedUp)
+	if usedUp then
+		Notify(pid, "LOC_" .. friend.unitType .. "_NAME", "LOC_LUOYUN_" .. key .. "_LIUSHOU", new:GetX(), new:GetY())
+	end
 end
 local function OnChargesChanged(pid, unitID, charges)
 	if not IsLuoyun(pid) then return end
@@ -633,16 +671,18 @@ local function RebuildSpies(pid)
 			WriteExperience(unit, entry.promos, entry.xp)
 			if entry.name ~= "" then M(M(unit, "GetExperience"), "SetVeteranName", Text(entry.name)) end
 			NoteSpy(pid, unit)
+			Notify(pid, "LOC_UNIT_SPY_NAME", "LOC_LUOYUN_SPY_RETURN", unit:GetX(), unit:GetY())
 		end
 	end
 end
--- 地图上出现一个间谍：是在册的、赎回来的，还是新训练的
-local function OnSpySeen(pid, unit)
+-- 地图上出现一个间谍：是在册的、赎回来的，还是新训练的。justAdded：在 UnitAddedToMap 里，不能当场删
+local function OnSpySeen(pid, unit, justAdded)
 	if Get(pid, "SPY_BUILDING") == 1 or not IsLiving(unit) then return end
 	if IndexOf(ReadList(pid, "SPIES"), unit:GetID()) then NoteSpy(pid, unit); return end
 	local lost, seen = ReadList(pid, "SPY_LOST"), DescribeSpy(unit)
 	for i, entry in ipairs(lost) do
 		if entry.id == seen.id or (entry.name ~= "" and entry.name == seen.name and entry.promos == seen.promos) then
+			if entry.rebuilt == 1 and justAdded then Defer(pid, "units"); return end
 			table.remove(lost, i)
 			WriteList(pid, "SPY_LOST", lost)
 			-- 首都已经有一个补回来的，赎回来的这个就收掉；还没来得及补，就留下它
@@ -709,8 +749,7 @@ local function OnUnitCaptured(newOwner, newID, oldOwner)
 	local unit = GetUnit(newOwner, newID)
 	local friend = FriendOfType(UnitType(unit))
 	if not friend then return end
-	RemoveUnit(newOwner, unit)
-	EnsureFriend(oldOwner, friend)
+	Defer(oldOwner, "friends")
 end
 local function IsDeleteCommand(command)
 	if command == nil then return false end
@@ -806,11 +845,20 @@ local function SyncEra(pid)
 	end
 end
 
+-- 灵眼之树跟着首都走：现在的首都没有就补，别的城里多出来的拆掉。还没有首都时先给第一座城
 local function EnsureLingyan(pid, city)
-	if Get(pid, "LINGYAN") then return end
-	city = M(M(Player(pid), "GetCities"), "GetCapitalCity") or city
-	if city and GiveBuilding(city, B_LINGYAN) then Set(pid, "LINGYAN", 1) end
+	local capital = M(M(Player(pid), "GetCities"), "GetCapitalCity")
+	if not capital then
+		if Get(pid, "LINGYAN") then return end
+		capital = city
+	end
+	if not capital or not GiveBuilding(capital, B_LINGYAN) then return end
+	Set(pid, "LINGYAN", 1)
+	EachCity(pid, function(other)
+		if other:GetID() ~= capital:GetID() then TakeBuilding(other, B_LINGYAN) end
+	end)
 end
+local function OnCapitalChanged(pid) if IsLuoyun(pid) then EnsureLingyan(pid) end end
 
 local function MarkContinent(pid, plot)
 	local continent = M(plot, "GetContinentType")
@@ -831,6 +879,7 @@ end
 
 -- 每回合开始、开局、换时代、建城时调用；重复调用没有副作用
 local function SyncPlayer(pid, city)
+	pending[pid] = nil -- 下面会整个扫一遍
 	SyncEra(pid)
 	EachUnit(pid, function(unit)
 		local unitType = UnitType(unit)
@@ -845,6 +894,23 @@ local function SyncPlayer(pid, city)
 	for _, companion in ipairs(COMPANIONS) do EnsureCompanion(pid, companion) end
 	SyncDangzai(pid)
 	EnsureLingyan(pid, city)
+end
+local function FlushPending()
+	if next(pending) == nil then return end
+	local work = pending
+	pending = {}
+	for pid, what in pairs(work) do
+		if what.units then
+			EachUnit(pid, function(unit)
+				local unitType = UnitType(unit)
+				SwapFirst(pid, unit, unitType)
+				if unitType == U_SPY then OnSpySeen(pid, unit) end
+			end)
+		end
+		if what.friends then
+			for _, friend in ipairs(FRIENDS) do EnsureFriend(pid, friend) end
+		end
+	end
 end
 
 ---------------------------------------------------------------- 机缘
@@ -933,7 +999,7 @@ end
 
 ---------------------------------------------------------------- 战斗
 local function OnCombatOccurred(attacker, attackerUnit, defender, defenderUnit)
-	if #LuoyunPlayers() == 0 then return end
+	if not AnyLuoyun() then return end
 	for _, side in ipairs({ { attacker, attackerUnit }, { defender, defenderUnit } }) do
 		local pid, unitID = side[1], side[2]
 		if type(pid) == "number" and type(unitID) == "number" and pid >= 0 and unitID >= 0 then
@@ -961,8 +1027,7 @@ local function Heal(unit, amount)
 end
 
 local function OnUnitKilled(deadOwner, deadID, killerOwner, killerID)
-	local players = LuoyunPlayers()
-	if #players == 0 or type(deadOwner) ~= "number" or type(deadID) ~= "number" then return end
+	if not AnyLuoyun() or type(deadOwner) ~= "number" or type(deadID) ~= "number" then return end
 	-- 已死单位的坐标不可信，平时记的优先，没有记录才去读它本人
 	local dead = unitCache[CacheKey(deadOwner, deadID)] or CacheUnit(deadOwner, deadID)
 	if dead.x and dead.x < 0 then dead.x, dead.y = nil, nil end
@@ -983,7 +1048,7 @@ local function OnUnitKilled(deadOwner, deadID, killerOwner, killerID)
 	for _, companion in ipairs(COMPANIONS) do
 		if IsLuoyun(deadOwner) and (dead.type == companion.unitType or Get(deadOwner, companion.key .. "_ID") == deadID) then noTrial = true end
 	end
-	for _, pid in ipairs(players) do
+	for _, pid in ipairs(LuoyunPlayers()) do
 		if not noTrial then
 			local hanli = FindHanli(pid)
 			local d = hanli and Distance(hanli:GetX(), hanli:GetY(), dead.x, dead.y)
@@ -1013,25 +1078,23 @@ end
 
 ---------------------------------------------------------------- 单位事件
 local function OnUnitAdded(pid, unitID)
-	if #LuoyunPlayers() == 0 then return end
+	if not AnyLuoyun() then return end
 	local unit = GetUnit(pid, unitID)
 	unitCache[CacheKey(pid, unitID)] = nil -- 编号可能被重复使用
 	local entry = CacheUnit(pid, unitID, unit)
 	if not unit then return end
 	local friend = FriendOfType(entry.type)
 	if friend then
-		-- 出现在别人手里：收掉，主人那边重新出现
+		-- 出现在别人手里：稍后收掉，主人那边重新出现
 		local owner = M(unit, "GetOriginalOwner")
-		if IsLuoyun(owner) and owner ~= pid then
-			RemoveUnit(pid, unit)
-			EnsureFriend(owner, friend)
-			return
-		end
+		if IsLuoyun(owner) and owner ~= pid then Defer(owner, "friends"); return end
 	end
 	if not IsLuoyun(pid) then return end
 	CheckHero(pid, unit, entry.type)
-	SwapFirst(pid, unit, entry.type)
-	if entry.type == U_SPY then OnSpySeen(pid, unit) end
+	for _, each in ipairs(FRIENDS) do
+		if entry.type == each.from and not Get(pid, each.key .. "_SPAWNED") then Defer(pid, "units") end
+	end
+	if entry.type == U_SPY then OnSpySeen(pid, unit, true) end
 	if NoteMelee(pid, entry.type) then
 		local hanli = FindHanli(pid)
 		if hanli then SyncBaseStrength(pid, hanli) end
@@ -1045,7 +1108,7 @@ local function OnUnitUpgraded(pid, unitID)
 	if IsLuoyun(pid) then OnUnitAdded(pid, unitID) end
 end
 local function OnUnitMoved(pid, unitID, x, y)
-	if #LuoyunPlayers() == 0 then return end
+	if not AnyLuoyun() then return end
 	local entry = CacheUnit(pid, unitID, nil, x, y)
 	if not IsLuoyun(pid) then return end
 	if entry.type == U_HANLI or entry.type == U_QUHUN then SyncDangzai(pid) end
@@ -1063,6 +1126,7 @@ local function OnUnitMoved(pid, unitID, x, y)
 end
 -- 走完或瞬移后再对一次位置：UnitMoved 触发时坐标可能还没更新
 local function OnUnitSettled(pid, unitID)
+	FlushPending()
 	if not IsLuoyun(pid) then return end
 	if unitID == Get(pid, "HANLI_ID") or unitID == Get(pid, "QUHUN_ID") then SyncDangzai(pid) end
 end
@@ -1177,6 +1241,7 @@ Register(Events, "Events", "UnitRemovedFromMap", OnUnitRemoved)
 Register(Events, "Events", "UnitCaptured", OnUnitCaptured)
 Register(Events, "Events", "UnitCommandStarted", OnUnitCommand)
 Register(Events, "Events", "SpyRemoved", OnSpyRemoved)
+Register(Events, "Events", "CapitalCityChanged", OnCapitalChanged)
 Register(Events, "Events", "GovernorAssigned", OnGovernorAssigned)
 Register(Events, "Events", "GovernorEstablished", OnGovernorEstablished)
 Register(Events, "Events", "GovernorPromoted", OnGovernorPromoted)

@@ -1,5 +1,12 @@
 -- 假的游戏对象。只能证明脚本逻辑，不能证明真游戏里有这些接口。
 local W = { turn = 1, prints = {}, notes = {}, rand = {}, attached = {} }
+-- 真游戏里危险、假对象里看不出来的做法记在这里，每个用例结束时必须是空的
+W.bad = {}
+local adding, walking = 0, 0
+local function changing(what)
+	if walking > 0 then W.bad[#W.bad + 1] = "边遍历边" .. what end
+	if adding > 0 and what == "删" then W.bad[#W.bad + 1] = "在 UnitAddedToMap 里删单位" end
+end
 local MISSING = {} -- 测试可以让某个接口“不存在”
 W.missing = MISSING
 function print(msg) W.prints[#W.prints + 1] = tostring(msg) end
@@ -68,7 +75,12 @@ local function event_table()
 		local e = { list = {} }; e.Add = function(f) e.list[#e.list + 1] = f end; rawset(t, k, e); return e
 	end })
 end
-local function fire(src, name, ...) for _, f in ipairs(src[name].list) do f(...) end end
+local function fire(src, name, ...)
+	local isAdd = name == "UnitAddedToMap"
+	if isAdd then adding = adding + 1 end
+	for _, f in ipairs(src[name].list) do f(...) end
+	if isAdd then adding = adding - 1 end
+end
 
 -- 地图：30x30 轴向坐标六边形
 local SIZE, DIRS, plots = 30, { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 }, { 1, -1 }, { -1, 1 } }, {}
@@ -120,25 +132,28 @@ local function new_unit(pid, t, x, y)
 end
 local function find_unit(pid, id) local u = world.units[id]; return u and u.pid == pid and not u.gone and u.obj or nil end
 UnitManager = { GetUnit = find_unit, InitUnit = function(pid, t, x, y)
+	changing("建")
 	local u = new_unit(pid, t, x, y); fire(Events, "UnitAddedToMap", pid, u.id); return u.obj end,
 	PlaceUnit = function(obj, x, y) local u = world.units[obj:GetID()]; u.x, u.y = x, y end,
-	Kill = function(obj) if W.kill_broken then return end; world.units[obj:GetID()].gone = true end }
+	Kill = function(obj) changing("删"); if W.kill_broken then return end; world.units[obj:GetID()].gone = true end }
 
 local function sorted_members(tbl, pid)
 	local ids = {}
 	for id, o in pairs(tbl) do if o.pid == pid and not o.gone then ids[#ids + 1] = id end end
 	table.sort(ids)
 	local i = 0
-	return function() i = i + 1; if ids[i] then return ids[i], tbl[ids[i]].obj end end
+	walking = walking + 1
+	return function() i = i + 1; if ids[i] then return ids[i], tbl[ids[i]].obj end; walking = walking - 1 end
 end
 local function new_city(pid, x, y, original)
 	local id = world.nextID; world.nextID = id + 1
 	local c = { id = id, pid = pid, x = x, y = y, pop = 1, buildings = {}, original = original or pid }
 	c.obj = object({ GetID = function() return id end, GetX = function() return x end, GetY = function() return y end,
 		GetOriginalOwner = function() return c.original end, ChangePopulation = function(_, n) c.pop = c.pop + n end,
-		GetBuildings = function() return object({ HasBuilding = function(_, b) return c.buildings[b] == true end }) end,
+		GetBuildings = function() return object({ HasBuilding = function(_, b) return c.buildings[b] == true end,
+			RemoveBuilding = function(_, b) c.buildings[b] = nil end }) end,
 		GetBuildQueue = function() return object({ CreateBuilding = function(_, b) c.buildings[b] = true end,
-			CreateIncompleteBuilding = function(_, b) c.buildings[b] = true end }) end })
+			CreateIncompleteBuilding = function(_, b) c.buildings[b] = true end, RemoveBuilding = function(_, b) c.buildings[b] = nil end }) end })
 	world.cities[id] = c
 	for d = 0, 5 do W.plot(x + DIRS[d + 1][1], y + DIRS[d + 1][2]).owner = pid end
 	W.plot(x, y).owner = pid
@@ -155,7 +170,7 @@ function W.add_player(pid, civ, leader)
 	local p = { gold = 0, faith = 0, era = 0, titles = 0, props = {}, alive = true, tech = boosts("t", "HasTech"), civic = boosts("c", "HasCivic"), start = 0 }
 	world.players[pid] = p
 	local get, set = props(p.props)
-	PlayerConfigurations[pid] = object({ GetCivilizationTypeName = function() return civ end, GetLeaderTypeName = function() return leader end })
+	PlayerConfigurations[pid] = object({ GetCivilizationTypeName = function() W.config_reads = (W.config_reads or 0) + 1; return civ end, GetLeaderTypeName = function() return leader end })
 	Players[pid] = object({ GetProperty = get, SetProperty = set, IsAlive = function() return p.alive end, IsHuman = function() return true end,
 		GetEras = function() return object({ GetEra = function() return p.era end }) end,
 		GetTreasury = function() return object({ ChangeGoldBalance = function(_, n) p.gold = p.gold + n end }) end,
@@ -165,7 +180,7 @@ function W.add_player(pid, civ, leader)
 		GetStartingPlot = function() return plot_at(5, 5) end,
 		AttachModifierByID = function(_, id) W.attached[#W.attached + 1] = id end,
 		GetUnits = function() return object({ Members = function() return sorted_members(world.units, pid) end,
-			Destroy = function(_, obj) world.units[obj:GetID()].gone = true end,
+			Destroy = function(_, obj) changing("删"); world.units[obj:GetID()].gone = true end,
 			Create = function(_, i, x, y) new_unit(pid, GameInfo.Units[i].UnitType, x, y) end }) end,
 		GetCities = function() return object({ Members = function() return sorted_members(world.cities, pid) end,
 			FindID = function(_, id) local c = world.cities[id]; return c and c.pid == pid and c.obj or nil end,
@@ -192,6 +207,8 @@ function W.found(pid, x, y) local c = new_city(pid, x, y); local p = world.playe
 function W.move(u, x, y) u.x, u.y = x, y; W.fire("E", "UnitMoved", u.pid, u.id, x, y) end
 function W.arrive(pid, t, x, y, change) local u = new_unit(pid, t, x, y)
 	for k, v in pairs(change or {}) do u[k] = v end; W.fire("E", "UnitAddedToMap", pid, u.id); return u end
+-- 场上有单位走完：脚本在这时处理推迟的事
+function W.settle() W.fire("E", "UnitMoveComplete", 1, -1, 0, 0) end
 -- 建造一次。次数用完的单位在真游戏里到下回合前还读得到，处于 IsDelayedDeath
 function W.build(u, removed_first) local old = u.charges; u.charges = old - 1; local dies = u.charges == 0
 	if dies then u.delayed = true end

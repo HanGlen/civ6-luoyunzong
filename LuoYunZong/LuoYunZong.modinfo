@@ -32,7 +32,6 @@
 			<File>Text/LuoYunZong_Text_en_US.xml</File>
 		</UpdateText>
 		<ImportFiles id="LYZ_FE_Art">
-			<File>Art/GOVERNOR_LUOYUN_NANGONGWAN_PORTRAIT_512.dds</File>
 			<File>Art/ICON_BUILDING_LUOYUN_LINGYAN_128.dds</File>
 			<File>Art/ICON_BUILDING_LUOYUN_LINGYAN_256.dds</File>
 			<File>Art/ICON_BUILDING_LUOYUN_LINGYAN_32.dds</File>
@@ -72,14 +71,6 @@
 			<File>Art/ICON_IMPROVEMENT_LUOYUN_YAOYUAN_50.dds</File>
 			<File>Art/ICON_IMPROVEMENT_LUOYUN_YAOYUAN_64.dds</File>
 			<File>Art/ICON_IMPROVEMENT_LUOYUN_YAOYUAN_80.dds</File>
-			<File>Art/ICON_LEADER_HANLI_256.dds</File>
-			<File>Art/ICON_LEADER_HANLI_32.dds</File>
-			<File>Art/ICON_LEADER_HANLI_45.dds</File>
-			<File>Art/ICON_LEADER_HANLI_48.dds</File>
-			<File>Art/ICON_LEADER_HANLI_50.dds</File>
-			<File>Art/ICON_LEADER_HANLI_55.dds</File>
-			<File>Art/ICON_LEADER_HANLI_64.dds</File>
-			<File>Art/ICON_LEADER_HANLI_80.dds</File>
 			<File>Art/ICON_UNIT_LUOYUN_DIERYUANYING_200.dds</File>
 			<File>Art/ICON_UNIT_LUOYUN_DIERYUANYING_22.dds</File>
 			<File>Art/ICON_UNIT_LUOYUN_DIERYUANYING_256.dds</File>
@@ -215,10 +206,6 @@
 			<File>Art/ICON_UNIT_LUOYUN_YUJIAN_PORTRAIT_50.dds</File>
 			<File>Art/ICON_UNIT_LUOYUN_YUJIAN_PORTRAIT_70.dds</File>
 			<File>Art/ICON_UNIT_LUOYUN_YUJIAN_PORTRAIT_95.dds</File>
-			<File>Art/LEADER_HANLI_BACKGROUND.dds</File>
-			<File>Art/LEADER_HANLI_LOADING_BACKGROUND.dds</File>
-			<File>Art/LEADER_HANLI_LOADING_FOREGROUND.dds</File>
-			<File>Art/LEADER_HANLI_NEUTRAL_1024.dds</File>
 		</ImportFiles>
 	</FrontEndActions>
 	<InGameActions>
@@ -229,6 +216,11 @@
 			<File priority="3">Data/LYZ_Units.sql</File>
 			<File priority="2">Data/LYZ_HanLi.sql</File>
 			<File priority="1">Data/LYZ_Governor.sql</File>
+		</UpdateDatabase>
+		<!-- 表名没核对过，单独放：错了只丢这一项 -->
+		<UpdateDatabase id="LYZ_IG_Data_XinRuyinCharges" criteria="LYZ_Expansion2">
+			<Properties><LoadOrder>210</LoadOrder></Properties>
+			<File>Data/LYZ_XinRuyin_Charges.sql</File>
 		</UpdateDatabase>
 		<UpdateColors id="LYZ_IG_Colors" criteria="LYZ_Expansion2">
 			<File>Data/LYZ_Colors.sql</File>
@@ -242,7 +234,6 @@
 			<File>Text/LuoYunZong_Text_en_US.xml</File>
 		</UpdateText>
 		<ImportFiles id="LYZ_IG_Art" criteria="LYZ_Expansion2">
-			<File>Art/GOVERNOR_LUOYUN_NANGONGWAN_PORTRAIT_512.dds</File>
 			<File>Art/ICON_BUILDING_LUOYUN_LINGYAN_128.dds</File>
 			<File>Art/ICON_BUILDING_LUOYUN_LINGYAN_256.dds</File>
 			<File>Art/ICON_BUILDING_LUOYUN_LINGYAN_32.dds</File>
@@ -282,14 +273,6 @@
 			<File>Art/ICON_IMPROVEMENT_LUOYUN_YAOYUAN_50.dds</File>
 			<File>Art/ICON_IMPROVEMENT_LUOYUN_YAOYUAN_64.dds</File>
 			<File>Art/ICON_IMPROVEMENT_LUOYUN_YAOYUAN_80.dds</File>
-			<File>Art/ICON_LEADER_HANLI_256.dds</File>
-			<File>Art/ICON_LEADER_HANLI_32.dds</File>
-			<File>Art/ICON_LEADER_HANLI_45.dds</File>
-			<File>Art/ICON_LEADER_HANLI_48.dds</File>
-			<File>Art/ICON_LEADER_HANLI_50.dds</File>
-			<File>Art/ICON_LEADER_HANLI_55.dds</File>
-			<File>Art/ICON_LEADER_HANLI_64.dds</File>
-			<File>Art/ICON_LEADER_HANLI_80.dds</File>
 			<File>Art/ICON_UNIT_LUOYUN_DIERYUANYING_200.dds</File>
 			<File>Art/ICON_UNIT_LUOYUN_DIERYUANYING_22.dds</File>
 			<File>Art/ICON_UNIT_LUOYUN_DIERYUANYING_256.dds</File>
@@ -425,10 +408,6 @@
 			<File>Art/ICON_UNIT_LUOYUN_YUJIAN_PORTRAIT_50.dds</File>
 			<File>Art/ICON_UNIT_LUOYUN_YUJIAN_PORTRAIT_70.dds</File>
 			<File>Art/ICON_UNIT_LUOYUN_YUJIAN_PORTRAIT_95.dds</File>
-			<File>Art/LEADER_HANLI_BACKGROUND.dds</File>
-			<File>Art/LEADER_HANLI_LOADING_BACKGROUND.dds</File>
-			<File>Art/LEADER_HANLI_LOADING_FOREGROUND.dds</File>
-			<File>Art/LEADER_HANLI_NEUTRAL_1024.dds</File>
 		</ImportFiles>
 		<AddGameplayScripts id="LYZ_IG_Scripts" criteria="LYZ_Expansion2">
 			<File>Scripts/LYZ_Gameplay.lua</File>
@@ -441,13 +420,13 @@
 		<File>Data/LYZ_Infrastructure.sql</File>
 		<File>Data/LYZ_Units.sql</File>
 		<File>Data/LYZ_HanLi.sql</File>
+		<File>Data/LYZ_XinRuyin_Charges.sql</File>
 		<File>Data/LYZ_Governor.sql</File>
 		<File>Data/LYZ_Icons.xml</File>
 		<File>Data/LYZ_Icons.sql</File>
 		<File>Text/LuoYunZong_Text_zh_Hans.xml</File>
 		<File>Text/LuoYunZong_Text_en_US.xml</File>
 		<File>Scripts/LYZ_Gameplay.lua</File>
-		<File>Art/GOVERNOR_LUOYUN_NANGONGWAN_PORTRAIT_512.dds</File>
 		<File>Art/ICON_BUILDING_LUOYUN_LINGYAN_128.dds</File>
 		<File>Art/ICON_BUILDING_LUOYUN_LINGYAN_256.dds</File>
 		<File>Art/ICON_BUILDING_LUOYUN_LINGYAN_32.dds</File>
@@ -487,14 +466,6 @@
 		<File>Art/ICON_IMPROVEMENT_LUOYUN_YAOYUAN_50.dds</File>
 		<File>Art/ICON_IMPROVEMENT_LUOYUN_YAOYUAN_64.dds</File>
 		<File>Art/ICON_IMPROVEMENT_LUOYUN_YAOYUAN_80.dds</File>
-		<File>Art/ICON_LEADER_HANLI_256.dds</File>
-		<File>Art/ICON_LEADER_HANLI_32.dds</File>
-		<File>Art/ICON_LEADER_HANLI_45.dds</File>
-		<File>Art/ICON_LEADER_HANLI_48.dds</File>
-		<File>Art/ICON_LEADER_HANLI_50.dds</File>
-		<File>Art/ICON_LEADER_HANLI_55.dds</File>
-		<File>Art/ICON_LEADER_HANLI_64.dds</File>
-		<File>Art/ICON_LEADER_HANLI_80.dds</File>
 		<File>Art/ICON_UNIT_LUOYUN_DIERYUANYING_200.dds</File>
 		<File>Art/ICON_UNIT_LUOYUN_DIERYUANYING_22.dds</File>
 		<File>Art/ICON_UNIT_LUOYUN_DIERYUANYING_256.dds</File>
@@ -630,10 +601,6 @@
 		<File>Art/ICON_UNIT_LUOYUN_YUJIAN_PORTRAIT_50.dds</File>
 		<File>Art/ICON_UNIT_LUOYUN_YUJIAN_PORTRAIT_70.dds</File>
 		<File>Art/ICON_UNIT_LUOYUN_YUJIAN_PORTRAIT_95.dds</File>
-		<File>Art/LEADER_HANLI_BACKGROUND.dds</File>
-		<File>Art/LEADER_HANLI_LOADING_BACKGROUND.dds</File>
-		<File>Art/LEADER_HANLI_LOADING_FOREGROUND.dds</File>
-		<File>Art/LEADER_HANLI_NEUTRAL_1024.dds</File>
 	</Files>
 	<LocalizedText>
 		<Text id="LOC_LUOYUN_MOD_TITLE">

@@ -20,7 +20,7 @@ INSERT INTO LeaderQuotes (LeaderType, Quote) VALUES
 -- 图由车主放素材后生成，没放时缺图，不影响载入
 INSERT INTO LoadingInfo (LeaderType, ForegroundImage, BackgroundImage, PlayDawnOfManAudio, LeaderText) VALUES
 	('LEADER_HANLI', 'LEADER_HANLI_LOADING_FOREGROUND', 'LEADER_HANLI_LOADING_BACKGROUND', 0, 'LOC_LOADING_INFO_LEADER_HANLI');
-INSERT INTO DiplomacyInfo (Type, BackgroundImage) VALUES ('LEADER_HANLI', 'LEADER_HANLI_BACKGROUND');
+INSERT INTO DiplomacyInfo (Type, BackgroundImage) VALUES ('LEADER_HANLI', 'LEADER_HANLI_DIPLO_BACKGROUND');
 
 ---------------------------------------------------------------- 特性
 INSERT INTO Traits (TraitType, Name, Description) VALUES

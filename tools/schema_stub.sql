@@ -583,6 +583,19 @@ CREATE TABLE IconDefinitions (
 );
 
 -- 原版 ID 白名单：只收 mod 引用到的
+-- 这两张表的表名列名没核对过
+CREATE TABLE District_BuildChargeProductions (
+	DistrictType NOT NULL REFERENCES Districts(DistrictType),
+	UnitType NOT NULL REFERENCES Units(UnitType),
+	PercentProductionPerCharge NOT NULL,
+	PRIMARY KEY (DistrictType,UnitType)
+);
+CREATE TABLE Building_BuildChargeProductions (
+	BuildingType NOT NULL REFERENCES Buildings(BuildingType),
+	UnitType NOT NULL REFERENCES Units(UnitType),
+	PercentProductionPerCharge NOT NULL,
+	PRIMARY KEY (BuildingType,UnitType)
+);
 CREATE TABLE _Vanilla (Kind TEXT, Id TEXT PRIMARY KEY);
 INSERT INTO _Vanilla (Kind, Id) VALUES
 	('Collection', 'COLLECTION_OWNER'),
@@ -742,6 +755,10 @@ INSERT INTO Improvement_ValidBuildUnits (ImprovementType, UnitType) VALUES
 	('IMPROVEMENT_FORT', 'UNIT_MILITARY_ENGINEER');
 INSERT INTO Routes (RouteType, Name) VALUES
 	('ROUTE_RAILROAD', 'x');
+INSERT INTO District_BuildChargeProductions (DistrictType, UnitType, PercentProductionPerCharge) VALUES -- 样例行，只为走通照抄
+	('DISTRICT_CAMPUS', 'UNIT_MILITARY_ENGINEER', 20);
+INSERT INTO Building_BuildChargeProductions (BuildingType, UnitType, PercentProductionPerCharge) VALUES
+	('BUILDING_LIBRARY', 'UNIT_MILITARY_ENGINEER', 20);
 INSERT INTO Route_ValidBuildUnits (RouteType, UnitType) VALUES
 	('ROUTE_RAILROAD', 'UNIT_MILITARY_ENGINEER');
 INSERT INTO Adjacency_YieldChanges (ID, Description, YieldType, YieldChange, TilesRequired, AdjacentTerrain) VALUES

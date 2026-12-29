@@ -116,13 +116,13 @@
 			<Text>Fairy of the Veiled Moon</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_YANYUE_DESCRIPTION" Language="en_US">
-			<Text>Light cloud veils the moon; one promise crosses a thousand hills.[NEWLINE]All your cities can buy civilian units with [ICON_Faith] Faith at a 20% discount, and land combat units with [ICON_Faith] Faith at full price.</Text>
+			<Text>Light cloud veils the moon; one promise crosses a thousand hills.[NEWLINE]All your cities can buy civilian units with [ICON_Faith] Faith at a 20% discount, and land combat units with [ICON_Faith] Faith at full price. The discount on civilian units also applies to [ICON_Gold] Gold.</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_DIYUN_NAME" Language="en_US">
 			<Text>Foundations of the Sect</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_DIYUN_DESCRIPTION" Language="en_US">
-			<Text>A thousand years to gather, a moment to draw upon.[NEWLINE]All your cities can buy buildings with [ICON_Faith] Faith at a 20% discount.</Text>
+			<Text>A thousand years to gather, a moment to draw upon.[NEWLINE]All your cities can buy buildings with [ICON_Faith] Faith at a 20% discount, which also applies to [ICON_Gold] Gold.</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_TAOLI_NAME" Language="en_US">
 			<Text>Disciples Everywhere</Text>

@@ -177,4 +177,4 @@ INSERT INTO Improvement_ValidBuildUnits (ImprovementType, UnitType, ConsumesChar
 INSERT INTO Improvement_ValidBuildUnits (ImprovementType, UnitType, ConsumesCharge, ValidRepairOnly)
 	SELECT ImprovementType, 'UNIT_LUOYUN_XINRUYIN_LIUSHOU', 0, 1 FROM Improvement_ValidBuildUnits WHERE UnitType = 'UNIT_MILITARY_ENGINEER';
 INSERT INTO Route_ValidBuildUnits (RouteType, UnitType) SELECT RouteType, 'UNIT_LUOYUN_XINRUYIN' FROM Route_ValidBuildUnits WHERE UnitType = 'UNIT_MILITARY_ENGINEER';
--- 没做：军事工程师花次数加速水渠、水坝、运河、防洪堤。对应的表名列名没把握，写错会让整个 mod 载入失败，先不写。
+-- 花次数加速水渠、水坝、运河、防洪堤：在 LYZ_XinRuyin_Charges.sql

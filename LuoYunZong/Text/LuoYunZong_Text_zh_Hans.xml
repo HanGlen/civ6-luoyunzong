@@ -116,13 +116,13 @@
 			<Text>掩月仙子</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_YANYUE_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>轻云掩月，一诺千山。[NEWLINE]全文明可用 [ICON_Faith] 信仰购买平民单位，享 8 折；也可用 [ICON_Faith] 信仰原价购买陆地战斗单位。</Text>
+			<Text>轻云掩月，一诺千山。[NEWLINE]全文明可用 [ICON_Faith] 信仰购买平民单位，享 8 折；也可用 [ICON_Faith] 信仰原价购买陆地战斗单位。用 [ICON_Gold] 金币购买平民单位，同享 8 折。</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_DIYUN_NAME" Language="zh_Hans_CN">
 			<Text>宗门底蕴</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_DIYUN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>千年积累，不在一朝；一朝取用，如探囊中。[NEWLINE]全文明可用 [ICON_Faith] 信仰购买建筑，享 8 折。</Text>
+			<Text>千年积累，不在一朝；一朝取用，如探囊中。[NEWLINE]全文明可用 [ICON_Faith] 信仰购买建筑，享 8 折；用 [ICON_Gold] 金币购买，同享 8 折。</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_TAOLI_NAME" Language="zh_Hans_CN">
 			<Text>桃李满天下</Text>

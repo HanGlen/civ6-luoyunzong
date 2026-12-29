@@ -22,6 +22,7 @@ UNITS = {
     "韩立单位": "HANLI", "第二元婴": "DIERYUANYING", "曲魂": "QUHUN", "御剑弟子": "YUJIAN", "啼魂兽": "TIHUN",
     "千浪修士": "QIANLANG", "噬金虫": "SHIJIN", "大衍傀儡": "KUILEI", "神风舟": "LINGZHOU",
 }
+FRIENDS = {"慕沛灵": "MUPEILING", "辛如音": "XINRUYIN"}
 PLACES = {
     "洞府": "ICON_DISTRICT_LUOYUN_DONGFU", "药园": "ICON_IMPROVEMENT_LUOYUN_YAOYUAN",
     "灵眼之树": "ICON_BUILDING_LUOYUN_LINGYAN",
@@ -207,13 +208,21 @@ class Maker:
                 self.warn.append("韩立立绘 不是透明底，游戏里会带着一块方形背景")
             full = trim(full)
             self.write(contain(full, 1024, 1024, bottom=True), "LEADER_HANLI_NEUTRAL_1024")
-            self.write(contain(full, 1920, 1080, bottom=True), "LEADER_HANLI_LOADING_FOREGROUND")
+            front = find(self.src, "韩立加载人物")
+            self.write(cover(front, 1920, 1080) if front else contain(full, 1920, 1080, bottom=True),
+                       "LEADER_HANLI_LOADING_FOREGROUND")
         elif back:  # 人物已经画在背景里，前景用全透明图占位
             self.write(Image.new("RGBA", (1024, 1024)), "LEADER_HANLI_NEUTRAL_1024")
             self.write(Image.new("RGBA", (1920, 1080)), "LEADER_HANLI_LOADING_FOREGROUND")
             self.warn.append("没放韩立立绘，前景是透明图，只显示背景图里的人物")
         else:
             self.missing.append("韩立立绘")
+        talk = find(self.src, "韩立外交人物")
+        if talk:  # 游戏按这个名字找没有动画的领袖
+            self.write(contain(talk, 751, 1024, bottom=True), "FALLBACK_NEUTRAL_HANLI")
+        for name, uid in FRIENDS.items():  # 可选：没放就沿用游戏自带的建造者、军事工程师肖像
+            if im := find(self.src, name):
+                self.sizes(tile(im, "square", 0.12), f"ICON_UNIT_LUOYUN_{uid}_PORTRAIT", PORTRAIT)
         head = find(self.src, "韩立头像")
         if head:
             self.sizes(tile(head, "circle", 0.08), "ICON_LEADER_HANLI", [32, 45, 48, 50, 55, 64, 80, 256])
@@ -222,6 +231,7 @@ class Maker:
         if back:
             self.write(cover(back, 1920, 1080), "LEADER_HANLI_BACKGROUND")
             self.write(cover(load, 1920, 1080), "LEADER_HANLI_LOADING_BACKGROUND")
+            self.write(cover(find(self.src, "韩立外交背景") or back, 1920, 1080), "LEADER_HANLI_DIPLO_BACKGROUND")
         else:
             self.missing.append("韩立背景")
 

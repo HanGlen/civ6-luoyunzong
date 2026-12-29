@@ -22,10 +22,10 @@
 | 函数 | 拿不准什么 | 坏了会怎样 / 回退 | 进游戏怎么验证 |
 |---|---|---|---|
 | `GetBuildCharges`、`ChangeBuildCharges`、`ChangeActionCharges` | 第一个资料标了脚本可用；第二个资料里没有；第三个改的是不是建造次数不清楚 | 改完会读一遍，没变就撤回并记日志「建造次数改不动」。那时她仍有数据给的 4 次，但政策、奇观加的次数可能丢 | 有「农奴制」时得到第一个建造者，应是 4+2 次 |
-| 用 `UnitAddedToMap` 当场换人 | 刚造好的单位能不能马上删；买来的单位换完是否仍不能动 | 事件没来，下回合开始会补换 | 造、买各开一局试第一个建造者：位置不变，移动力不变多 |
+| `UnitMoveComplete` 时换人 | 新单位出现时只记下，等任意一个单位走完、或下回合开始再换。这时删旧单位、建新单位是否稳妥；买来的单位换完是否仍不能动 | 事件没来，下回合开始会补换 | 造、买各开一局试第一个建造者：动一下别的单位，她应换好；位置不变，移动力不变多 |
 | `UnitChargesChanged`、`UnitRemovedFromMap` | 谁先谁后；`UnitChargesChanged` 最后一次是否会触发 | 两种顺序都能处理；都没报 0 次时，会在首都出现有次数的她 | 用光慕沛灵的次数：原地变留守版，只有一个 |
 | `UnitCommandStarted` + `UNITCOMMAND_DELETE` | 点「删除单位」时脚本侧是否收得到 | **收不到就会把主动删除当成丢失**，下回合她在首都重新出现 | 删掉慕沛灵，过两回合，不应再出现 |
-| `UnitCaptured`、被俘后的 `UnitAddedToMap` | 参数顺序：按资料是新主人、新编号、原主人、俘获者 | 两个都接；都没来时下回合开始扫一遍，把别人手里的拿掉 | 关掉数据里的 `CanRetreatWhenCaptured`，让蛮族抓她一次 |
+| `UnitCaptured`、被俘后的 `UnitAddedToMap` | 参数顺序：按资料是新主人、新编号、原主人、俘获者 | 两个都接，只记下，等有单位走完再收回；都没来时下回合开始扫一遍，把别人手里的拿掉 | 关掉数据里的 `CanRetreatWhenCaptured`，让蛮族抓她一次 |
 | `UnitManager.Kill(单位, false)`、`GetUnits():Destroy(单位)` | 参数凭经验；是否当场消失 | 两个都试；删不掉会记日志「删不掉单位」，这时可能同时有两个 | 同上，看敌方手里还有没有 |
 | `Events.SpyRemoved(间谍主人, 对方玩家)` | **间谍这块全靠它**。资料只有参数名，没说被杀、被扣、出远门时哪些会触发 | 没触发就不补，等于原版。只在对方是别的玩家、且有在册间谍不在地图上时才补 | 让间谍失败几次，被杀、被扣各看一次；再派间谍去远处，途中不应多出一个 |
 | 间谍的 `GetName`、`SetVeteranName` | 显示的名字读哪个；重建后能不能沿用 | 名字可能变，等级不受影响 | 看补回来的间谍名字和晋升 |
@@ -46,6 +46,7 @@
 | `AttachModifierByID("LYZ_JIYUAN_RELIC")` | 同一个 Modifier 挂第二次是否再给一件遗物；没有空位时遗物会不会丢 | 数据里没有这个 Modifier 就改给信仰 | 临时把 `JIYUAN_WEIGHTS` 里 RELIC 调成 100 |
 | `GameEvents.OnDistrictConstructed` | 是完工时触发还是放地基时触发 | 会先查 `IsComplete`；另有 `DistrictBuildProgressChanged` 满 100 时备用 | 放学院地基时人口不变，完工 +1；第二个区域不加 |
 | `CityBuildQueue:CreateBuilding(序号)` | 参数是否够 | 没建成再试 `CreateIncompleteBuilding(序号, 地块, 100)` | 首都有灵眼之树；洞府建好带神社 |
+| `Events.CapitalCityChanged`、`RemoveBuilding(序号)` | 事件的参数顺序；拆建筑在 `GetBuildings()` 还是 `GetBuildQueue()` 上 | 没有事件，下回合开始会给新首都补灵眼之树；拆不掉就记日志「拆不掉」，旧首都会多留一棵。首都被敌人占走时，那边的树管不到 | 丢掉或迁走首都，看新首都有树、旧首都没有 |
 | `WorldBuilder.CityManager():SetPlotOwner(x, y, 玩家, 城市)` | 论坛说在脚本侧可用，曾被某版本弄坏又修好 | 改用 `plot:SetOwner`，但论坛说那样得到的地**城市不能派人工作** | 开山立派后建新城，看第二圈归属，并派市民去干活 |
 | `GetGovernors():ChangeGovernorPoints(n)` | 1 点是否就是 1 个头衔 | 无 | 双修道侣后进新时代，看头衔数 |
 | `GetEras():GetEra()` | 换时代事件触发时是否已是新值 | 下回合开始会补 | 用高时代开局试境界；正常进古典看通知 |

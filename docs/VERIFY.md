@@ -23,14 +23,14 @@
 | LYZ_Units.sql | `Units.CanRetreatWhenCaptured = 1`（慕沛灵、辛如音和留守版） | 非伟人单位用了是否照样退回城市。另外没写 `UnitCaptures`，按理也没有可俘虏的结果。脚本仍要兜底 | 伟人有这个标记，但去掉后仍抓不走，真正决定能不能俘虏的是 `UnitCaptures`：[论坛讨论](https://forums.civfanatics.com/threads/enabling-capturing-of-great-people.629562)（只看到搜索摘要，没打开原页） |
 | LYZ_Units.sql | 留守版：`BuildCharges = 0` + `Improvement_ValidBuildUnits.ValidRepairOnly = 1`、`ConsumesCharge = 0` | ① 两个列名；② 0 次的单位有没有「维修」按钮；③ 是否真的不能新建；④ 会不会因为 0 次被自动移除。② 不行时把次数改成 1，但那样能砍树、收资源，砍完会消失，要脚本补回。维修区域、建筑本来就走城市生产，和她们无关 | 未核对 |
 | LYZ_Units.sql | `Route_ValidBuildUnits` | 表名列名；中世纪道路不在这张表里也不影响载入 | 未核对 |
-| LYZ_Units.sql | 辛如音花次数加速水渠、水坝、运河、防洪堤 | **没做**。对应的表名列名没把握；核对到后照军事工程师补一行 | 未核对 |
+| LYZ_XinRuyin_Charges.sql | `District_BuildChargeProductions`、`Building_BuildChargeProductions` 和列名 `PercentProductionPerCharge`（辛如音花次数加速水渠、水坝、运河、防洪堤） | 表名列名都凭记忆，网上没查到。单独一个文件、单独一个 modinfo 动作：写错时按理只丢这一项，要看 `Database.log` 确认没连累别的。第一条就错的话，第二条也不会执行 | 未核对 |
 | LYZ_HanLi.sql | `MODIFIER_PLAYER_UNIT_ADJUST_PARADROP_ABILITY`（风雷翅） | 近战单位有没有空降按钮；距离是否沿用特种部队；中世纪有没有科技限制。不行就改成移动力 +2，瞬移由脚本做 | 参数已查到：[EffectType](https://sukritact.github.io/civilization-modding-wiki/civ-6/database/EffectType.EFFECT_ADJUST_UNIT_PARADROP_ABILITY)；近战单位待试 |
 | LYZ_HanLi.sql | `MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH` 的 `Key`（境界、试炼） | 按单位属性加战斗力。属性名是 `LYZ_ABILITY_LUOYUN_JINGJIE` 和 `LYZ_ABILITY_LUOYUN_SHILIAN`，由脚本写；只写 `Key` 不写 `Amount` 行不行；预览文字里的数字显不显示 | 吸血鬼用这个写法：[EffectType](https://sukritact.github.io/civilization-modding-wiki/civ-6/database/EffectType.EFFECT_ADJUST_PLAYER_STRENGTH_MODIFIER) |
 | LYZ_HanLi.sql | `ABILITY_LUOYUN_QUHUN_DANGZAI`（替主挡灾） | 选了**纯数据**：常开，条件是韩立在防守且相邻有曲魂。`Inactive = 0`，脚本看到就不管它。不生效时改成 `Inactive = 1` 交给脚本 | [RequirementType](https://sukritact.github.io/civilization-modding-wiki/civ-6/database/RequirementType.REQUIREMENT_PLOT_ADJACENT_FRIENDLY_UNIT_TYPE_MATCHES)，原版大将军相邻加成在用；用在这里待试 |
 | LYZ_HanLi.sql | `REQUIREMENT_PLAYER_IS_ATTACKING` + `Inverse = 1` 当作「正在防守」 | 明王诀、替主挡灾是否只在防守时算 | 类型已查到：[RequirementType](https://sukritact.github.io/civilization-modding-wiki/civ-6/database/RequirementType.REQUIREMENT_PLAYER_IS_ATTACKING) |
 | LYZ_HanLi.sql | 神识、威压、大衍诀的光环：自建 `MODIFIER_LUOYUN_*`，集合是全部单位 | 韩立移动后是否马上更新；移动力光环是当回合还是下回合生效；`…_AT_WAR` 对蛮族算不算 | 距离参数已查到：[RequirementType](https://sukritact.github.io/civilization-modding-wiki/civ-6/database/RequirementType.REQUIREMENT_PLOT_ADJACENT_TO_OWNER) |
 | LYZ_HanLi.sql | 没有名称的能力（`HANLI_BASE_<N>`、`XIUWEI`） | 单位面板会不会出现空行 | 未核对 |
-| LYZ_HanLi.sql | `MODIFIER_UNIT_ADJUST_NUM_ATTACKS`（青竹蜂云剑） | 攻击后没移动力了，第二次能不能打。不能就加 `…ATTACK_AND_MOVE` | 参数已查到：[EffectType](https://sukritact.github.io/civilization-modding-wiki/civ-6/database/EffectType.EFFECT_ADJUST_UNIT_NUM_ATTACKS) |
+| LYZ_HanLi.sql | `MODIFIER_UNIT_ADJUST_NUM_ATTACKS` + `MODIFIER_PLAYER_UNIT_ADJUST_ATTACK_AND_MOVE`（青竹蜂云剑） | 两条合起来能不能正好打两次；第一击之后还剩移动力时能不能走 | 参数已查到：[攻击次数](https://sukritact.github.io/civilization-modding-wiki/civ-6/database/EffectType.EFFECT_ADJUST_UNIT_NUM_ATTACKS)、[攻击后移动](https://sukritact.github.io/civilization-modding-wiki/civ-6/database/EffectType.EFFECT_ADJUST_UNIT_ATTACK_AND_MOVE) |
 | LYZ_HanLi.sql | `EFFECT_GRANT_HEAL_AFTER_ACTION`（长春功）、`…NO_REDUCTION_DAMAGE`（曲魂、梵圣真魔功）、`…HIDDEN_VISIBILITY`（敛气术） | 自建的长春功类型是否生效；敛气术是否正好是「相邻才看得见」 | 参数已查到：[EffectType](https://sukritact.github.io/civilization-modding-wiki/civ-6/database/EffectType.EFFECT_GRANT_HEAL_AFTER_ACTION) |
 | LYZ_HanLi.sql | `Units_XP2.CanEarnExperience`、`CanFormMilitaryFormation`；`PromotionClass` 为空的近战单位 | 列名；没有晋升类会不会让界面报错 | 未核对 |
 | LYZ_Governor.sql | `Governors`、`GovernorPromotion*` 全部表名列名，`TraitType` 限定专属，`GOVERNOR_THE_CARDINAL` | 凭记忆写。错了整份文件不生效，没有南宫婉 | 未核对 |
@@ -52,3 +52,8 @@ mod 里没有 ArtDef，所以新单位、洞府、药园、灵眼之树在地图
 | Improvements.artdef | IMPROVEMENT_LUOYUN_YAOYUAN | 种植园 |
 | Buildings.artdef | BUILDING_LUOYUN_LINGYAN | 可以不做（市中心里的小建筑） |
 | Civilizations / Leaders / Cultures.artdef | CIVILIZATION_LUOYUN、LEADER_HANLI | 中国；领袖用静态立绘 |
+
+两件要注意的事（都没试过）：
+
+- **留守版会没有模型。** `BuildCharges = 0` 时，建造者的模型会消失。补 artdef 时，两个留守版都要设 `DoNotDisplayCharges = true`。
+- **做法：** 复制原版 artdef 里的条目，改成我们的名字；手写 `.dep`；在 modinfo 里加 `UpdateArt`。先只做御剑弟子一个，地图上看得到了，再照样做其余的。

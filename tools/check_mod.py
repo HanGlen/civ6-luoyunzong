@@ -11,7 +11,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MOD = ROOT / "LuoYunZong"
-SOFT = ("Text/", "Art/", "Scripts/")  # 别的分工交付，缺了只提醒
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 errors, warnings = [], []
@@ -69,7 +68,7 @@ listed = [f.text.strip() for f in info.find("Files")]
 used = [f.text.strip() for sec in ("FrontEndActions", "InGameActions") for act in info.find(sec) for f in act.iter("File")]
 for f in sorted(set(listed + used)):
     if not (MOD / f).is_file():
-        (warnings if f.startswith(SOFT) else errors).append(f"modinfo 引用的文件不存在：{f}")
+        errors.append(f"modinfo 引用的文件不存在：{f}" + ("（跑 python tools/sync_art.py）" if f.endswith(".dds") else ""))
 errors += [f"用到了但没列进 <Files>：{f}" for f in sorted(set(used) - set(listed))]
 errors += [f"<Files> 里重复：{f}" for f in sorted({f for f in listed if listed.count(f) > 1})]
 ondisk = [p.relative_to(MOD).as_posix() for p in MOD.rglob("*") if p.suffix in (".sql", ".xml", ".lua", ".dds")]
