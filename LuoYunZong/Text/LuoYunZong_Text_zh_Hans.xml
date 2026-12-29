@@ -26,7 +26,7 @@
 			<Text>掌天瓶</Text>
 		</Replace>
 		<Replace Tag="LOC_TRAIT_LEADER_HANLI_ZHANGTIANPING_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>夜承月华，凝露一滴；草木得之，一夕百年。[NEWLINE]种植园、药园和伐木场 +1 [ICON_Science] 科技、+1 [ICON_Culture] 文化；农场 +0.5 [ICON_Science] 科技、+0.5 [ICON_Culture] 文化。[NEWLINE]杀人夺宝：击杀敌方单位时，获得相当于其 [ICON_Strength] 战斗力 30% 的 [ICON_Gold] 金币。[NEWLINE]开局拥有一个开拓者、一个御剑弟子（代替勇士）和韩立本人。</Text>
+			<Text>夜承月华，凝露一滴；草木得之，一夕百年。[NEWLINE]种植园、药园和伐木场 +1 [ICON_Science] 科技、+1 [ICON_Culture] 文化；农场 +0.5 [ICON_Science] 科技、+0.5 [ICON_Culture] 文化。[NEWLINE]杀人夺宝：击杀敌方单位时，获得相当于其 [ICON_Strength] 战斗力 30% 的 [ICON_Gold] 金币。[NEWLINE]开局拥有一个开拓者、曲魂（代替勇士）和韩立本人。</Text>
 		</Replace>
 		<Replace Tag="LOC_BUILDING_LUOYUN_LINGYAN_NAME" Language="zh_Hans_CN">
 			<Text>灵眼之树</Text>
@@ -58,11 +58,11 @@
 		<Replace Tag="LOC_UNIT_LUOYUN_DIERYUANYING_DESCRIPTION" Language="zh_Hans_CN">
 			<Text>一念分身，化为二我。本尊未动，分神已至。[NEWLINE]韩立晋入化神期时，在他身旁出现。全场唯一，不可建造，不可购买，没有维护费。[NEWLINE]基础 [ICON_Strength] 战斗力与韩立相同，等于我方已造最强近战单位的基础战斗力，但不享有韩立的境界加成、生死历练、神识、神识威压和瞬移，也不能升级。[NEWLINE][ICON_Movement] 移动力为 4，无视地形的移动力消耗。阵亡后过 10 回合，在首都重新凝聚，生命值全满。</Text>
 		</Replace>
-		<Replace Tag="LOC_UNIT_LUOYUN_YUJIAN_NAME" Language="zh_Hans_CN">
-			<Text>御剑弟子</Text>
+		<Replace Tag="LOC_UNIT_LUOYUN_QUHUN_NAME" Language="zh_Hans_CN">
+			<Text>曲魂</Text>
 		</Replace>
-		<Replace Tag="LOC_UNIT_LUOYUN_YUJIAN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>初学御剑，已觉千山不远。[NEWLINE]落云宗特色远古近战单位，替代勇士。移动时无视地形的 [ICON_Movement] 移动力消耗。</Text>
+		<Replace Tag="LOC_UNIT_LUOYUN_QUHUN_DESCRIPTION" Language="zh_Hans_CN">
+			<Text>形骸虽异，步履犹随。不问来处，只守一人。[NEWLINE]开局便跟在韩立身边。全场唯一，不可建造，不可购买，没有维护费；不能升级，也没有晋升。[NEWLINE]基础 [ICON_Strength] 战斗力与韩立相同，等于我方已造最强近战单位的基础战斗力。[ICON_Movement] 移动力为 3。[NEWLINE]受伤时战斗力不会降低；与韩立相邻时，韩立防御 +5 [ICON_Strength] 战斗力；进入中世纪后，自身 +3 [ICON_Strength] 战斗力。[NEWLINE]阵亡后过 10 回合，在首都重新炼成，生命值全满。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_TIHUN_NAME" Language="zh_Hans_CN">
 			<Text>啼魂兽</Text>
@@ -148,11 +148,23 @@
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_DAOLV_DESCRIPTION" Language="zh_Hans_CN">
 			<Text>大道漫漫，幸得一人同行。[NEWLINE]每进入一个新时代，获得一个总督头衔。</Text>
 		</Replace>
-		<Replace Tag="LOC_ABILITY_LUOYUN_YUJIAN_NAME" Language="zh_Hans_CN">
-			<Text>御剑术</Text>
+		<Replace Tag="LOC_ABILITY_LUOYUN_QUHUN_WUWEI_NAME" Language="zh_Hans_CN">
+			<Text>尸身无畏</Text>
 		</Replace>
-		<Replace Tag="LOC_ABILITY_LUOYUN_YUJIAN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>剑光所至，山川无阻。[NEWLINE]移动时无视地形的 [ICON_Movement] 移动力消耗。</Text>
+		<Replace Tag="LOC_ABILITY_LUOYUN_QUHUN_WUWEI_DESCRIPTION" Language="zh_Hans_CN">
+			<Text>不知痛楚，何来退意。[NEWLINE]受伤时战斗力不会降低。</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_QUHUN_DANGZAI_NAME" Language="zh_Hans_CN">
+			<Text>替主挡灾</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_QUHUN_DANGZAI_DESCRIPTION" Language="zh_Hans_CN">
+			<Text>刀剑加身，先过此躯。[NEWLINE]曲魂与韩立相邻时，韩立防御 +5 [ICON_Strength] 战斗力。</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_QUHUN_SHADAN_NAME" Language="zh_Hans_CN">
+			<Text>煞丹</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_QUHUN_SHADAN_DESCRIPTION" Language="zh_Hans_CN">
+			<Text>煞气凝丹，凶威自生。[NEWLINE]进入中世纪后，自身 +3 [ICON_Strength] 战斗力。</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_TIHUN_NAME" Language="zh_Hans_CN">
 			<Text>啼魂</Text>
@@ -371,64 +383,64 @@
 			<Text>小极宫</Text>
 		</Replace>
 		<Replace Tag="LOC_CITIZEN_LUOYUN_MALE_1" Language="zh_Hans_CN">
-			<Text>顾长松</Text>
+			<Text>程天坤</Text>
 		</Replace>
 		<Replace Tag="LOC_CITIZEN_LUOYUN_MALE_2" Language="zh_Hans_CN">
-			<Text>沈砚清</Text>
+			<Text>石坚</Text>
 		</Replace>
 		<Replace Tag="LOC_CITIZEN_LUOYUN_MALE_3" Language="zh_Hans_CN">
-			<Text>陆怀谷</Text>
+			<Text>杜东</Text>
 		</Replace>
 		<Replace Tag="LOC_CITIZEN_LUOYUN_MALE_4" Language="zh_Hans_CN">
-			<Text>闻人渡</Text>
+			<Text>孙火</Text>
 		</Replace>
 		<Replace Tag="LOC_CITIZEN_LUOYUN_MALE_5" Language="zh_Hans_CN">
-			<Text>许青崖</Text>
+			<Text>齐云霄</Text>
 		</Replace>
 		<Replace Tag="LOC_CITIZEN_LUOYUN_MALE_6" Language="zh_Hans_CN">
-			<Text>江听泉</Text>
+			<Text>李化元</Text>
 		</Replace>
 		<Replace Tag="LOC_CITIZEN_LUOYUN_MALE_7" Language="zh_Hans_CN">
-			<Text>宋归云</Text>
+			<Text>刘靖</Text>
 		</Replace>
 		<Replace Tag="LOC_CITIZEN_LUOYUN_MALE_8" Language="zh_Hans_CN">
-			<Text>叶守拙</Text>
+			<Text>宋蒙</Text>
 		</Replace>
 		<Replace Tag="LOC_CITIZEN_LUOYUN_MALE_9" Language="zh_Hans_CN">
-			<Text>方问石</Text>
+			<Text>雷万鹤</Text>
 		</Replace>
 		<Replace Tag="LOC_CITIZEN_LUOYUN_MALE_10" Language="zh_Hans_CN">
-			<Text>秦晚钟</Text>
+			<Text>向之礼</Text>
 		</Replace>
 		<Replace Tag="LOC_CITIZEN_LUOYUN_FEMALE_1" Language="zh_Hans_CN">
-			<Text>苏映雪</Text>
+			<Text>宋玉</Text>
 		</Replace>
 		<Replace Tag="LOC_CITIZEN_LUOYUN_FEMALE_2" Language="zh_Hans_CN">
-			<Text>林疏月</Text>
+			<Text>慕沛灵</Text>
 		</Replace>
 		<Replace Tag="LOC_CITIZEN_LUOYUN_FEMALE_3" Language="zh_Hans_CN">
-			<Text>白芷兰</Text>
+			<Text>柳玉</Text>
 		</Replace>
 		<Replace Tag="LOC_CITIZEN_LUOYUN_FEMALE_4" Language="zh_Hans_CN">
-			<Text>温玉蘅</Text>
+			<Text>田琴儿</Text>
 		</Replace>
 		<Replace Tag="LOC_CITIZEN_LUOYUN_FEMALE_5" Language="zh_Hans_CN">
-			<Text>柳含烟</Text>
+			<Text>辛如音</Text>
 		</Replace>
 		<Replace Tag="LOC_CITIZEN_LUOYUN_FEMALE_6" Language="zh_Hans_CN">
-			<Text>洛青霜</Text>
+			<Text>墨彩环</Text>
 		</Replace>
 		<Replace Tag="LOC_CITIZEN_LUOYUN_FEMALE_7" Language="zh_Hans_CN">
-			<Text>云素衣</Text>
+			<Text>陈巧倩</Text>
 		</Replace>
 		<Replace Tag="LOC_CITIZEN_LUOYUN_FEMALE_8" Language="zh_Hans_CN">
-			<Text>程采薇</Text>
+			<Text>董萱儿</Text>
 		</Replace>
 		<Replace Tag="LOC_CITIZEN_LUOYUN_FEMALE_9" Language="zh_Hans_CN">
-			<Text>谢听竹</Text>
+			<Text>紫灵</Text>
 		</Replace>
 		<Replace Tag="LOC_CITIZEN_LUOYUN_FEMALE_10" Language="zh_Hans_CN">
-			<Text>姜晚晴</Text>
+			<Text>元瑶</Text>
 		</Replace>
 		<Replace Tag="LOC_LOADING_INFO_LEADER_HANLI" Language="zh_Hans_CN">
 			<Text>韩道友，云梦山灵脉未绝，山门已开。你以平平之资，一步一步走到今日，凭的是谨慎二字，还有那只从不示人的小瓶。如今落云宗上下，皆愿随你问道长生；且收起锋芒，种好灵药，待时而动吧。</Text>
@@ -454,8 +466,8 @@
 		<Replace Tag="LOC_PEDIA_UNITS_PAGE_UNIT_LUOYUN_DIERYUANYING_CHAPTER_HISTORY_PARA_1" Language="zh_Hans_CN">
 			<Text>修士结婴，已是千难万难；一人而有两具元婴，更是闻所未闻。韩立以秘法另辟蹊径，于本尊之外再凝一婴，自成一身，进退攻守皆如臂使指。二者同出一源，分则各行其事，合则互为犄角。纵使分身被毁，只要本尊尚在，假以时日，仍可重新凝聚。</Text>
 		</Replace>
-		<Replace Tag="LOC_PEDIA_UNITS_PAGE_UNIT_LUOYUN_YUJIAN_CHAPTER_HISTORY_PARA_1" Language="zh_Hans_CN">
-			<Text>御剑而行，是低阶弟子最盼着学会的本事。初时东倒西歪，摔得鼻青脸肿也是常事；待到心神与剑相合，山涧密林便都成了坦途。宗门巡山、传讯、护药诸般杂务，多交由他们奔走，也算是一番历练。</Text>
+		<Replace Tag="LOC_PEDIA_UNITS_PAGE_UNIT_LUOYUN_QUHUN_CHAPTER_HISTORY_PARA_1" Language="zh_Hans_CN">
+			<Text>曲魂本名张铁，与韩立同入七玄门，少年相交，情谊甚笃。他修炼象甲功，练得一身铜皮铁骨，却因此被墨大夫看中，以炼尸之术制成听命行事的「铁奴」。墨大夫死后，韩立认出故友，将其收在身边，改名曲魂。此后多年，这具沉默的身躯随韩立辗转四方，屡屡挡在他身前，后来更结成煞丹。韩立待他，终究与寻常傀儡不同。</Text>
 		</Replace>
 		<Replace Tag="LOC_PEDIA_UNITS_PAGE_UNIT_LUOYUN_TIHUN_CHAPTER_HISTORY_PARA_1" Language="zh_Hans_CN">
 			<Text>啼魂兽形似小猿，平日懒散贪睡，看不出半分凶相。然而此兽天生克制阴魂鬼物，以魂魄为食，一旦嗅到凶戾之气，便立时精神大振。韩立得此灵兽相伴，探路涉险时省去了许多麻烦。</Text>
@@ -547,5 +559,10 @@
 		<Replace Tag="LOC_LUOYUN_DIERYUANYING_REFORM" Language="zh_Hans_CN">
 			<Text>散而复聚，一灵不灭。第二元婴已在首都重新凝聚，生命值全满。</Text>
 		</Replace>
+		<Replace Tag="LOC_LUOYUN_ADJACENCY_PLANTATION" Language="zh_Hans_CN"><Text>+{1_num} [ICON_Faith] 信仰来自相邻的种植园</Text></Replace>
+		<Replace Tag="LOC_LUOYUN_ADJACENCY_YAOYUAN" Language="zh_Hans_CN"><Text>+{1_num} [ICON_Faith] 信仰来自相邻的药园</Text></Replace>
+		<Replace Tag="LOC_LUOYUN_QUHUN_REFORM" Language="zh_Hans_CN"><Text>残躯再炼，旧仆归来。曲魂已在首都重新炼成。</Text></Replace>
+		<Replace Tag="LOC_LUOYUN_PREVIEW_DANGZAI" Language="zh_Hans_CN"><Text>+{1_Amount} 替主挡灾</Text></Replace>
+		<Replace Tag="LOC_LUOYUN_PREVIEW_SHADAN" Language="zh_Hans_CN"><Text>+{1_Amount} 煞丹</Text></Replace>
 	</LocalizedText>
 </GameData>
