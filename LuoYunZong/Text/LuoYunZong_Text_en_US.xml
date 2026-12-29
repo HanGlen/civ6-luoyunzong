@@ -38,7 +38,7 @@
 			<Text>Cave Abode</Text>
 		</Replace>
 		<Replace Tag="LOC_DISTRICT_LUOYUN_DONGFU_DESCRIPTION" Language="en_US">
-			<Text>Hewn from the mountain, seated upon the vein. The deeper the range, the richer the qi.[NEWLINE]A district unique to the Luoyun Sect that replaces the Holy Site at half the cost.[NEWLINE]+2 [ICON_Faith] Faith from each adjacent Mountain; +1 [ICON_Faith] Faith from each adjacent Spirit Herb Garden or Plantation; all other adjacency bonuses match the Holy Site.</Text>
+			<Text>Hewn from the mountain, seated upon the vein. The deeper the range, the richer the qi.[NEWLINE]A district unique to the Luoyun Sect that replaces the Holy Site at half the cost.[NEWLINE]+2 [ICON_Housing] Housing.[NEWLINE]+2 [ICON_Faith] Faith from each adjacent Mountain; +1 [ICON_Faith] Faith from each adjacent Spirit Herb Garden or Plantation; all other adjacency bonuses match the Holy Site.</Text>
 		</Replace>
 		<Replace Tag="LOC_IMPROVEMENT_LUOYUN_YAOYUAN_NAME" Language="en_US">
 			<Text>Spirit Herb Garden</Text>

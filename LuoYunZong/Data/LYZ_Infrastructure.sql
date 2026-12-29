@@ -34,7 +34,7 @@ INSERT INTO ModifierArguments (ModifierId, Name, Value)
 INSERT INTO BuildingModifiers (BuildingType, ModifierId)
 	SELECT 'BUILDING_LUOYUN_LINGYAN', 'LYZ_LINGYAN_' || EraType FROM Eras;
 
----------------------------------------------------------------- 洞府：照圣地复制，造价减半
+---------------------------------------------------------------- 洞府：照圣地复制，造价减半，住房 +2
 INSERT INTO Districts -- VERIFY：全部列名
 	(DistrictType, Name, Description, TraitType, Cost,
 	 PrereqTech, PrereqCivic, Coast, RequiresPlacement, RequiresPopulation, NoAdjacentCity, CityCenter, Aqueduct, InternalOnly,
@@ -45,7 +45,7 @@ SELECT
 	 'DISTRICT_LUOYUN_DONGFU', 'LOC_DISTRICT_LUOYUN_DONGFU_NAME', 'LOC_DISTRICT_LUOYUN_DONGFU_DESCRIPTION', 'TRAIT_DISTRICT_LUOYUN_DONGFU', Cost / 2,
 	 PrereqTech, PrereqCivic, Coast, RequiresPlacement, RequiresPopulation, NoAdjacentCity, CityCenter, Aqueduct, InternalOnly,
 	 ZOC, FreeEmbark, HitPoints, CaptureRemovesBuildings, CaptureRemovesCityDefenses, PlunderType, PlunderAmount, TradeEmbark,
-	 MilitaryDomain, CostProgressionModel, CostProgressionParam1, Appeal, Housing, Entertainment, OnePerCity, AllowsHolyCity,
+	 MilitaryDomain, CostProgressionModel, CostProgressionParam1, Appeal, Housing + 2, Entertainment, OnePerCity, AllowsHolyCity,
 	 Maintenance, AirSlots, CitizenSlots, TravelTime, CityStrengthModifier, AdjacentToLand, CanAttack, AdvisorType
 FROM Districts WHERE DistrictType = 'DISTRICT_HOLY_SITE';
 

@@ -38,7 +38,7 @@
 			<Text>洞府</Text>
 		</Replace>
 		<Replace Tag="LOC_DISTRICT_LUOYUN_DONGFU_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>山愈深，灵气愈盛。[NEWLINE][ICON_BULLET]替代圣地，造价减半。[NEWLINE][ICON_BULLET]每座相邻山脉：信仰+2。[NEWLINE][ICON_BULLET]每个相邻药园、种植园：信仰+1。</Text>
+			<Text>山愈深，灵气愈盛。[NEWLINE][ICON_BULLET]替代圣地，造价减半。[NEWLINE][ICON_BULLET][ICON_Housing]住房+2。[NEWLINE][ICON_BULLET]每座相邻山脉：信仰+2。[NEWLINE][ICON_BULLET]每个相邻药园、种植园：信仰+1。</Text>
 		</Replace>
 		<Replace Tag="LOC_IMPROVEMENT_LUOYUN_YAOYUAN_NAME" Language="zh_Hans_CN">
 			<Text>药园</Text>
