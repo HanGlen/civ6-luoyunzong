@@ -32,7 +32,7 @@
 			<Text>灵眼之树</Text>
 		</Replace>
 		<Replace Tag="LOC_BUILDING_LUOYUN_LINGYAN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>灵脉所钟，生此一木。[NEWLINE][ICON_BULLET]首都专属，自行生长。[NEWLINE][ICON_BULLET]科技、食物、生产力、文化各+1，每个新时代再各+1。</Text>
+			<Text>灵脉所钟，生此一木。[NEWLINE][ICON_BULLET]首都专属，自行生长。[NEWLINE][ICON_BULLET]首都市中心单元格的[ICON_Science]科技值、[ICON_Culture]文化值、[ICON_Food]食物、[ICON_Faith]信仰值各+1，每个新时代再各+1。</Text>
 		</Replace>
 		<Replace Tag="LOC_DISTRICT_LUOYUN_DONGFU_NAME" Language="zh_Hans_CN">
 			<Text>洞府</Text>
@@ -561,7 +561,7 @@
 		</Replace>
 		<Replace Tag="LOC_LUOYUN_ADJACENCY_PLANTATION" Language="zh_Hans_CN"><Text>+{1_num} [ICON_Faith] 信仰来自相邻的种植园</Text></Replace>
 		<Replace Tag="LOC_LUOYUN_NEWS_BREAKTHROUGH" Language="zh_Hans_CN"><Text>韩立破境</Text></Replace>
-		<Replace Tag="LOC_LUOYUN_NEWS_LINGYAN" Language="zh_Hans_CN"><Text>首都生出一株灵眼之树。科技、食物、生产力、文化各+1，每个新时代再各+1。</Text></Replace>
+		<Replace Tag="LOC_LUOYUN_NEWS_LINGYAN" Language="zh_Hans_CN"><Text>首都生出一株灵眼之树，市中心[ICON_Science]科技值、[ICON_Culture]文化值、[ICON_Food]食物、[ICON_Faith]信仰值各+1。</Text></Replace>
 		<Replace Tag="LOC_LUOYUN_NEWS_ERA_SCORE" Language="zh_Hans_CN"><Text>时代得分 +{1_Amount}</Text></Replace>
 		<Replace Tag="LOC_LUOYUN_ADJACENCY_YAOYUAN" Language="zh_Hans_CN"><Text>+{1_num} [ICON_Faith] 信仰来自相邻的药园</Text></Replace>
 		<Replace Tag="LOC_LUOYUN_QUHUN_REFORM" Language="zh_Hans_CN"><Text>残躯再炼。曲魂重归首都。</Text></Replace>

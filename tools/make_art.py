@@ -110,6 +110,25 @@ def tile(im, shape, top=0.5, glyph=False):
     return ring(base, shape)
 
 
+def portrait(im, top=0.12, glyph=False):
+    """单位头像：圆形，四周留空，露出单位面板的血条圆环和右边的属性图标。"""
+    if is_cutout(im) and not glyph:
+        im = trim(im)
+        side = min(max(im.size), round(im.width * 1.25))  # 太高的人像只取上半身，小图里看得清脸
+        im = im.crop(((im.width - side) // 2, 0, (im.width - side) // 2 + side, side))
+        back, _ = ground("square")
+        back = back.convert("RGBA")
+        art = contain(im, back.width, back.height, margin=0.11)
+        back.alpha_composite(art)
+        im = back.convert("RGB")
+    face = tile(im, "circle", top, glyph)
+    n = face.width
+    out = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    small = face.resize((round(n * 0.82),) * 2, LANCZOS)
+    out.paste(small, ((n - small.width) // 2,) * 2)
+    return out
+
+
 def silhouette(im):
     """纯白剪影：抠好的图用透明度；否则按亮度分，四角那一侧算背景。"""
     if is_cutout(im):
@@ -192,7 +211,7 @@ class Maker:
             prefix = f"ICON_UNIT_LUOYUN_{uid}"
             self.sizes(self.white(name, im, d), prefix, UNIT, white=True)
             tall = find(self.src, f"{name}竖版")
-            self.sizes(tile(tall or im, "square", 0.12, d and not tall), f"{prefix}_PORTRAIT", PORTRAIT)
+            self.sizes(portrait(tall or im, glyph=d and not tall), f"{prefix}_PORTRAIT", PORTRAIT)
 
         prefix = "ICON_GOVERNOR_LUOYUN_NANGONGWAN"
         lady, d = self.icon("南宫婉")
@@ -229,7 +248,7 @@ class Maker:
             self.write(contain(talk, 751, 1024, bottom=True), "FALLBACK_NEUTRAL_HANLI")
         for name, uid in FRIENDS.items():  # 可选：没放就沿用游戏自带的建造者、军事工程师肖像
             if im := find(self.src, name):
-                self.sizes(tile(im, "square", 0.12), f"ICON_UNIT_LUOYUN_{uid}_PORTRAIT", PORTRAIT)
+                self.sizes(portrait(im), f"ICON_UNIT_LUOYUN_{uid}_PORTRAIT", PORTRAIT)
         for name in MOMENTS:  # 可选：历史时刻插图，边缘要自带羽化
             if im := find(self.src, f"时刻_{name}"):
                 self.write(scale(im, (380, 266)), f"MOMENT_LUOYUN_{name}")

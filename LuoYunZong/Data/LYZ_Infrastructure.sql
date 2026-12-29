@@ -9,17 +9,30 @@ INSERT INTO Types (Type, Kind) VALUES
 -- 放进首都由 Lua 负责。EnabledByReligion = 1 又没有信条开放它：不能造也不能买，城市的建筑列表里照样显示（CivFanatics 帖子 607812 的写法；InternalOnly 会把它藏起来）。
 INSERT INTO Buildings (BuildingType, Name, Description, PrereqDistrict, Cost, Maintenance, TraitType, EnabledByReligion) VALUES
 	('BUILDING_LUOYUN_LINGYAN', 'LOC_BUILDING_LUOYUN_LINGYAN_NAME', 'LOC_BUILDING_LUOYUN_LINGYAN_DESCRIPTION', 'DISTRICT_CITY_CENTER', 1, 0, 'TRAIT_BUILDING_LUOYUN_LINGYAN', 1); -- VERIFY：生产列表里会不会露出一个点不了的条目
-INSERT INTO Building_YieldChanges (BuildingType, YieldType, YieldChange) VALUES
-	('BUILDING_LUOYUN_LINGYAN', 'YIELD_SCIENCE', 1),
-	('BUILDING_LUOYUN_LINGYAN', 'YIELD_FOOD', 1),
-	('BUILDING_LUOYUN_LINGYAN', 'YIELD_PRODUCTION', 1),
-	('BUILDING_LUOYUN_LINGYAN', 'YIELD_CULTURE', 1);
--- 每进一个新时代再 +1：原版拜火庙「建成后每个时代 +1」用的表
-INSERT INTO Building_YieldsPerEra (BuildingType, YieldType, YieldChange) VALUES -- VERIFY：表名列名；按世界时代还是玩家时代算
-	('BUILDING_LUOYUN_LINGYAN', 'YIELD_SCIENCE', 1),
-	('BUILDING_LUOYUN_LINGYAN', 'YIELD_FOOD', 1),
-	('BUILDING_LUOYUN_LINGYAN', 'YIELD_PRODUCTION', 1),
-	('BUILDING_LUOYUN_LINGYAN', 'YIELD_CULTURE', 1);
+-- 产出不写在建筑上，写在首都市中心那一格：地图上开产出图标就看得见（车主 2026-12-29 定：科、文、粮、信仰，不要锤和金）。
+-- 写法照原版：佩特拉（BuildingModifiers 改本城地块）+ 印加后期山脉（地块条件和世界时代条件放在同一组）。
+INSERT INTO Requirements (RequirementId, RequirementType) VALUES
+	('LYZ_REQ_PLOT_CITY_CENTER', 'REQUIREMENT_PLOT_DISTRICT_TYPE_MATCHES');
+INSERT INTO RequirementArguments (RequirementId, Name, Value) VALUES
+	('LYZ_REQ_PLOT_CITY_CENTER', 'DistrictType', 'DISTRICT_CITY_CENTER');
+INSERT INTO Requirements (RequirementId, RequirementType)
+	SELECT 'LYZ_REQ_LINGYAN_' || EraType, 'REQUIREMENT_GAME_ERA_ATLEAST_EXPANSION' FROM Eras WHERE ChronologyIndex > 1;
+INSERT INTO RequirementArguments (RequirementId, Name, Value)
+	SELECT 'LYZ_REQ_LINGYAN_' || EraType, 'EraType', EraType FROM Eras WHERE ChronologyIndex > 1;
+INSERT INTO RequirementSets (RequirementSetId, RequirementSetType)
+	SELECT 'LYZ_REQSET_LINGYAN_' || EraType, 'REQUIREMENTSET_TEST_ALL' FROM Eras;
+INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId)
+	SELECT 'LYZ_REQSET_LINGYAN_' || EraType, 'LYZ_REQ_PLOT_CITY_CENTER' FROM Eras;
+INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId)
+	SELECT 'LYZ_REQSET_LINGYAN_' || EraType, 'LYZ_REQ_LINGYAN_' || EraType FROM Eras WHERE ChronologyIndex > 1;
+INSERT INTO Modifiers (ModifierId, ModifierType, SubjectRequirementSetId)
+	SELECT 'LYZ_LINGYAN_' || EraType, 'MODIFIER_CITY_PLOT_YIELDS_ADJUST_PLOT_YIELD', 'LYZ_REQSET_LINGYAN_' || EraType FROM Eras;
+INSERT INTO ModifierArguments (ModifierId, Name, Value)
+	SELECT 'LYZ_LINGYAN_' || EraType, 'YieldType', 'YIELD_SCIENCE,YIELD_CULTURE,YIELD_FOOD,YIELD_FAITH' FROM Eras;
+INSERT INTO ModifierArguments (ModifierId, Name, Value)
+	SELECT 'LYZ_LINGYAN_' || EraType, 'Amount', '1,1,1,1' FROM Eras;
+INSERT INTO BuildingModifiers (BuildingType, ModifierId)
+	SELECT 'BUILDING_LUOYUN_LINGYAN', 'LYZ_LINGYAN_' || EraType FROM Eras;
 
 ---------------------------------------------------------------- 洞府：照圣地复制，造价减半
 INSERT INTO Districts -- VERIFY：全部列名

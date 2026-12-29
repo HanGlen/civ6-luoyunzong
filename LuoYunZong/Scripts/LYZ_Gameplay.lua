@@ -885,6 +885,18 @@ local function EnsureLingyan(pid, city)
 		if other:GetID() ~= capital:GetID() then TakeBuilding(other, B_LINGYAN) end
 	end)
 end
+-- 进日志核对用：市中心那一格现在的产出
+local function LogLingyanPlot(pid)
+	local capital = M(M(Player(pid), "GetCities"), "GetCapitalCity")
+	local plot = capital and Map.GetPlot(capital:GetX(), capital:GetY())
+	if not plot then return end
+	local parts = {}
+	for _, key in ipairs({ "SCIENCE", "CULTURE", "FOOD", "FAITH" }) do
+		local row = Row("Yields", "YIELD_" .. key)
+		parts[#parts + 1] = key .. "=" .. tostring(row and M(plot, "GetYield", row.Index))
+	end
+	LogOnce("灵眼地块产出 时代" .. tostring(EraIndex(pid)) .. " " .. table.concat(parts, " "))
+end
 local function OnCapitalChanged(pid) if IsLuoyun(pid) then EnsureLingyan(pid) end end
 
 local function MarkContinent(pid, plot)
@@ -921,6 +933,7 @@ local function SyncPlayer(pid, city)
 	for _, companion in ipairs(COMPANIONS) do EnsureCompanion(pid, companion) end
 	SyncDangzai(pid)
 	EnsureLingyan(pid, city)
+	LogLingyanPlot(pid)
 end
 local function FlushPending()
 	if next(pending) == nil then return end

@@ -20,7 +20,7 @@
 			<Text>All May Enter</Text>
 		</Replace>
 		<Replace Tag="LOC_TRAIT_CIVILIZATION_LUOYUN_YOUJIAOWULEI_DESCRIPTION" Language="en_US">
-			<Text>The Way is distant and asks nothing of one's roots. All who seek it may enter our gate.[NEWLINE]Each city gains +1 [ICON_Citizen] Population when it completes its first specialty district.[NEWLINE]The Capital starts with the Spirit-Eye Tree: +1 [ICON_Science] Science, [ICON_Food] Food, [ICON_Production] Production and [ICON_Culture] Culture, and +1 more of each on entering every new era.[NEWLINE]Fated Chance: when any unit clears a Barbarian Outpost or enters a Tribal Village, gain one extra random reward: a Eureka, an Inspiration, [ICON_Gold] Gold or [ICON_Faith] Faith, with a small chance of a Relic. Amounts grow with the era.[NEWLINE]Old Companions: your first Builder is Mu Peiling and your first Military Engineer is Xin Ruyin. Each has 1 extra build charge, stays on to repair when her charges run out, and cannot be captured. Your Spies cannot be killed or held captive; when a mission fails they return directly to the Capital and keep their level.</Text>
+			<Text>The Way is distant and asks nothing of one's roots. All who seek it may enter our gate.[NEWLINE]Each city gains +1 [ICON_Citizen] Population when it completes its first specialty district.[NEWLINE]The Capital starts with the Spirit-Eye Tree: The Capital's City Center tile gains +1 [ICON_Science] Science, [ICON_Culture] Culture, [ICON_Food] Food and [ICON_Faith] Faith, and +1 more of each in every new era.[NEWLINE]Fated Chance: when any unit clears a Barbarian Outpost or enters a Tribal Village, gain one extra random reward: a Eureka, an Inspiration, [ICON_Gold] Gold or [ICON_Faith] Faith, with a small chance of a Relic. Amounts grow with the era.[NEWLINE]Old Companions: your first Builder is Mu Peiling and your first Military Engineer is Xin Ruyin. Each has 1 extra build charge, stays on to repair when her charges run out, and cannot be captured. Your Spies cannot be killed or held captive; when a mission fails they return directly to the Capital and keep their level.</Text>
 		</Replace>
 		<Replace Tag="LOC_TRAIT_LEADER_HANLI_ZHANGTIANPING_NAME" Language="en_US">
 			<Text>Heaven-Holding Vial</Text>
@@ -561,7 +561,7 @@
 		</Replace>
 		<Replace Tag="LOC_LUOYUN_ADJACENCY_PLANTATION" Language="en_US"><Text>+{1_num} [ICON_Faith] Faith from the adjacent Plantation tiles.</Text></Replace>
 		<Replace Tag="LOC_LUOYUN_NEWS_BREAKTHROUGH" Language="en_US"><Text>Han Li Breaks Through</Text></Replace>
-		<Replace Tag="LOC_LUOYUN_NEWS_LINGYAN" Language="en_US"><Text>A Spirit Eye Tree has sprung up in your capital: +1 Science, Food, Production and Culture, and +1 more each in every new era.</Text></Replace>
+		<Replace Tag="LOC_LUOYUN_NEWS_LINGYAN" Language="en_US"><Text>A Spirit Eye Tree has sprung up in your capital: +1 Science, Culture, Food and Faith on its City Center tile.</Text></Replace>
 		<Replace Tag="LOC_LUOYUN_NEWS_ERA_SCORE" Language="en_US"><Text>+{1_Amount} Era Score</Text></Replace>
 		<Replace Tag="LOC_LUOYUN_ADJACENCY_YAOYUAN" Language="en_US"><Text>+{1_num} [ICON_Faith] Faith from the adjacent Spirit Herb Garden tiles.</Text></Replace>
 		<Replace Tag="LOC_LUOYUN_QUHUN_REFORM" Language="en_US"><Text>The broken husk is refined anew. Quhun has returned in your Capital.</Text></Replace>

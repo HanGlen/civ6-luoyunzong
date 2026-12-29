@@ -35,6 +35,7 @@ local function ShowNext()
 	if news.score ~= "0" then body = body .. "[NEWLINE]" .. Locale.Lookup("LOC_LUOYUN_NEWS_ERA_SCORE", tonumber(news.score)) end
 	Controls.LYZ_NewsBody:SetText(body)
 	Controls.LYZ_NewsPanel:SetHide(false)
+	Log("弹出 " .. news.title .. " / " .. news.body)
 	g_left = SHOW_SECONDS
 	ContextPtr:SetUpdate(function(delta)
 		g_left = g_left - delta
@@ -68,7 +69,8 @@ local function MarkLingyan(player)
 	local x, y = capital:GetX(), capital:GetY()
 	if x ~= g_x or y ~= g_y then
 		g_x, g_y = x, y
-		Controls.LYZ_LingyanAnchor:SetWorldPositionVal(UI.GridToWorld(x, y))
+		local wx, wy, wz = UI.GridToWorld(x, y) -- 它返回四个数，SetWorldPositionVal 只收三个（第九版日志）
+		Controls.LYZ_LingyanAnchor:SetWorldPositionVal(wx, wy, wz)
 		Controls.LYZ_LingyanAnchor:SetHide(false)
 		Log("灵眼图标放在 " .. x .. "," .. y)
 	end

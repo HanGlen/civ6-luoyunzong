@@ -111,7 +111,7 @@ want("效果不在白名单", f"SELECT EffectType FROM DynamicModifiers WHERE Ef
 want("条件类型不在白名单", f"SELECT DISTINCT RequirementType FROM Requirements WHERE RequirementType NOT IN {van}")
 want("空的条件组", "SELECT RequirementSetId FROM RequirementSets WHERE RequirementSetId NOT IN (SELECT RequirementSetId FROM RequirementSetRequirements)")
 want("没有参数的 Modifier", "SELECT ModifierId FROM Modifiers WHERE ModifierId NOT IN (SELECT ModifierId FROM ModifierArguments) AND ModifierId <> 'LYZ_CHANGCHUN_HEAL'")
-links = " UNION ".join(f"SELECT ModifierId FROM {t}" for t in ("TraitModifiers", "UnitAbilityModifiers", "UnitPromotionModifiers", "GovernorPromotionModifiers", "DistrictModifiers"))
+links = " UNION ".join(f"SELECT ModifierId FROM {t}" for t in ("TraitModifiers", "UnitAbilityModifiers", "UnitPromotionModifiers", "GovernorPromotionModifiers", "DistrictModifiers", "BuildingModifiers"))
 want("没人用的 Modifier（LYZ_JIYUAN_RELIC 由脚本用）", f"SELECT ModifierId FROM Modifiers WHERE ModifierId <> 'LYZ_JIYUAN_RELIC' AND ModifierId NOT IN ({links})")
 want("能力没绑任何单位", """SELECT UnitAbilityType FROM UnitAbilities WHERE NOT EXISTS (SELECT 1 FROM TypeTags a JOIN TypeTags u ON a.Tag = u.Tag
      WHERE a.Type = UnitAbilityType AND u.Type LIKE 'UNIT_%')""")

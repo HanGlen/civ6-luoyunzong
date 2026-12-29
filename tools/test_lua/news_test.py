@@ -9,13 +9,13 @@ print = function(s) logs[#logs + 1] = s end
 Controls = setmetatable({}, { __index = function(t, k)
 	local c = { hide = true }
 	function c:SetHide(v) c.hide = v end function c:SetText(v) c.text = v end function c:SetTexture(v) c.tex = v end
-	function c:SetToolTipString(v) c.tip = v end function c:SetWorldPositionVal(x, y, z) c.pos = x .. "," .. y end
+	function c:SetToolTipString(v) c.tip = v end function c:SetWorldPositionVal(...) local x, y, z = ... if select('#', ...) ~= 3 then error('只收三个数') end c.pos = x .. "," .. y end
 	function c:RegisterCallback(_, f) c.click = f end function c:ChangeParent(p) c.parent = p end
 	rawset(t, k, c) return c end })
 ContextPtr = { SetUpdate = function(_, f) tick = f end, ClearUpdate = function() tick = nil end, LookUpControl = function(_, n) return n end }
 Mouse = { eLClick = 1 }
 Locale = { Lookup = function(k, a) return a ~= nil and k .. "(" .. a .. ")" or k end }
-UI = { GridToWorld = function(x, y) return x * 10, y * 10, 0 end }
+UI = { GridToWorld = function(x, y) return x * 10, y * 10, 0, 1 end }
 Game = { GetLocalPlayer = function() return 0 end }
 civ = "CIVILIZATION_LUOYUN"
 PlayerConfigurations = { [0] = { GetCivilizationTypeName = function() return civ end } }
