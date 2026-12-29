@@ -32,7 +32,6 @@
 | `GetGovernors():ChangeGovernorPoints(n)` | 1 点是否就是 1 个头衔 | 无 | 双修道侣后进新时代，看头衔数 |
 | `GetEras():GetEra()` | 换时代事件触发时是否已是新值 | 下回合开始会补 | 用高时代开局试境界；正常进古典看通知 |
 | `GetPlayerVisibility(玩家):IsRevealed(地块)` | 脚本侧是否有 `IsRevealed` | 没有就按船 2 格内算看见 | 神风舟靠近新大陆，信仰增加一次 |
-| `UnitManager.Kill(单位, false)` | 参数凭经验；会不会当场消失 | 还在就改用 `GetUnits():Destroy(单位)`；认准一个编号，不会删第二个 | 开局有开拓者、曲魂、韩立，没有勇士；之后造一个勇士，过回合、读档都还在 |
 | `Events.UnitMoveComplete`、`UnitTeleported` | 瞬移后哪个会触发；`UnitMoved` 触发时坐标是否已更新 | 三个都接；全没收到时下回合开始会补 | 曲魂贴着韩立和走开，看韩立防御明细里的 +5 |
 | `GameInfo.UnitAbilities[…].Inactive` | 读出来是 true 还是 1 | 两种都认；没设 Inactive 或没建 `ABILITY_LUOYUN_QUHUN_DANGZAI`，脚本就不管「替主挡灾」 | 同上 |
 

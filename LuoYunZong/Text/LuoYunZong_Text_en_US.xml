@@ -26,7 +26,7 @@
 			<Text>Heaven-Holding Vial</Text>
 		</Replace>
 		<Replace Tag="LOC_TRAIT_LEADER_HANLI_ZHANGTIANPING_DESCRIPTION" Language="en_US">
-			<Text>By night it drinks the moonlight and yields a single drop of dew; a herb so fed grows a century in one evening.[NEWLINE]Plantations, Spirit Herb Gardens and Lumber Mills gain +1 [ICON_Science] Science and +1 [ICON_Culture] Culture; Farms gain +0.5 [ICON_Science] Science and +0.5 [ICON_Culture] Culture.[NEWLINE]Spoils of the Slain: killing an enemy unit grants [ICON_Gold] Gold equal to 30% of its [ICON_Strength] Combat Strength.[NEWLINE]Start with a Settler, Quhun (in place of a Warrior) and Han Li himself.</Text>
+			<Text>By night it drinks the moonlight and yields a single drop of dew; a herb so fed grows a century in one evening.[NEWLINE]Plantations, Spirit Herb Gardens and Lumber Mills gain +1 [ICON_Science] Science and +1 [ICON_Culture] Culture; Farms gain +0.5 [ICON_Science] Science and +0.5 [ICON_Culture] Culture.[NEWLINE]Spoils of the Slain: killing an enemy unit grants [ICON_Gold] Gold equal to 30% of its [ICON_Strength] Combat Strength.[NEWLINE]Start with a Settler, a Sword-Riding Disciple (in place of a Warrior), Quhun and Han Li himself.</Text>
 		</Replace>
 		<Replace Tag="LOC_BUILDING_LUOYUN_LINGYAN_NAME" Language="en_US">
 			<Text>Spirit-Eye Tree</Text>
@@ -564,5 +564,20 @@
 		<Replace Tag="LOC_LUOYUN_QUHUN_REFORM" Language="en_US"><Text>The broken husk is refined anew. Quhun has returned in your Capital.</Text></Replace>
 		<Replace Tag="LOC_LUOYUN_PREVIEW_DANGZAI" Language="en_US"><Text>+{1_Amount} Shielding the Master</Text></Replace>
 		<Replace Tag="LOC_LUOYUN_PREVIEW_SHADAN" Language="en_US"><Text>+{1_Amount} Sha Core</Text></Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_YUJIAN_NAME" Language="en_US">
+			<Text>Sword-Riding Disciple</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_YUJIAN_DESCRIPTION" Language="en_US">
+			<Text>Newly taught to ride the sword, and already the mountains seem near.[NEWLINE]A Luoyun unique Ancient Era melee unit that replaces the Warrior. Ignores terrain [ICON_Movement] Movement costs.</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_YUJIAN_NAME" Language="en_US">
+			<Text>Sword Riding</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_YUJIAN_DESCRIPTION" Language="en_US">
+			<Text>Where the sword-light goes, no hill or river stands in the way.[NEWLINE]Ignores terrain [ICON_Movement] Movement costs.</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_UNITS_PAGE_UNIT_LUOYUN_YUJIAN_CHAPTER_HISTORY_PARA_1" Language="en_US">
+			<Text>To ride a sword is what every junior disciple longs to learn. At first they wobble and fall, and bruises are common; once mind and blade agree, ravine and forest become a level road. Patrols, messages and the guarding of herbs fall to them, and that too is training.</Text>
+		</Replace>
 	</LocalizedText>
 </GameData>

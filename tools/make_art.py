@@ -19,7 +19,7 @@ UNIT = [22, 32, 38, 50, 64, 80, 95, 200, 256]
 PORTRAIT = [38, 50, 70, 95, 200, 256]
 PLACE = [32, 38, 50, 64, 80, 128, 256]
 UNITS = {
-    "韩立单位": "HANLI", "第二元婴": "DIERYUANYING", "曲魂": "QUHUN", "啼魂兽": "TIHUN",
+    "韩立单位": "HANLI", "第二元婴": "DIERYUANYING", "曲魂": "QUHUN", "御剑弟子": "YUJIAN", "啼魂兽": "TIHUN",
     "千浪修士": "QIANLANG", "噬金虫": "SHIJIN", "大衍傀儡": "KUILEI", "神风舟": "LINGZHOU",
 }
 PLACES = {

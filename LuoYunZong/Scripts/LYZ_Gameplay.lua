@@ -397,25 +397,7 @@ local function EnsureCompanion(pid, companion)
 	SyncCompanion(pid, companion, unit)
 	if reform then
 		Notify(pid, "LOC_" .. companion.unitType .. "_NAME", companion.reformText, unit:GetX(), unit:GetY())
-	elseif companion == QUHUN and not HomeCity(pid) then
-		Set(pid, "START_TURN", Turn()) -- 还没建城才算开局，要顶掉一个勇士
 	end
-end
-
--- 曲魂顶掉开局送的那一个勇士。只在开局那一回合做，认准一个编号，绝不碰第二个
-local function RemoveStartWarrior(pid)
-	if Get(pid, "WARRIOR_GONE") or Get(pid, "START_TURN") ~= Turn() or HomeCity(pid) then return end
-	local id = Get(pid, "WARRIOR_ID")
-	local warrior
-	if id then warrior = GetUnit(pid, id) else warrior = FindUnit(pid, "UNIT_WARRIOR") end
-	if warrior then
-		id = warrior:GetID()
-		Set(pid, "WARRIOR_ID", id)
-		S(UnitManager, "Kill", warrior, false)
-		warrior = GetUnit(pid, id)
-		if IsLiving(warrior) then M(M(Player(pid), "GetUnits"), "Destroy", warrior) end
-	end
-	if id and not IsLiving(GetUnit(pid, id)) then Set(pid, "WARRIOR_GONE", 1) end
 end
 
 -- 替主挡灾：曲魂和韩立相邻时打开。数据没建这个能力，或没设 Inactive（自带条件、常开），就不插手
@@ -546,7 +528,6 @@ local function SyncPlayer(pid, city)
 	local hanli = EnsureHanli(pid)
 	if hanli then SyncHanli(pid, hanli); BackupHanli(pid, hanli) end
 	for _, companion in ipairs(COMPANIONS) do EnsureCompanion(pid, companion) end
-	RemoveStartWarrior(pid)
 	SyncDangzai(pid)
 	EnsureLingyan(pid, city)
 end
@@ -706,8 +687,13 @@ local function OnUnitKilled(deadOwner, deadID, killerOwner, killerID)
 	end
 
 	local hanliDied = IsLuoyun(deadOwner) and (dead.type == U_HANLI or Get(deadOwner, "HANLI_ID") == deadID)
+	-- 韩立自己和随从（能重生）的死不算试炼
+	local noTrial = hanliDied
+	for _, companion in ipairs(COMPANIONS) do
+		if IsLuoyun(deadOwner) and (dead.type == companion.unitType or Get(deadOwner, companion.key .. "_ID") == deadID) then noTrial = true end
+	end
 	for _, pid in ipairs(players) do
-		if not (hanliDied and pid == deadOwner) then
+		if not noTrial then
 			local hanli = FindHanli(pid)
 			local d = hanli and Distance(hanli:GetX(), hanli:GetY(), dead.x, dead.y)
 			if d and d <= 1 then AddTrial(pid, hanli) end

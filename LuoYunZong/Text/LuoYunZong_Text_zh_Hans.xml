@@ -26,7 +26,7 @@
 			<Text>掌天瓶</Text>
 		</Replace>
 		<Replace Tag="LOC_TRAIT_LEADER_HANLI_ZHANGTIANPING_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>夜承月华，凝露一滴；草木得之，一夕百年。[NEWLINE]种植园、药园和伐木场 +1 [ICON_Science] 科技、+1 [ICON_Culture] 文化；农场 +0.5 [ICON_Science] 科技、+0.5 [ICON_Culture] 文化。[NEWLINE]杀人夺宝：击杀敌方单位时，获得相当于其 [ICON_Strength] 战斗力 30% 的 [ICON_Gold] 金币。[NEWLINE]开局拥有一个开拓者、曲魂（代替勇士）和韩立本人。</Text>
+			<Text>夜承月华，凝露一滴；草木得之，一夕百年。[NEWLINE]种植园、药园和伐木场 +1 [ICON_Science] 科技、+1 [ICON_Culture] 文化；农场 +0.5 [ICON_Science] 科技、+0.5 [ICON_Culture] 文化。[NEWLINE]杀人夺宝：击杀敌方单位时，获得相当于其 [ICON_Strength] 战斗力 30% 的 [ICON_Gold] 金币。[NEWLINE]开局拥有一个开拓者、一个御剑弟子（代替勇士）、曲魂和韩立本人。</Text>
 		</Replace>
 		<Replace Tag="LOC_BUILDING_LUOYUN_LINGYAN_NAME" Language="zh_Hans_CN">
 			<Text>灵眼之树</Text>
@@ -564,5 +564,20 @@
 		<Replace Tag="LOC_LUOYUN_QUHUN_REFORM" Language="zh_Hans_CN"><Text>残躯再炼，旧仆归来。曲魂已在首都重新炼成。</Text></Replace>
 		<Replace Tag="LOC_LUOYUN_PREVIEW_DANGZAI" Language="zh_Hans_CN"><Text>+{1_Amount} 替主挡灾</Text></Replace>
 		<Replace Tag="LOC_LUOYUN_PREVIEW_SHADAN" Language="zh_Hans_CN"><Text>+{1_Amount} 煞丹</Text></Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_YUJIAN_NAME" Language="zh_Hans_CN">
+			<Text>御剑弟子</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LUOYUN_YUJIAN_DESCRIPTION" Language="zh_Hans_CN">
+			<Text>初学御剑，已觉千山不远。[NEWLINE]落云宗特色远古近战单位，替代勇士。移动时无视地形的 [ICON_Movement] 移动力消耗。</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_YUJIAN_NAME" Language="zh_Hans_CN">
+			<Text>御剑术</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_LUOYUN_YUJIAN_DESCRIPTION" Language="zh_Hans_CN">
+			<Text>剑光所至，山川无阻。[NEWLINE]移动时无视地形的 [ICON_Movement] 移动力消耗。</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_UNITS_PAGE_UNIT_LUOYUN_YUJIAN_CHAPTER_HISTORY_PARA_1" Language="zh_Hans_CN">
+			<Text>御剑而行，是低阶弟子最盼着学会的本事。初时东倒西歪，摔得鼻青脸肿也是常事；待到心神与剑相合，山涧密林便都成了坦途。宗门巡山、传讯、护药诸般杂务，多交由他们奔走，也算是一番历练。</Text>
+		</Replace>
 	</LocalizedText>
 </GameData>

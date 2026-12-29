@@ -22,6 +22,7 @@ local units = {
 	{ UnitType = "UNIT_LUOYUN_QUHUN", Combat = 20 },
 	{ UnitType = "UNIT_LUOYUN_TIHUN", Combat = 10 }, { UnitType = "UNIT_LUOYUN_QIANLANG", Combat = 36 },
 	{ UnitType = "UNIT_LUOYUN_LINGZHOU", Combat = 50 },
+	{ UnitType = "UNIT_LUOYUN_YUJIAN", Combat = 20, PromotionClass = "PROMOTION_CLASS_MELEE" },
 	{ UnitType = "UNIT_WARRIOR", Combat = 20, PromotionClass = "PROMOTION_CLASS_MELEE" },
 	{ UnitType = "UNIT_SWORDSMAN", Combat = 35, PromotionClass = "PROMOTION_CLASS_MELEE" },
 }
@@ -109,8 +110,7 @@ local function new_unit(pid, t, x, y)
 end
 local function find_unit(pid, id) local u = world.units[id]; return u and u.pid == pid and not u.gone and u.obj or nil end
 UnitManager = { GetUnit = find_unit, InitUnit = function(pid, t, x, y)
-	local u = new_unit(pid, t, x, y); fire(Events, "UnitAddedToMap", pid, u.id); return u.obj end,
-	Kill = function(obj) if W.kill_broken then return end; W.killed = (W.killed or 0) + 1; world.units[obj:GetID()].gone = true end }
+	local u = new_unit(pid, t, x, y); fire(Events, "UnitAddedToMap", pid, u.id); return u.obj end }
 
 local function sorted_members(tbl, pid)
 	local ids = {}
@@ -153,7 +153,6 @@ function W.add_player(pid, civ, leader)
 		GetStartingPlot = function() return plot_at(5, 5) end,
 		AttachModifierByID = function(_, id) W.attached[#W.attached + 1] = id end,
 		GetUnits = function() return object({ Members = function() return sorted_members(world.units, pid) end,
-			Destroy = function(_, obj) W.killed = (W.killed or 0) + 1; world.units[obj:GetID()].gone = true end,
 			Create = function(_, i, x, y) new_unit(pid, GameInfo.Units[i].UnitType, x, y) end }) end,
 		GetCities = function() return object({ Members = function() return sorted_members(world.cities, pid) end,
 			FindID = function(_, id) local c = world.cities[id]; return c and c.pid == pid and c.obj or nil end,
