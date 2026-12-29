@@ -1,4 +1,4 @@
--- 总督南宫婉。要最后载入：信仰购买的名单从已有单位里挑。
+-- 总督南宫婉：人物和升级线。效果在 LYZ_Governor_Units.sql、LYZ_Governor_Buildings.sql，三份各是一个 modinfo 动作：效果写错时人还在。
 -- 由 Lua 负责：桃李满天下、开山立派、洞天福地、双修道侣。这里只做初始和宗门底蕴。
 -- 效果挂在晋升上，集合用「玩家的全部城市」，所以派驻任意一城就全文明生效。VERIFY：从总督所在城能否推到玩家
 
@@ -9,15 +9,24 @@ INSERT INTO Types (Type, Kind) VALUES
 	('GOVERNOR_PROMOTION_LUOYUN_NGW_TAOLI', 'KIND_GOVERNOR_PROMOTION'),
 	('GOVERNOR_PROMOTION_LUOYUN_NGW_KAISHAN', 'KIND_GOVERNOR_PROMOTION'),
 	('GOVERNOR_PROMOTION_LUOYUN_NGW_DONGTIAN', 'KIND_GOVERNOR_PROMOTION'),
-	('GOVERNOR_PROMOTION_LUOYUN_NGW_DAOLV', 'KIND_GOVERNOR_PROMOTION'),
-	('MODIFIER_LUOYUN_PLAYER_CITIES_ENABLE_BUILDING_FAITH_PURCHASE', 'KIND_MODIFIER'),
-	('MODIFIER_LUOYUN_PLAYER_CITIES_BUILDINGS_PURCHASE_COST', 'KIND_MODIFIER');
+	('GOVERNOR_PROMOTION_LUOYUN_NGW_DAOLV', 'KIND_GOVERNOR_PROMOTION');
 
--- 就职速度等沿用红衣主教莫克夏。TraitType 限定只有落云宗能任命（原版易卜拉欣的写法）。VERIFY：全部列名、肖像尺寸
-INSERT INTO Governors (GovernorType, Name, Description, Title, ShortName, IdentityPressure, TransitionStrength, AssignCityState, Image, PortraitImage, PortraitImageSelected, TraitType)
-	SELECT 'GOVERNOR_LUOYUN_NANGONGWAN', 'LOC_GOVERNOR_LUOYUN_NANGONGWAN_NAME', 'LOC_GOVERNOR_LUOYUN_NANGONGWAN_DESCRIPTION', 'LOC_GOVERNOR_LUOYUN_NANGONGWAN_TITLE', 'LOC_GOVERNOR_LUOYUN_NANGONGWAN_SHORT_NAME',
-	       IdentityPressure, TransitionStrength, 0, 'GOVERNOR_LUOYUN_NANGONGWAN_PORTRAIT_512', 'GOVERNOR_LUOYUN_NANGONGWAN_PORTRAIT_512', 'GOVERNOR_LUOYUN_NANGONGWAN_PORTRAIT_512', 'TRAIT_GOVERNOR_LUOYUN_NANGONGWAN'
-	FROM Governors WHERE GovernorType = 'GOVERNOR_THE_CARDINAL';
+-- 从红衣主教莫克夏整行复制，再改我们关心的几列：没碰的列名写错也不会让整份失效。
+-- （2026-12-29 实测南宫婉没出现：原来写了不存在的 ShortName 列，正确的是 ShortTitle，在 LYZ_Governor_Title.sql 单独改。）
+CREATE TABLE LYZ_GovernorCopy AS SELECT * FROM Governors WHERE GovernorType = 'GOVERNOR_THE_CARDINAL';
+UPDATE LYZ_GovernorCopy SET
+	GovernorType = 'GOVERNOR_LUOYUN_NANGONGWAN',
+	Name = 'LOC_GOVERNOR_LUOYUN_NANGONGWAN_NAME',
+	Description = 'LOC_GOVERNOR_LUOYUN_NANGONGWAN_DESCRIPTION',
+	Title = 'LOC_GOVERNOR_LUOYUN_NANGONGWAN_TITLE',
+	Image = 'GOVERNOR_LUOYUN_NANGONGWAN.dds',
+	PortraitImage = 'GOVERNOR_LUOYUN_NANGONGWAN_NORMAL.dds',
+	PortraitImageSelected = 'GOVERNOR_LUOYUN_NANGONGWAN_SELECTED.dds',
+	TraitType = 'TRAIT_GOVERNOR_LUOYUN_NANGONGWAN';
+INSERT INTO Governors SELECT * FROM LYZ_GovernorCopy;
+DROP TABLE LYZ_GovernorCopy;
+-- 多一位总督，名额上限不够时补到 8
+UPDATE GlobalParameters SET Value = '8' WHERE Name = 'MAX_GOVERNOR_APPOINTMENTS' AND CAST(Value AS INTEGER) < 8;
 
 INSERT INTO GovernorPromotions (GovernorPromotionType, Name, Description, Level, "Column", BaseAbility) VALUES
 	('GOVERNOR_PROMOTION_LUOYUN_NGW_YANYUE', 'LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_YANYUE_NAME', 'LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_YANYUE_DESCRIPTION', 0, 1, 1),
@@ -42,50 +51,3 @@ INSERT INTO GovernorPromotionPrereqs (GovernorPromotionType, PrereqGovernorPromo
 	('GOVERNOR_PROMOTION_LUOYUN_NGW_DONGTIAN', 'GOVERNOR_PROMOTION_LUOYUN_NGW_TAOLI'),
 	('GOVERNOR_PROMOTION_LUOYUN_NGW_DAOLV', 'GOVERNOR_PROMOTION_LUOYUN_NGW_KAISHAN'),
 	('GOVERNOR_PROMOTION_LUOYUN_NGW_DAOLV', 'GOVERNOR_PROMOTION_LUOYUN_NGW_DONGTIAN');
-
----------------------------------------------------------------- 掩月仙子：信仰买平民（8 折）和陆地战斗单位（原价）
-INSERT INTO Tags (Tag, Vocabulary) VALUES
-	('CLASS_LUOYUN_CIVILIAN', 'ABILITY_CLASS'),
-	('CLASS_LUOYUN_LAND_COMBAT', 'ABILITY_CLASS');
--- 名单：本来就能用金币买的。传教士等宗教单位不在内；带特性的只收自己的。
-INSERT INTO TypeTags (Type, Tag)
-	SELECT UnitType, 'CLASS_LUOYUN_CIVILIAN' FROM Units
-	WHERE FormationClass = 'FORMATION_CLASS_CIVILIAN' AND CanTrain = 1 AND PurchaseYield = 'YIELD_GOLD' AND TraitType IS NULL;
-INSERT INTO TypeTags (Type, Tag)
-	SELECT UnitType, 'CLASS_LUOYUN_LAND_COMBAT' FROM Units
-	WHERE FormationClass = 'FORMATION_CLASS_LAND_COMBAT' AND CanTrain = 1 AND PurchaseYield = 'YIELD_GOLD' AND (TraitType IS NULL OR TraitType LIKE 'TRAIT_UNIT_LUOYUN_%');
-INSERT INTO Modifiers (ModifierId, ModifierType, SubjectRequirementSetId) VALUES
-	('LYZ_NGW_FAITH_CIVILIAN', 'MODIFIER_PLAYER_CITIES_ENABLE_UNIT_FAITH_PURCHASE', NULL),
-	('LYZ_NGW_FAITH_LAND_COMBAT', 'MODIFIER_PLAYER_CITIES_ENABLE_UNIT_FAITH_PURCHASE', NULL);
-INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
-	('LYZ_NGW_FAITH_CIVILIAN', 'Tag', 'CLASS_LUOYUN_CIVILIAN'),
-	('LYZ_NGW_FAITH_LAND_COMBAT', 'Tag', 'CLASS_LUOYUN_LAND_COMBAT');
--- 折扣一个单位一条。原版的折扣不分金币和信仰，所以金币买也会便宜。
-INSERT INTO Modifiers (ModifierId, ModifierType)
-	SELECT 'LYZ_NGW_DISCOUNT_' || Type, 'MODIFIER_PLAYER_CITIES_ADJUST_UNIT_PURCHASE_COST' FROM TypeTags WHERE Tag = 'CLASS_LUOYUN_CIVILIAN';
-INSERT INTO ModifierArguments (ModifierId, Name, Value)
-	SELECT 'LYZ_NGW_DISCOUNT_' || Type, 'UnitType', Type FROM TypeTags WHERE Tag = 'CLASS_LUOYUN_CIVILIAN';
-INSERT INTO ModifierArguments (ModifierId, Name, Value)
-	SELECT 'LYZ_NGW_DISCOUNT_' || Type, 'Amount', '20' FROM TypeTags WHERE Tag = 'CLASS_LUOYUN_CIVILIAN';
-INSERT INTO GovernorPromotionModifiers (GovernorPromotionType, ModifierId) VALUES
-	('GOVERNOR_PROMOTION_LUOYUN_NGW_YANYUE', 'LYZ_NGW_FAITH_CIVILIAN'),
-	('GOVERNOR_PROMOTION_LUOYUN_NGW_YANYUE', 'LYZ_NGW_FAITH_LAND_COMBAT');
-INSERT INTO GovernorPromotionModifiers (GovernorPromotionType, ModifierId)
-	SELECT 'GOVERNOR_PROMOTION_LUOYUN_NGW_YANYUE', ModifierId FROM Modifiers WHERE ModifierId LIKE 'LYZ_NGW_DISCOUNT_%';
-
----------------------------------------------------------------- 宗门底蕴：信仰买建筑，8 折
-INSERT INTO DynamicModifiers (ModifierType, CollectionType, EffectType) VALUES
-	('MODIFIER_LUOYUN_PLAYER_CITIES_ENABLE_BUILDING_FAITH_PURCHASE', 'COLLECTION_PLAYER_CITIES', 'EFFECT_ENABLE_BUILDING_FAITH_PURCHASE'),
-	('MODIFIER_LUOYUN_PLAYER_CITIES_BUILDINGS_PURCHASE_COST', 'COLLECTION_PLAYER_CITIES', 'EFFECT_ADJUST_ALL_BUILDINGS_PURCHASE_COST');
--- 原版按区域开放，所以每种有普通建筑的区域各一条；同样连金币价一起打折
-INSERT INTO Modifiers (ModifierId, ModifierType)
-	SELECT DISTINCT 'LYZ_NGW_FAITH_' || PrereqDistrict, 'MODIFIER_LUOYUN_PLAYER_CITIES_ENABLE_BUILDING_FAITH_PURCHASE'
-	FROM Buildings WHERE IsWonder = 0 AND InternalOnly = 0 AND PurchaseYield = 'YIELD_GOLD' AND PrereqDistrict IS NOT NULL;
-INSERT INTO ModifierArguments (ModifierId, Name, Value)
-	SELECT DISTINCT 'LYZ_NGW_FAITH_' || PrereqDistrict, 'DistrictType', PrereqDistrict
-	FROM Buildings WHERE IsWonder = 0 AND InternalOnly = 0 AND PurchaseYield = 'YIELD_GOLD' AND PrereqDistrict IS NOT NULL;
-INSERT INTO Modifiers (ModifierId, ModifierType) VALUES ('LYZ_NGW_BUILDING_DISCOUNT', 'MODIFIER_LUOYUN_PLAYER_CITIES_BUILDINGS_PURCHASE_COST');
-INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES ('LYZ_NGW_BUILDING_DISCOUNT', 'Amount', '20');
-INSERT INTO GovernorPromotionModifiers (GovernorPromotionType, ModifierId)
-	SELECT 'GOVERNOR_PROMOTION_LUOYUN_NGW_DIYUN', ModifierId FROM Modifiers WHERE ModifierId LIKE 'LYZ_NGW_FAITH_DISTRICT_%';
-INSERT INTO GovernorPromotionModifiers (GovernorPromotionType, ModifierId) VALUES ('GOVERNOR_PROMOTION_LUOYUN_NGW_DIYUN', 'LYZ_NGW_BUILDING_DISCOUNT');

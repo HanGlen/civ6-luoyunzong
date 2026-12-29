@@ -20,55 +20,55 @@
 			<Text>有教无类</Text>
 		</Replace>
 		<Replace Tag="LOC_TRAIT_CIVILIZATION_LUOYUN_YOUJIAOWULEI_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>仙道渺渺，不问灵根。凡有向道之心者，皆可入我山门。[NEWLINE]每座城市建好第一个专业化区域时，+1 [ICON_Citizen] 人口。[NEWLINE]首都自带灵眼之树：[ICON_Science] 科技、[ICON_Food] 食物、[ICON_Production] 生产力、[ICON_Culture] 文化各 +1，每进入一个新时代再各 +1。[NEWLINE]机缘：任何单位清除蛮族营地或进入部落村庄时，额外随机获得一份收获：尤里卡、鼓舞、[ICON_Gold] 金币或 [ICON_Faith] 信仰，另有小概率得到遗物。数额随时代增长。[NEWLINE]同门故交：第一个建造者是慕沛灵，第一个军事工程师是辛如音。二人建造次数各多 1 次，用完后留下继续维修，也不会被俘。我方间谍不会死，也不会被扣押；任务失败时直接回到首都，等级保留。</Text>
+			<Text>仙道渺渺，不问灵根。凡有向道之心者，皆可入我山门。[NEWLINE][ICON_BULLET]收徒：城市建成首个专业化区域时，人口+1。[NEWLINE][ICON_BULLET]灵眼之树：首都科技、食物、生产力、文化各+1，每入新时代再各+1。[NEWLINE][ICON_BULLET]机缘：清除蛮族营地或进入部落村庄时，随机多得一份尤里卡、鼓舞、金币或信仰，偶得遗物。[NEWLINE][ICON_BULLET]同门：首个建造者是慕沛灵，首个军事工程师是辛如音。[NEWLINE][ICON_BULLET]间谍不死不俘，失手便回首都。</Text>
 		</Replace>
 		<Replace Tag="LOC_TRAIT_LEADER_HANLI_ZHANGTIANPING_NAME" Language="zh_Hans_CN">
 			<Text>掌天瓶</Text>
 		</Replace>
 		<Replace Tag="LOC_TRAIT_LEADER_HANLI_ZHANGTIANPING_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>夜承月华，凝露一滴；草木得之，一夕百年。[NEWLINE]种植园、药园和伐木场 +1 [ICON_Science] 科技、+1 [ICON_Culture] 文化；农场 +0.5 [ICON_Science] 科技、+0.5 [ICON_Culture] 文化。[NEWLINE]杀人夺宝：击杀敌方单位时，获得相当于其 [ICON_Strength] 战斗力 30% 的 [ICON_Gold] 金币。[NEWLINE]开局拥有一个开拓者、一个御剑弟子（代替勇士）、曲魂和韩立本人。</Text>
+			<Text>夜承月华，凝露一滴；草木得之，一夕百年。[NEWLINE][ICON_BULLET]种植园、药园、伐木场：科技+1，文化+1。[NEWLINE][ICON_BULLET]农场：科技+0.5，文化+0.5。[NEWLINE][ICON_BULLET]杀人夺宝：击杀敌方单位，得其战斗力30%的金币。[NEWLINE][ICON_BULLET]开局便有韩立、曲魂和一名御剑弟子。</Text>
 		</Replace>
 		<Replace Tag="LOC_BUILDING_LUOYUN_LINGYAN_NAME" Language="zh_Hans_CN">
 			<Text>灵眼之树</Text>
 		</Replace>
 		<Replace Tag="LOC_BUILDING_LUOYUN_LINGYAN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>灵脉所钟，生此一木。根连地肺，叶落云间。[NEWLINE]首都自动拥有，无需建造。[NEWLINE][ICON_Science] 科技、[ICON_Food] 食物、[ICON_Production] 生产力、[ICON_Culture] 文化各 +1；每进入一个新时代，再各 +1。</Text>
+			<Text>灵脉所钟，生此一木。根连地肺，叶落云间。[NEWLINE][ICON_BULLET]首都自动拥有，无需建造。[NEWLINE][ICON_BULLET]科技、食物、生产力、文化各+1，每入新时代再各+1。</Text>
 		</Replace>
 		<Replace Tag="LOC_DISTRICT_LUOYUN_DONGFU_NAME" Language="zh_Hans_CN">
 			<Text>洞府</Text>
 		</Replace>
 		<Replace Tag="LOC_DISTRICT_LUOYUN_DONGFU_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>依山而辟，引脉而居。山愈深，灵气愈盛。[NEWLINE]落云宗特色区域，替代圣地，造价减半。[NEWLINE]每座相邻山脉 +2 [ICON_Faith] 信仰；每个相邻的药园或种植园 +1 [ICON_Faith] 信仰；其余相邻加成与圣地相同。</Text>
+			<Text>依山而辟，引脉而居。山愈深，灵气愈盛。[NEWLINE][ICON_BULLET]替代圣地，造价减半。[NEWLINE][ICON_BULLET]每座相邻山脉：信仰+2。[NEWLINE][ICON_BULLET]每个相邻药园或种植园：信仰+1。[NEWLINE][ICON_BULLET]其余相邻加成与圣地相同。</Text>
 		</Replace>
 		<Replace Tag="LOC_IMPROVEMENT_LUOYUN_YAOYUAN_NAME" Language="zh_Hans_CN">
 			<Text>药园</Text>
 		</Replace>
 		<Replace Tag="LOC_IMPROVEMENT_LUOYUN_YAOYUAN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>辟地三分，种药百年。守得云开，自有灵香。[NEWLINE]远古时代起可由建造者修建，须建在平原、草原或其丘陵上。[NEWLINE]+1 [ICON_Food] 食物、+1 [ICON_Faith] 信仰。每相邻一个药园或种植园，+1 [ICON_Faith] 信仰；与洞府相邻时，+1 [ICON_Science] 科技。</Text>
+			<Text>辟地三分，种药百年。守得云开，自有灵香。[NEWLINE][ICON_BULLET]食物+1，信仰+1。[NEWLINE][ICON_BULLET]每相邻一个药园或种植园：信仰+1。[NEWLINE][ICON_BULLET]与洞府相邻：科技+1。[NEWLINE][ICON_BULLET]建于平原、草原及其丘陵。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_HANLI_NAME" Language="zh_Hans_CN">
 			<Text>韩立</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_HANLI_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>山路独行，不与人争；真到争时，不留后患。[NEWLINE]开局即有，全场唯一，不可建造，没有维护费。[NEWLINE][ICON_Strength] 战斗力等于我方已造最强近战单位的基础战斗力，再加境界加成；相邻 1 格内有单位阵亡时，永久 +1 [ICON_Strength] 战斗力，上限 +6。[NEWLINE]他不会死，战败便遁回首都。境界随时代提升：古典筑基，可无视地形；中世纪结丹，可瞬移远处；文艺复兴元婴，以神识助友压敌；工业化神，分出第二元婴。</Text>
+			<Text>山路独行，不与人争；真到争时，不留后患。[NEWLINE][ICON_BULLET]全场唯一，战败不死，遁回首都。[NEWLINE][ICON_BULLET]战斗力随我方最强近战单位提升，另加境界加成。[NEWLINE][ICON_BULLET]身旁有单位阵亡，战斗力永久+1，至多+6。[NEWLINE][ICON_BULLET]古典筑基：无视地形。[NEWLINE][ICON_BULLET]中世纪结丹：瞬移远处。[NEWLINE][ICON_BULLET]文艺复兴元婴：助友压敌。[NEWLINE][ICON_BULLET]工业化神：分出第二元婴。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_DIERYUANYING_NAME" Language="zh_Hans_CN">
 			<Text>第二元婴</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_DIERYUANYING_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>一念分身，化为二我。本尊未动，分神已至。[NEWLINE]韩立晋入化神期时，在他身旁出现。全场唯一，不可建造，不可购买，没有维护费。[NEWLINE]基础 [ICON_Strength] 战斗力与韩立相同，等于我方已造最强近战单位的基础战斗力，但不享有韩立的境界加成、生死历练、神识、神识威压和瞬移，也不能升级。[NEWLINE][ICON_Movement] 移动力为 4，无视地形的移动力消耗。阵亡后过 10 回合，在首都重新凝聚，生命值全满。</Text>
+			<Text>一念分身，化为二我。本尊未动，分神已至。[NEWLINE][ICON_BULLET]韩立化神时现身，全场唯一，不可建造。[NEWLINE][ICON_BULLET]战斗力同我方最强近战单位；移动力4，无视地形。[NEWLINE][ICON_BULLET]阵亡10回合后，在首都重新凝聚。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_QUHUN_NAME" Language="zh_Hans_CN">
 			<Text>曲魂</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_QUHUN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>形骸虽异，步履犹随。不问来处，只守一人。[NEWLINE]开局便跟在韩立身边。全场唯一，不可建造，不可购买，没有维护费；不能升级，也没有晋升。[NEWLINE]基础 [ICON_Strength] 战斗力与韩立相同，等于我方已造最强近战单位的基础战斗力。[ICON_Movement] 移动力为 3。[NEWLINE]受伤时战斗力不会降低；与韩立相邻时，韩立防御 +5 [ICON_Strength] 战斗力；进入中世纪后，自身 +3 [ICON_Strength] 战斗力。[NEWLINE]阵亡后过 10 回合，在首都重新炼成，生命值全满。</Text>
+			<Text>形骸虽异，步履犹随。不问来处，只守一人。[NEWLINE][ICON_BULLET]开局跟随韩立，全场唯一，不可建造。[NEWLINE][ICON_BULLET]战斗力同我方最强近战单位；移动力3。[NEWLINE][ICON_BULLET]受伤不减战斗力；中世纪起战斗力+3。[NEWLINE][ICON_BULLET]与韩立相邻时，韩立防御+5。[NEWLINE][ICON_BULLET]阵亡10回合后，在首都重新炼成。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_TIHUN_NAME" Language="zh_Hans_CN">
 			<Text>啼魂兽</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_TIHUN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>一声低啼，百鬼噤声。[NEWLINE]落云宗特色远古侦察单位，替代侦察兵。与蛮族作战时 +12 [ICON_Strength] 战斗力。[NEWLINE]第一只名为「啼魂」。</Text>
+			<Text>一声低啼，百鬼噤声。[NEWLINE][ICON_BULLET]替代侦察兵。对蛮族战斗力+12。[NEWLINE][ICON_BULLET]第一只名为「啼魂」。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_TIHUN_HERO_NAME" Language="zh_Hans_CN">
 			<Text>啼魂</Text>
@@ -77,7 +77,7 @@
 			<Text>千浪修士</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_QIANLANG_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>身随浪起，一浪未平，人在千里。[NEWLINE]落云宗特色古典轻骑兵单位，替代骑手。不需要马；无视地形的 [ICON_Movement] 移动力消耗；攻击后仍可移动。[NEWLINE]第一位是吕洛，额外 +5 [ICON_Strength] 战斗力。</Text>
+			<Text>身随浪起，一浪未平，人在千里。[NEWLINE][ICON_BULLET]替代骑手，不需要马。[NEWLINE][ICON_BULLET]无视地形；攻击后仍可移动。[NEWLINE][ICON_BULLET]第一位是吕洛，战斗力+5。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_QIANLANG_HERO_NAME" Language="zh_Hans_CN">
 			<Text>吕洛</Text>
@@ -86,25 +86,25 @@
 			<Text>噬金虫</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_SHIJIN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>金铁入口，不过一餐。[NEWLINE]落云宗特色中世纪重骑兵单位，替代骑士。不需要铁；[ICON_Movement] 移动力为 5；无视地形的移动力消耗，也无视敌方控制区。</Text>
+			<Text>金铁入口，不过一餐。[NEWLINE][ICON_BULLET]替代骑士，不需要铁。[NEWLINE][ICON_BULLET]移动力5；无视地形和敌方控制区。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_KUILEI_NAME" Language="zh_Hans_CN">
 			<Text>大衍傀儡</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_KUILEI_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>木石为骨，神念为引。不言不惧，令出即行。[NEWLINE]落云宗特色古典攻城单位，替代投石机。移动后仍可攻击；没有维护费。</Text>
+			<Text>木石为骨，神念为引。不言不惧，令出即行。[NEWLINE][ICON_BULLET]替代投石机，没有维护费。[NEWLINE][ICON_BULLET]移动后仍可攻击。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_LINGZHOU_NAME" Language="zh_Hans_CN">
 			<Text>神风舟</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_LINGZHOU_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>乘风而起，沧海不过一苇之遥。[NEWLINE]落云宗特色海军近战单位，替代轻快帆船，早一个时代即可建造。每发现一块新大陆，获得 [ICON_Faith] 信仰。</Text>
+			<Text>乘风而起，沧海不过一苇之遥。[NEWLINE][ICON_BULLET]替代轻快帆船，早一个时代即可建造。[NEWLINE][ICON_BULLET]每发现一块新大陆，获得信仰。</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_LUOYUN_NANGONGWAN_NAME" Language="zh_Hans_CN">
 			<Text>南宫婉</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_LUOYUN_NANGONGWAN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>月色如旧，故人在侧。宗门内外，自此井然。[NEWLINE]专管发育的总督。部署在任意一座己方城市，其效果便对全文明生效。</Text>
+			<Text>月色如旧，故人在侧。宗门内外，自此井然。[NEWLINE][ICON_BULLET]专管发育的总督。派驻任意一城，效果惠及全文明。</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_LUOYUN_NANGONGWAN_TITLE" Language="zh_Hans_CN">
 			<Text>掩月仙子</Text>
@@ -568,7 +568,7 @@
 			<Text>御剑弟子</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_YUJIAN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>初学御剑，已觉千山不远。[NEWLINE]落云宗特色远古近战单位，替代勇士。移动时无视地形的 [ICON_Movement] 移动力消耗。</Text>
+			<Text>初学御剑，已觉千山不远。[NEWLINE][ICON_BULLET]替代勇士。移动时无视地形。</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_YUJIAN_NAME" Language="zh_Hans_CN">
 			<Text>御剑术</Text>
@@ -583,13 +583,13 @@
 			<Text>慕沛灵</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_MUPEILING_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>素手栽芝，朝露为期。药香深处，自有故人。[NEWLINE]你得到的第一个建造者便是她，不可另行建造。建造次数比普通建造者多 1 次（基础 4 次）。[NEWLINE]次数用完后不会消失，而是留守宗门，可以一直维修，但不能再新建。[NEWLINE]不会被俘：敌人碰到她时，她会退回最近的己方城市；退不回去，便在首都重新出现。</Text>
+			<Text>素手栽芝，朝露为期。药香深处，自有故人。[NEWLINE][ICON_BULLET]你的第一个建造者，不可另行建造。[NEWLINE][ICON_BULLET]建造次数+1；用完后留守宗门，可一直维修。[NEWLINE][ICON_BULLET]不会被俘，遇敌便退回己方城市。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_XINRUYIN_NAME" Language="zh_Hans_CN">
 			<Text>辛如音</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_XINRUYIN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>阵旗数面，可抵雄关；巧思一缕，能困千军。[NEWLINE]你得到的第一个军事工程师便是她，不可另行建造。建造次数比普通军事工程师多 1 次。[NEWLINE]次数用完后不会消失，而是留守宗门，可以一直维修，但不能再新建。[NEWLINE]不会被俘：敌人碰到她时，她会退回最近的己方城市；退不回去，便在首都重新出现。</Text>
+			<Text>阵旗数面，可抵雄关；巧思一缕，能困千军。[NEWLINE][ICON_BULLET]你的第一个军事工程师，不可另行建造。[NEWLINE][ICON_BULLET]建造次数+1；用完后留守宗门，可一直维修。[NEWLINE][ICON_BULLET]不会被俘，遇敌便退回己方城市。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_MUPEILING_LIUSHOU_NAME" Language="zh_Hans_CN">
 			<Text>慕沛灵</Text>

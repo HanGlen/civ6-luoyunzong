@@ -1,3 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Context Name="LYZ_DiploLeader">
+	<Image ID="LYZ_HanLiScene" Anchor="C,C" Size="Full,Full" StretchMode="UniformToFill" Texture="LEADER_HANLI_DIPLO_BACKGROUND.dds" Hidden="1"/>
 </Context>

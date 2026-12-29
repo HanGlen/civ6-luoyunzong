@@ -6,9 +6,9 @@ INSERT INTO Types (Type, Kind) VALUES
 	('IMPROVEMENT_LUOYUN_YAOYUAN', 'KIND_IMPROVEMENT');
 
 ---------------------------------------------------------------- 灵眼之树
--- 放进首都由 Lua 负责。InternalOnly = 1 让它不出现在生产列表。
-INSERT INTO Buildings (BuildingType, Name, Description, PrereqDistrict, Cost, Maintenance, TraitType, InternalOnly) VALUES
-	('BUILDING_LUOYUN_LINGYAN', 'LOC_BUILDING_LUOYUN_LINGYAN_NAME', 'LOC_BUILDING_LUOYUN_LINGYAN_DESCRIPTION', 'DISTRICT_CITY_CENTER', 1, 0, 'TRAIT_BUILDING_LUOYUN_LINGYAN', 1); -- VERIFY：InternalOnly 建筑在城市面板里显不显示
+-- 放进首都由 Lua 负责。EnabledByReligion = 1 又没有信条开放它：不能造也不能买，城市的建筑列表里照样显示（CivFanatics 帖子 607812 的写法；InternalOnly 会把它藏起来）。
+INSERT INTO Buildings (BuildingType, Name, Description, PrereqDistrict, Cost, Maintenance, TraitType, EnabledByReligion) VALUES
+	('BUILDING_LUOYUN_LINGYAN', 'LOC_BUILDING_LUOYUN_LINGYAN_NAME', 'LOC_BUILDING_LUOYUN_LINGYAN_DESCRIPTION', 'DISTRICT_CITY_CENTER', 1, 0, 'TRAIT_BUILDING_LUOYUN_LINGYAN', 1); -- VERIFY：生产列表里会不会露出一个点不了的条目
 INSERT INTO Building_YieldChanges (BuildingType, YieldType, YieldChange) VALUES
 	('BUILDING_LUOYUN_LINGYAN', 'YIELD_SCIENCE', 1),
 	('BUILDING_LUOYUN_LINGYAN', 'YIELD_FOOD', 1),

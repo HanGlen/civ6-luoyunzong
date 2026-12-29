@@ -272,6 +272,7 @@ CREATE TABLE Buildings (
 	Maintenance DEFAULT 0,
 	InternalOnly DEFAULT 0,
 	MustPurchase DEFAULT 0,
+	EnabledByReligion DEFAULT 0,
 	Housing DEFAULT 0,
 	Entertainment DEFAULT 0,
 	PRIMARY KEY (BuildingType)
@@ -486,7 +487,7 @@ CREATE TABLE Governors (
 	Description NOT NULL,
 	IdentityPressure NOT NULL,
 	Title NOT NULL,
-	ShortName NOT NULL,
+	ShortTitle NOT NULL,
 	TransitionStrength NOT NULL,
 	AssignCityState DEFAULT 0,
 	Image NOT NULL,
@@ -767,10 +768,18 @@ INSERT INTO Adjacency_YieldChanges (ID, Description, YieldType, YieldChange, Til
 INSERT INTO District_Adjacencies (DistrictType, YieldChangeId) VALUES
 	('DISTRICT_HOLY_SITE', 'Sample_Mountain'),
 	('DISTRICT_HOLY_SITE', 'Sample_Other');
-INSERT INTO Governors (GovernorType, Name, Description, IdentityPressure, Title, ShortName, TransitionStrength, Image, PortraitImage, PortraitImageSelected) VALUES
+INSERT INTO Governors (GovernorType, Name, Description, IdentityPressure, Title, ShortTitle, TransitionStrength, Image, PortraitImage, PortraitImageSelected) VALUES
 	('GOVERNOR_THE_CARDINAL', 'x', 'x', 8, 'x', 'x', 100, 'x', 'x', 'x');
 INSERT INTO IconDefinitions (Name, Atlas) VALUES
 	('ICON_UNIT_BUILDER', 'x'),
 	('ICON_UNIT_BUILDER_PORTRAIT', 'x'),
 	('ICON_UNIT_MILITARY_ENGINEER', 'x'),
 	('ICON_UNIT_MILITARY_ENGINEER_PORTRAIT', 'x');
+
+CREATE TABLE MomentIllustrations (
+	MomentIllustrationType NOT NULL, MomentDataType NOT NULL, GameDataType NOT NULL, Texture NOT NULL,
+	PRIMARY KEY (MomentIllustrationType, MomentDataType, GameDataType)
+);
+INSERT INTO MomentIllustrations VALUES
+	('a', 'a', 'BUILDING_X', 'x'), ('b', 'b', 'DISTRICT_X', 'x'), ('c', 'c', 'IMPROVEMENT_X', 'x'), ('d', 'd', 'GOVERNOR_X', 'x');
+CREATE TABLE GlobalParameters (Name NOT NULL PRIMARY KEY, Value NOT NULL);

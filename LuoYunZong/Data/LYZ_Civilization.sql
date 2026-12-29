@@ -17,10 +17,10 @@ INSERT INTO CivilizationLeaders (CivilizationType, LeaderType, CapitalName) VALU
 INSERT INTO LeaderQuotes (LeaderType, Quote) VALUES
 	('LEADER_HANLI', 'LOC_PEDIA_LEADERS_PAGE_LEADER_HANLI_QUOTE');
 
--- 图由车主放素材后生成，没放时缺图，不影响载入
+-- 走 ImportFiles 的图要写全「.dds」，不写后缀游戏找不到（2026-12-29 实测加载界面空白）
 INSERT INTO LoadingInfo (LeaderType, ForegroundImage, BackgroundImage, PlayDawnOfManAudio, LeaderText) VALUES
-	('LEADER_HANLI', 'LEADER_HANLI_LOADING_FOREGROUND', 'LEADER_HANLI_LOADING_BACKGROUND', 0, 'LOC_LOADING_INFO_LEADER_HANLI');
-INSERT INTO DiplomacyInfo (Type, BackgroundImage) VALUES ('LEADER_HANLI', 'LEADER_HANLI_DIPLO_BACKGROUND');
+	('LEADER_HANLI', 'LEADER_HANLI_LOADING_FOREGROUND.dds', 'LEADER_HANLI_LOADING_BACKGROUND.dds', 0, 'LOC_LOADING_INFO_LEADER_HANLI');
+INSERT INTO DiplomacyInfo (Type, BackgroundImage) VALUES ('LEADER_HANLI', 'LEADER_HANLI_DIPLO_BACKGROUND.dds');
 
 ---------------------------------------------------------------- 特性
 INSERT INTO Traits (TraitType, Name, Description) VALUES

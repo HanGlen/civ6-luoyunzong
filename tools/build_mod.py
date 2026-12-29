@@ -76,7 +76,7 @@ def pack():
         z.writestr("落云宗/双击安装.bat", bat("install.ps1"))
         z.writestr("落云宗/收集日志.bat", bat("collect.ps1"))
         z.writestr("落云宗/使用说明.txt", win("使用说明.txt"))
-        for n in ("install.ps1", "collect.ps1"):
+        for n in ("install.ps1", "collect.ps1", "findgame.ps1"):
             z.writestr(f"落云宗/files/{n}", win(n))
         cover = ROOT / "素材/工坊封面.jpg"
         if cover.exists():

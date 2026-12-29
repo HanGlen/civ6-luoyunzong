@@ -39,8 +39,9 @@ with tempfile.TemporaryDirectory() as t:
         ("WARRIOR", "SCOUT", "HORSEMAN", "KNIGHT", "CATAPULT", "CARAVEL", "SWORDSMAN", "BUILDER", "MILITARY_ENGINEER")], "UnitMemberTypes": [entry("Warrior")]}))
     put(game / B / "Districts.artdef", artdef("Districts", {"District": [entry("DISTRICT_HOLY_SITE")]}))
     put(game / B / "Improvements.artdef", artdef("Improvements", {"Improvement": [entry("IMPROVEMENT_PLANTATION")]}))
+    put(game / B / "Buildings.artdef", artdef("Buildings", {"Building": [entry("BUILDING_MONUMENT")]}))
     put(game / X / "ArtDefs/Units.artdef", artdef("Units", {"Units": [entry("UNIT_X")]}))
-    arts = ["Units.artdef", "Districts.artdef", "Improvements.artdef", "Leaders.artdef"]
+    arts = ["Units.artdef", "Districts.artdef", "Improvements.artdef", "Buildings.artdef", "Leaders.artdef"]
     put(game / "Base/Civ6.dep", dep("Civ6", arts)); put(game / X / "Expansion2.dep", dep("Expansion2", arts))
     code = run(top, "-GameDir", str(game), "-UserDir", str(user)); mod = user / "Mods/LuoYunZong"
     ok("安装返回 0", code == 0)
@@ -56,15 +57,19 @@ with tempfile.TemporaryDirectory() as t:
     names = set(re.findall(r"'(UNIT_LUOYUN_\w+)', 'KIND_UNIT'", "".join(p.read_text("utf-8") for p in (ROOT / "LuoYunZong/Data").glob("*.sql"))))
     ok("数据库里每个单位都有外观", names == set(ents))
     d = (mod / "LuoYunZong.dep").read_text("utf-8")
-    ok("清单只留 3 份 artdef、不带贴图包", d.count(".artdef") == 3 and "pkg" not in d and "Leaders" not in d)
+    ok("清单只留 4 份 artdef、不带贴图包", d.count(".artdef") == 4 and "pkg" not in d and "Leaders" not in d)
     ok("清单依赖本体和资料片", 'text="Expansion2-id"' in d and 'text="civ6-id"' in d and "8f3b6c1e" in d)
     m = ET.parse(mod / "LuoYunZong.modinfo").getroot(); fs = [f.text for f in m.find("Files")]
     ok("modinfo 有 UpdateArt", m.find("InGameActions/UpdateArt/File").text == "LuoYunZong.dep")
     ok("清单里的文件都在", all((mod / f).exists() for f in fs) and "ArtDefs/Units.artdef" in fs)
     ok("重装不报错", run(top, "-GameDir", str(game), "-UserDir", str(user)) == 0 and (mod / "LuoYunZong.modinfo").exists() and not (mod / "LuoYunZong").exists())
+    few = [a for a in arts if a != "Buildings.artdef"]
+    put(game / "Base/Civ6.dep", dep("Civ6", few)); put(game / X / "Expansion2.dep", dep("Expansion2", few))
+    ok("清单样板没有建筑时，单位照样借到", run(top, "-GameDir", str(game), "-UserDir", str(user)) == 0 and (mod / "ArtDefs/Units.artdef").exists() and not (mod / "ArtDefs/Buildings.artdef").exists() and "UpdateArt" in (mod / "LuoYunZong.modinfo").read_text("utf-8"))
+    put(game / "Base/Assets/UI/LoadScreen.lua", "-- x")
     (user / "Logs").mkdir(); (user / "Logs/Database.log").write_text("x"); (user / "Logs/Lua.log").write_text("y")
-    subprocess.run([PW, "-NoProfile", "-File", str(top / "files/collect.ps1"), "-NoPause", "-UserDir", str(user), "-OutDir", str(t)], check=True)
-    ok("日志包", any("Database.log" in n for n in zipfile.ZipFile(t / "落云宗日志.zip").namelist()))
+    subprocess.run([PW, "-NoProfile", "-File", str(top / "files/collect.ps1"), "-NoPause", "-GameDir", str(game), "-UserDir", str(user), "-OutDir", str(t)], check=True)
+    ok("日志包", all(any(w in n for n in zipfile.ZipFile(t / "落云宗日志.zip").namelist()) for w in ("Database.log", "LoadScreen.lua")))
     shutil.rmtree(game / "Base"); shutil.rmtree(game / "DLC")
     ok("没有模型文件也能装上", run(top, "-GameDir", str(game), "-UserDir", str(user)) == 0 and not (mod / "ArtDefs").exists() and "UpdateArt" not in (mod / "LuoYunZong.modinfo").read_text("utf-8"))
     (mod / "LuoYunZong.modinfo").unlink(); (mod / "x.txt").write_text("别人的")

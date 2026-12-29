@@ -4,6 +4,19 @@
 
 核对时先看 `Database.log`：表名列名写错会直接报出来。
 
+## 第一次试玩（2026-12-29）
+
+进得去游戏，文明、单位、单位图标正常。下面几条已改，等第二次试玩确认：
+
+- 加载图、外交图空白：图名没写 `.dds`。
+- 没有南宫婉：`Governors` 的列名是 `ShortTitle`，原来写成 `ShortName`，整份没载入。
+- 外交界面出现克娄巴特拉：只藏 `LeaderAnchor` 没用，改成垫一整张韩立的图，看 `Lua.log` 里的 `[LYZ_Diplo]`。
+- 慕沛灵、辛如音各列两遍：留守版挂了同一个特性。
+- 灵眼之树看不到：`InternalOnly` 会藏起来，换成 `EnabledByReligion`；地图外观借纪念碑，能不能显示待看。
+- 历史时刻插图空白：补了 `MomentIllustrations`。
+
+## 逐项核对
+
 | 文件 | 用到的表 / 类型 / 函数 | 拿不准什么 | 核对结果 |
 |---|---|---|---|
 | LuoYunZong.modinfo | 风云变幻的 Mod Id `4873eb62-8ccc-4574-b784-dda455e74e68` | 凭记忆写。错了会提示缺依赖、开不了 | 未核对 |
@@ -13,7 +26,6 @@
 | LYZ_Civilization.sql | `CivilizationCitizenNames`、`StartBiasTerrains` 列名，`Tier` 的大小含义（按 1 最强写） | 列名和含义 | 未核对 |
 | LYZ_Civilization.sql | `MODIFIER_PLAYER_GRANT_RELIC` 由脚本挂到玩家身上 | `RunOnce` 会不会让第二次不生效 | 参数已查到：[EffectType](https://sukritact.github.io/civilization-modding-wiki/civ-6/database/EffectType.EFFECT_GRANT_RELIC)；重复使用待试 |
 | LYZ_Infrastructure.sql | `Building_YieldsPerEra` | 表名列名；按世界时代还是玩家时代；是不是建成后才开始算 | 未核对 |
-| LYZ_Infrastructure.sql | `Buildings.InternalOnly = 1` | 灵眼之树在城市面板里显不显示；脚本能不能放 | 未核对 |
 | LYZ_Infrastructure.sql | `Districts` 全部列名；圣地的山脉加成挂在 `AdjacentTerrain` 且 ID 能查到 | 列名错一个，整份文件不生效 | 未核对 |
 | LYZ_Infrastructure.sql | `MODIFIER_PLAYER_ADJUST_PLOT_YIELD`，农场 `Amount = 0.5` | 会不会被取整成 0。是的话用草原农场 +1 科、平原农场 +1 文代替 | 资料标的是整数，风险较大：[EffectType](https://sukritact.github.io/civilization-modding-wiki/civ-6/database/EffectType.EFFECT_ADJUST_PLOT_YIELD) |
 | LYZ_Units.sql | `Units` 全部列名；`Units_XP2` 不写行就不要资源 | 列名；不写行时界面会不会报错 | 未核对 |

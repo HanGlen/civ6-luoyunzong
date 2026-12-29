@@ -143,6 +143,10 @@ def save_dds(im, path):
     path.write_bytes(head + im.tobytes("raw", "BGRA"))
 
 
+MOMENTS = ["HANLI", "QUHUN", "DIERYUANYING", "YUJIAN", "TIHUN", "QIANLANG", "SHIJIN", "KUILEI", "LINGZHOU",
+           "MUPEILING", "XINRUYIN", "NANGONGWAN", "DONGFU", "YAOYUAN", "LINGYAN"]
+
+
 class Maker:
     def __init__(self, src, out):
         self.src, self.out = src, out
@@ -198,7 +202,9 @@ class Maker:
             self.missing.append("南宫婉（总督肖像）")
         else:
             body = contain(trim(lady), 512, 512, bottom=True) if is_cutout(lady) else cover(lady, 512, 512, 0.08)
-            self.write(body, "GOVERNOR_LUOYUN_NANGONGWAN_PORTRAIT_512")
+            shot = find(self.src, "南宫婉总督") or body  # 尺寸照原版三张总督图
+            for end, w, h in (("", 178, 242), ("_NORMAL", 206, 208), ("_SELECTED", 326, 339)):
+                self.write(cover(shot, w, h, 0), f"GOVERNOR_LUOYUN_NANGONGWAN{end}")
 
         full = find(self.src, "韩立立绘")
         back, load = find(self.src, "韩立背景"), find(self.src, "韩立加载背景")
@@ -223,6 +229,9 @@ class Maker:
         for name, uid in FRIENDS.items():  # 可选：没放就沿用游戏自带的建造者、军事工程师肖像
             if im := find(self.src, name):
                 self.sizes(tile(im, "square", 0.12), f"ICON_UNIT_LUOYUN_{uid}_PORTRAIT", PORTRAIT)
+        for name in MOMENTS:  # 可选：历史时刻插图，边缘要自带羽化
+            if im := find(self.src, f"时刻_{name}"):
+                self.write(scale(im, (380, 266)), f"MOMENT_LUOYUN_{name}")
         head = find(self.src, "韩立头像")
         if head:
             self.sizes(tile(head, "circle", 0.08), "ICON_LEADER_HANLI", [32, 45, 48, 50, 55, 64, 80, 256])
@@ -261,7 +270,7 @@ def preview(art, path):
                 x += w + 6 if w else 0
     x = 10
     for n in ("LEADER_HANLI_NEUTRAL_1024", "LEADER_HANLI_BACKGROUND", "LEADER_HANLI_LOADING_BACKGROUND",
-              "GOVERNOR_LUOYUN_NANGONGWAN_PORTRAIT_512"):
+              "GOVERNOR_LUOYUN_NANGONGWAN_SELECTED"):
         w = paste(n, x, 875, (500, 400))
         x += w + 10 if w else 0
     path.parent.mkdir(parents=True, exist_ok=True)

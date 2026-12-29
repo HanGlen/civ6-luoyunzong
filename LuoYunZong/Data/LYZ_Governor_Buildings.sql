@@ -1,0 +1,20 @@
+-- 南宫婉「宗门底蕴」
+---------------------------------------------------------------- 宗门底蕴：信仰买建筑，8 折
+INSERT INTO Types (Type, Kind) VALUES
+	('MODIFIER_LUOYUN_PLAYER_CITIES_ENABLE_BUILDING_FAITH_PURCHASE', 'KIND_MODIFIER'),
+	('MODIFIER_LUOYUN_PLAYER_CITIES_BUILDINGS_PURCHASE_COST', 'KIND_MODIFIER');
+INSERT INTO DynamicModifiers (ModifierType, CollectionType, EffectType) VALUES
+	('MODIFIER_LUOYUN_PLAYER_CITIES_ENABLE_BUILDING_FAITH_PURCHASE', 'COLLECTION_PLAYER_CITIES', 'EFFECT_ENABLE_BUILDING_FAITH_PURCHASE'),
+	('MODIFIER_LUOYUN_PLAYER_CITIES_BUILDINGS_PURCHASE_COST', 'COLLECTION_PLAYER_CITIES', 'EFFECT_ADJUST_ALL_BUILDINGS_PURCHASE_COST');
+-- 原版按区域开放，所以每种有普通建筑的区域各一条；同样连金币价一起打折
+INSERT INTO Modifiers (ModifierId, ModifierType)
+	SELECT DISTINCT 'LYZ_NGW_FAITH_' || PrereqDistrict, 'MODIFIER_LUOYUN_PLAYER_CITIES_ENABLE_BUILDING_FAITH_PURCHASE'
+	FROM Buildings WHERE IsWonder = 0 AND InternalOnly = 0 AND PurchaseYield = 'YIELD_GOLD' AND PrereqDistrict IS NOT NULL;
+INSERT INTO ModifierArguments (ModifierId, Name, Value)
+	SELECT DISTINCT 'LYZ_NGW_FAITH_' || PrereqDistrict, 'DistrictType', PrereqDistrict
+	FROM Buildings WHERE IsWonder = 0 AND InternalOnly = 0 AND PurchaseYield = 'YIELD_GOLD' AND PrereqDistrict IS NOT NULL;
+INSERT INTO Modifiers (ModifierId, ModifierType) VALUES ('LYZ_NGW_BUILDING_DISCOUNT', 'MODIFIER_LUOYUN_PLAYER_CITIES_BUILDINGS_PURCHASE_COST');
+INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES ('LYZ_NGW_BUILDING_DISCOUNT', 'Amount', '20');
+INSERT INTO GovernorPromotionModifiers (GovernorPromotionType, ModifierId)
+	SELECT 'GOVERNOR_PROMOTION_LUOYUN_NGW_DIYUN', ModifierId FROM Modifiers WHERE ModifierId LIKE 'LYZ_NGW_FAITH_DISTRICT_%';
+INSERT INTO GovernorPromotionModifiers (GovernorPromotionType, ModifierId) VALUES ('GOVERNOR_PROMOTION_LUOYUN_NGW_DIYUN', 'LYZ_NGW_BUILDING_DISCOUNT');

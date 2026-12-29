@@ -215,7 +215,30 @@
 			<File priority="4">Data/LYZ_Infrastructure.sql</File>
 			<File priority="3">Data/LYZ_Units.sql</File>
 			<File priority="2">Data/LYZ_HanLi.sql</File>
-			<File priority="1">Data/LYZ_Governor.sql</File>
+		</UpdateDatabase>
+		<!-- 总督分三份，错一份不连累别的 -->
+		<UpdateDatabase id="LYZ_IG_Data_Governor" criteria="LYZ_Expansion2">
+			<Properties><LoadOrder>202</LoadOrder></Properties>
+			<File>Data/LYZ_Governor.sql</File>
+		<File>Data/LYZ_Governor_Title.sql</File>
+		<File>Data/LYZ_Governor_Units.sql</File>
+		<File>Data/LYZ_Governor_Buildings.sql</File>
+		</UpdateDatabase>
+		<UpdateDatabase id="LYZ_IG_Data_Governor_Title" criteria="LYZ_Expansion2">
+			<Properties><LoadOrder>203</LoadOrder></Properties>
+			<File>Data/LYZ_Governor_Title.sql</File>
+		</UpdateDatabase>
+		<UpdateDatabase id="LYZ_IG_Data_Governor_Units" criteria="LYZ_Expansion2">
+			<Properties><LoadOrder>204</LoadOrder></Properties>
+			<File>Data/LYZ_Governor_Units.sql</File>
+		</UpdateDatabase>
+		<UpdateDatabase id="LYZ_IG_Data_Governor_Buildings" criteria="LYZ_Expansion2">
+			<Properties><LoadOrder>206</LoadOrder></Properties>
+			<File>Data/LYZ_Governor_Buildings.sql</File>
+		</UpdateDatabase>
+		<UpdateDatabase id="LYZ_IG_Data_Moments" criteria="LYZ_Expansion2">
+			<Properties><LoadOrder>208</LoadOrder></Properties>
+			<File>Data/LYZ_Moments.sql</File>
 		</UpdateDatabase>
 		<!-- 表名没核对过，单独放：错了只丢这一项 -->
 		<UpdateDatabase id="LYZ_IG_Data_XinRuyinCharges" criteria="LYZ_Expansion2">
@@ -428,6 +451,10 @@
 		<File>Data/LYZ_HanLi.sql</File>
 		<File>Data/LYZ_XinRuyin_Charges.sql</File>
 		<File>Data/LYZ_Governor.sql</File>
+		<File>Data/LYZ_Governor_Title.sql</File>
+		<File>Data/LYZ_Governor_Units.sql</File>
+		<File>Data/LYZ_Governor_Buildings.sql</File>
+		<File>Data/LYZ_Moments.sql</File>
 		<File>Data/LYZ_Icons.xml</File>
 		<File>Data/LYZ_Icons.sql</File>
 		<File>Text/LuoYunZong_Text_zh_Hans.xml</File>

@@ -139,6 +139,7 @@ INSERT INTO ModifierStrings (ModifierId, Context, Text) VALUES
 -- 由 Lua 负责：把第一个建造者 / 军事工程师换成她们；次数用完时换成留守版；万一还是没了就在首都补回。
 -- 不可造不可买：CanTrain = 0，没有 PurchaseYield。
 -- 不被俘：CanRetreatWhenCaptured = 1（伟人也是这个标记），并且不写 UnitCaptures 的行，所以没有「俘虏后变成什么」。
+-- 留守版不挂特性：界面按特性列特色单位，挂了会把同一个人列两遍。CanTrain = 0，别的文明也造不了。
 -- 留守版：BuildCharges = 0，改良设施全部标成只能维修（ValidRepairOnly），也不能修路。
 --   VERIFY：0 次的单位能不能按出「维修」。按不出来就把留守版改成 1 次（但那样能砍树、收资源，砍完会消失，要靠脚本补回）。
 INSERT INTO Types (Type, Kind) VALUES
@@ -152,7 +153,7 @@ INSERT INTO Units (UnitType, Name, Description, TraitType, BuildCharges, CanTrai
 INSERT INTO UnitAiInfos (UnitType, AiType) SELECT 'UNIT_LUOYUN_MUPEILING', AiType FROM UnitAiInfos WHERE UnitType = 'UNIT_BUILDER';
 INSERT INTO TypeTags (Type, Tag) SELECT 'UNIT_LUOYUN_MUPEILING', Tag FROM TypeTags WHERE Type = 'UNIT_BUILDER';
 INSERT INTO Units (UnitType, Name, Description, TraitType, BuildCharges, CanTrain, Maintenance, CanRetreatWhenCaptured, BaseSightRange, BaseMoves, Combat, Domain, FormationClass, Cost, CanCapture, AdvisorType, PseudoYieldType, ZoneOfControl)
-	SELECT 'UNIT_LUOYUN_MUPEILING_LIUSHOU', 'LOC_UNIT_LUOYUN_MUPEILING_NAME', 'LOC_UNIT_LUOYUN_MUPEILING_DESCRIPTION', 'TRAIT_UNIT_LUOYUN_MUPEILING', 0, 0, 0, 1, BaseSightRange, BaseMoves, Combat, Domain, FormationClass, Cost, CanCapture, AdvisorType, PseudoYieldType, ZoneOfControl
+	SELECT 'UNIT_LUOYUN_MUPEILING_LIUSHOU', 'LOC_UNIT_LUOYUN_MUPEILING_LIUSHOU_NAME', 'LOC_UNIT_LUOYUN_MUPEILING_LIUSHOU_DESCRIPTION', NULL, 0, 0, 0, 1, BaseSightRange, BaseMoves, Combat, Domain, FormationClass, Cost, CanCapture, AdvisorType, PseudoYieldType, ZoneOfControl
 	FROM Units WHERE UnitType = 'UNIT_BUILDER';
 INSERT INTO UnitAiInfos (UnitType, AiType) SELECT 'UNIT_LUOYUN_MUPEILING_LIUSHOU', AiType FROM UnitAiInfos WHERE UnitType = 'UNIT_BUILDER';
 INSERT INTO TypeTags (Type, Tag) SELECT 'UNIT_LUOYUN_MUPEILING_LIUSHOU', Tag FROM TypeTags WHERE Type = 'UNIT_BUILDER';
@@ -162,7 +163,7 @@ INSERT INTO Units (UnitType, Name, Description, TraitType, BuildCharges, CanTrai
 INSERT INTO UnitAiInfos (UnitType, AiType) SELECT 'UNIT_LUOYUN_XINRUYIN', AiType FROM UnitAiInfos WHERE UnitType = 'UNIT_MILITARY_ENGINEER';
 INSERT INTO TypeTags (Type, Tag) SELECT 'UNIT_LUOYUN_XINRUYIN', Tag FROM TypeTags WHERE Type = 'UNIT_MILITARY_ENGINEER';
 INSERT INTO Units (UnitType, Name, Description, TraitType, BuildCharges, CanTrain, Maintenance, CanRetreatWhenCaptured, BaseSightRange, BaseMoves, Combat, Domain, FormationClass, Cost, CanCapture, AdvisorType, PseudoYieldType, ZoneOfControl)
-	SELECT 'UNIT_LUOYUN_XINRUYIN_LIUSHOU', 'LOC_UNIT_LUOYUN_XINRUYIN_NAME', 'LOC_UNIT_LUOYUN_XINRUYIN_DESCRIPTION', 'TRAIT_UNIT_LUOYUN_XINRUYIN', 0, 0, 0, 1, BaseSightRange, BaseMoves, Combat, Domain, FormationClass, Cost, CanCapture, AdvisorType, PseudoYieldType, ZoneOfControl
+	SELECT 'UNIT_LUOYUN_XINRUYIN_LIUSHOU', 'LOC_UNIT_LUOYUN_XINRUYIN_LIUSHOU_NAME', 'LOC_UNIT_LUOYUN_XINRUYIN_LIUSHOU_DESCRIPTION', NULL, 0, 0, 0, 1, BaseSightRange, BaseMoves, Combat, Domain, FormationClass, Cost, CanCapture, AdvisorType, PseudoYieldType, ZoneOfControl
 	FROM Units WHERE UnitType = 'UNIT_MILITARY_ENGINEER';
 INSERT INTO UnitAiInfos (UnitType, AiType) SELECT 'UNIT_LUOYUN_XINRUYIN_LIUSHOU', AiType FROM UnitAiInfos WHERE UnitType = 'UNIT_MILITARY_ENGINEER';
 INSERT INTO TypeTags (Type, Tag) SELECT 'UNIT_LUOYUN_XINRUYIN_LIUSHOU', Tag FROM TypeTags WHERE Type = 'UNIT_MILITARY_ENGINEER';

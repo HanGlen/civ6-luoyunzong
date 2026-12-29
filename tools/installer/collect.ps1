@@ -1,5 +1,5 @@
 # 把《文明 6》的日志和游戏生成的数据库打成一个 zip 放到桌面，方便查问题。不联网。
-param([string]$UserDir, [string]$OutDir, [switch]$NoPause)
+param([string]$GameDir, [string]$UserDir, [string]$OutDir, [switch]$NoPause)
 $ErrorActionPreference = 'Stop'
 $name = "Sid Meier's Civilization VI"
 $from = if ($UserDir) { @($UserDir) } else { @((Join-Path ([Environment]::GetFolderPath('MyDocuments')) "My Games\$name"), (Join-Path $env:LOCALAPPDATA "Firaxis Games\$name")) }
@@ -15,6 +15,17 @@ foreach ($f in $from) {
 			$to = Join-Path $tmp (Join-Path "$i" ($s[0] -replace '[\\/]', '_')); [void](New-Item -ItemType Directory -Force $to)
 			try { Copy-Item -LiteralPath $x.FullName $to; $n++ } catch {}
 		}
+	}
+}
+# 顺带抄几份游戏界面脚本和领袖、建筑的外观表，对照着改显示问题用
+. (Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) 'findgame.ps1')
+if (-not $GameDir) { $GameDir = Find-Game }
+if ($GameDir -and (Test-Path -LiteralPath $GameDir)) {
+	$want = '^(LoadScreen|DiplomacyActionView.*|LeaderScene|GovernorPanel.*|LeaderFallback.*|PlayerSetupLogic|CivilizationIcon|HistoricMoments)\.(lua|xml)$|^(Leaders|FallbackLeaders|Buildings|Improvements|Districts|Cities)\.artdef$|\.dep$'
+	foreach ($x in Get-ChildItem -LiteralPath $GameDir -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -match $want -and $_.Length -lt 8MB }) {
+		$rel = $x.DirectoryName.Substring($GameDir.Length).Trim('\', '/') -replace '[\\/]', '_'
+		$to = Join-Path $tmp (Join-Path 'game' $rel); [void](New-Item -ItemType Directory -Force $to)
+		try { Copy-Item -LiteralPath $x.FullName $to } catch {}
 	}
 }
 $rec = Join-Path (Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)) '安装记录.txt'; if (Test-Path -LiteralPath $rec) { Copy-Item -LiteralPath $rec $tmp }

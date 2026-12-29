@@ -23,6 +23,7 @@ $looks = @(
 		UNIT_LUOYUN_MUPEILING = 'UNIT_BUILDER'; UNIT_LUOYUN_MUPEILING_LIUSHOU = 'UNIT_BUILDER'
 		UNIT_LUOYUN_XINRUYIN = 'UNIT_MILITARY_ENGINEER', 'UNIT_BUILDER'; UNIT_LUOYUN_XINRUYIN_LIUSHOU = 'UNIT_MILITARY_ENGINEER', 'UNIT_BUILDER' } },
 	@{ File = 'Districts.artdef'; Map = [ordered]@{ DISTRICT_LUOYUN_DONGFU = 'DISTRICT_HOLY_SITE' } },
+	@{ File = 'Buildings.artdef'; Map = [ordered]@{ BUILDING_LUOYUN_LINGYAN = 'BUILDING_MONUMENT' } },
 	@{ File = 'Improvements.artdef'; Map = [ordered]@{ IMPROVEMENT_LUOYUN_YAOYUAN = 'IMPROVEMENT_PLANTATION' } }
 )
 
@@ -58,22 +59,7 @@ function Hide-Charges($entry, $doc) {  # 留守版次数是 0，不设这个会�
 	$n.SelectSingleNode('m_bValue').InnerText = 'true'; [void]$vals.AppendChild($n)
 }
 
-function Find-Game {
-	$roots = @()
-	foreach ($k in 'HKCU:\Software\Valve\Steam', 'HKLM:\SOFTWARE\WOW6432Node\Valve\Steam', 'HKLM:\SOFTWARE\Valve\Steam') {
-		try { $p = Get-ItemProperty $k; foreach ($n in 'SteamPath', 'InstallPath') { if ($p.$n) { $roots += $p.$n } } } catch {}
-	}
-	$libs = @($roots)
-	foreach ($r in $roots) {
-		$vdf = Join-Path $r 'steamapps\libraryfolders.vdf'
-		if (Test-Path -LiteralPath $vdf) { foreach ($m in [regex]::Matches([IO.File]::ReadAllText($vdf), '"path"\s+"([^"]+)"')) { $libs += $m.Groups[1].Value.Replace('\\', '\') } }
-	}
-	foreach ($l in ($libs | Select-Object -Unique)) {
-		$g = Join-Path $l "steamapps\common\Sid Meier's Civilization VI"
-		if (Test-Path -LiteralPath $g) { return $g }
-	}
-	return $null
-}
+. (Join-Path $here 'findgame.ps1')
 
 function Build-Looks($game, $mod) {
 	$all = @(Get-ChildItem -LiteralPath $game -Recurse -Filter '*.artdef' -ErrorAction SilentlyContinue)
@@ -175,7 +161,13 @@ try {
 		try {
 			$modId = [regex]::Match([IO.File]::ReadAllText((Join-Path $work 'LuoYunZong.modinfo')), '<Mod id="([^"]+)"').Groups[1].Value
 			$r = Build-Looks $GameDir $work
-			if ($r.Made.Count -and (Build-Dep $GameDir $work $r.Made $modId)) { Add-Art $work $r.Made; $art = $true }
+			$made = @($r.Made); $okDep = $made.Count -and (Build-Dep $GameDir $work $made $modId)
+			if (-not $okDep -and $made -contains 'Buildings.artdef') {  # 清单样板里没有建筑外观：只放弃灵眼之树的外观，别的照借
+				$made = @($made | Where-Object { $_ -ne 'Buildings.artdef' }); Remove-Item -LiteralPath (Join-Path $work 'ArtDefs/Buildings.artdef') -Force
+				Say '  灵眼之树的外观没借到，地图上看不到它，效果照常。' 'Yellow'
+				$okDep = $made.Count -and (Build-Dep $GameDir $work $made $modId)
+			}
+			if ($okDep) { Add-Art $work $made; $art = $true }
 			if ($r.Miss.Count) { Say ('  没借到模型：' + ($r.Miss -join '、')) 'Yellow' }
 		} catch { Say ('  借模型出错：' + $_.Exception.Message + ' @' + $_.InvocationInfo.ScriptLineNumber) 'Yellow' }
 		if (-not $art) { foreach ($x in 'ArtDefs', 'LuoYunZong.dep') { $q = Join-Path $work $x; if (Test-Path -LiteralPath $q) { Remove-Item -LiteralPath $q -Recurse -Force } } }
