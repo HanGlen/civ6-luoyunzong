@@ -25,8 +25,8 @@ local function named(key, names) local r = {}; for i, n in ipairs(names) do r[i]
 local units = {
 	{ UnitType = "UNIT_SETTLER", Combat = 0 }, { UnitType = "UNIT_BUILDER", Combat = 0, BuildCharges = 3 },
 	{ UnitType = "UNIT_MILITARY_ENGINEER", Combat = 0, BuildCharges = 2 },
-	{ UnitType = "UNIT_LUOYUN_MUPEILING", Combat = 0, BuildCharges = 4 }, { UnitType = "UNIT_LUOYUN_MUPEILING_LIUSHOU", Combat = 0 },
-	{ UnitType = "UNIT_LUOYUN_XINRUYIN", Combat = 0, BuildCharges = 3 }, { UnitType = "UNIT_LUOYUN_XINRUYIN_LIUSHOU", Combat = 0 },
+	{ UnitType = "UNIT_LUOYUN_MUPEILING", Combat = 0, BuildCharges = 4 }, { UnitType = "UNIT_LUOYUN_MUPEILING_LIUSHOU", Combat = 0, BuildCharges = 1 },
+	{ UnitType = "UNIT_LUOYUN_XINRUYIN", Combat = 0, BuildCharges = 3 }, { UnitType = "UNIT_LUOYUN_XINRUYIN_LIUSHOU", Combat = 0, BuildCharges = 1 },
 	{ UnitType = "UNIT_SPY", Combat = 0, PromotionClass = "PROMOTION_CLASS_SPY" },
 	{ UnitType = "UNIT_LUOYUN_HANLI", Combat = 20, PromotionClass = "PROMOTION_CLASS_LUOYUN_HANLI" },
 	{ UnitType = "UNIT_LUOYUN_DIERYUANYING", Combat = 20 },

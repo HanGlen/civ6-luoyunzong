@@ -24,7 +24,7 @@ A new civilization, the Luoyun Sect, led by Han Li from the Chinese xianxia seri
 [h2]Han Li takes the field[/h2]
 [list]
 [*]Start the game with Han Li and Quhun. Han Li cannot die; when defeated he escapes to the Capital
-[*]He grows with the eras: he ignores terrain, then teleports, then weakens nearby enemies, and finally splits off a Second Nascent Soul
+[*]He grows with the eras: he rides his sword over any terrain, then teleports, then weakens nearby enemies, and finally splits off a Second Nascent Soul
 [/list]
 
 [h2]Governor: Nangong Wan[/h2]

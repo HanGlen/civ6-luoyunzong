@@ -514,9 +514,10 @@ end
 
 ---------------------------------------------------------------- 同门：慕沛灵、辛如音
 -- 玩家得到的第一个 from 换成 unitType；建造次数用完后原地留下 stay（只能维修）；丢了就在首都重新出现。
--- 玩家属性：_SPAWNED 换过了；_ID 当前单位；_FORM 1 是留守版；_CHARGES 最后知道的次数；_GONE 1 是玩家自己删的
+-- rest：留守这么多回合后变回 unitType，次数回满
+-- 玩家属性：_SPAWNED 换过了；_ID 当前单位；_FORM 1 是留守版；_CHARGES 最后知道的次数；_GONE 1 是玩家自己删的；_REST 哪一回合休整完
 local FRIENDS = {
-	{ key = "MUPEILING", from = U_BUILDER, unitType = "UNIT_LUOYUN_MUPEILING", stay = "UNIT_LUOYUN_MUPEILING_LIUSHOU" },
+	{ key = "MUPEILING", rest = 15, from = U_BUILDER, unitType = "UNIT_LUOYUN_MUPEILING", stay = "UNIT_LUOYUN_MUPEILING_LIUSHOU" },
 	{ key = "XINRUYIN", from = U_ENGINEER, unitType = "UNIT_LUOYUN_XINRUYIN", stay = "UNIT_LUOYUN_XINRUYIN_LIUSHOU" },
 }
 local function SetCharges(unit, want)
@@ -596,12 +597,36 @@ local function EnsureFriend(pid, friend)
 	if not Get(pid, friend.key .. "_SPAWNED") then return end
 	local key, oldID = friend.key, Get(pid, friend.key .. "_ID") or -1
 	local isStay = Get(pid, key .. "_FORM") == 1
+	local rested = false
+	if isStay and friend.rest then
+		local due = Get(pid, key .. "_REST")
+		if not due then due = Turn() + friend.rest; Set(pid, key .. "_REST", due) end
+		rested = Turn() >= due
+	end
 	local unit = GetUnit(pid, oldID)
 	if not IsLiving(unit) or FriendOfType(UnitType(unit)) ~= friend then
 		unit = FindUnit(pid, friend.unitType) or FindUnit(pid, friend.stay)
 	end
+	if unit and rested and UnitType(unit) == friend.stay then
+		local new = CreateUnit(pid, friend.unitType, unit:GetX(), unit:GetY(), true)
+		if new then
+			local x, y = unit:GetX(), unit:GetY()
+			RemoveUnit(pid, unit)
+			if new:GetX() ~= x or new:GetY() ~= y then S(UnitManager, "PlaceUnit", new, x, y) end
+			Set(pid, key .. "_REST", nil)
+			TrackFriend(pid, friend, new, false)
+			Notify(pid, "LOC_" .. friend.unitType .. "_NAME", "LOC_LUOYUN_" .. key .. "_RESTED", x, y)
+		end
+		return
+	end
 	if unit then TrackFriend(pid, friend, unit, UnitType(unit) == friend.stay); return end
 	if Get(pid, key .. "_GONE") == 1 then return end
+	if isStay and Get(pid, key .. "_STAY_USED") == 1 then
+		-- 留守时把仅有的 1 次花掉了（例如砍树）：等休整完再回来，不然能无限砍
+		if friend.rest and not rested then return end
+		Set(pid, key .. "_STAY_USED", 0)
+		if rested then isStay = false; Set(pid, key .. "_REST", nil); Set(pid, key .. "_CHARGES", nil) end
+	end
 
 	local usedUp = not isStay and Get(pid, key .. "_CHARGES") == 0
 	local last, new = unitCache[CacheKey(pid, oldID)], nil
@@ -617,6 +642,7 @@ local function EnsureFriend(pid, friend)
 	end
 	if not new then return end
 	TrackFriend(pid, friend, new, isStay or usedUp)
+	if usedUp and friend.rest then Set(pid, key .. "_REST", Turn() + friend.rest) end
 	if usedUp then
 		Notify(pid, "LOC_" .. friend.unitType .. "_NAME", "LOC_LUOYUN_" .. key .. "_LIUSHOU", new:GetX(), new:GetY())
 	end
@@ -625,6 +651,10 @@ local function OnChargesChanged(pid, unitID, charges)
 	if not IsLuoyun(pid) then return end
 	local friend = FriendOfID(pid, unitID)
 	if not friend or type(charges) ~= "number" then return end
+	if Get(pid, friend.key .. "_FORM") == 1 then
+		if charges == 0 then Set(pid, friend.key .. "_STAY_USED", 1) end
+		return
+	end
 	Set(pid, friend.key .. "_CHARGES", charges)
 	-- 「移除」比「次数变化」先到的情况：这里补上留守版
 	if charges == 0 and not IsLiving(GetUnit(pid, unitID)) then EnsureFriend(pid, friend) end
@@ -1096,8 +1126,37 @@ local function OnGoodyHutReward(pid, unitID, rewardType)
 end
 
 ---------------------------------------------------------------- 战斗
+-- 曲魂打仗的经验记给韩立。他自己不得经验（免得弹出单独的晋升），所以按原版规则算一份：
+-- 双方基础战斗力之比，进攻 +1，打城区 3，击杀另加 2；韩立满 2 级后打蛮族只得 1
+local function GiveHanliXP(pid, amount)
+	local hanli = FindHanli(pid)
+	if not hanli then Set(pid, "HANLI_XP", (Get(pid, "HANLI_XP") or 0) + amount); return end
+	local exp = M(hanli, "GetExperience")
+	local now, need = M(exp, "GetExperiencePoints"), M(exp, "GetExperienceForNextLevel")
+	-- 和原版一样，攒满了没晋升就不再涨
+	if type(now) == "number" and type(need) == "number" and need > 0 then amount = math.min(amount, need - now) end
+	if amount > 0 then M(exp, "ChangeExperience", amount); BackupHanli(pid, hanli) end
+end
+local function IsQuhun(pid, unitID)
+	return IsLuoyun(pid) and type(unitID) == "number" and unitID >= 0 and Get(pid, "QUHUN_ID") == unitID and not DeathTurn(pid, QUHUN)
+end
+local function BarbarianCapped(pid, foe)
+	local level = M(M(FindHanli(pid), "GetExperience"), "GetLevel")
+	return M(Player(foe), "IsBarbarian") == true and type(level) == "number" and level >= 2
+end
+local function ShareQuhunXP(pid, foe, foeUnit, attacking)
+	local xp = 3
+	if type(foeUnit) == "number" and foeUnit >= 0 then
+		local foeType = (unitCache[CacheKey(foe, foeUnit)] or {}).type or UnitType(GetUnit(foe, foeUnit))
+		local combat = (Row("Units", foeType) or {}).Combat or 0
+		xp = math.max(1, math.min(5, math.floor(combat / (Get(pid, "MAX_COMBAT") or 20) + 0.5))) + (attacking and 1 or 0)
+	end
+	GiveHanliXP(pid, BarbarianCapped(pid, foe) and 1 or xp)
+end
 local function OnCombatOccurred(attacker, attackerUnit, defender, defenderUnit)
 	if not AnyLuoyun() then return end
+	if IsQuhun(attacker, attackerUnit) then ShareQuhunXP(attacker, defender, defenderUnit, true) end
+	if IsQuhun(defender, defenderUnit) then ShareQuhunXP(defender, attacker, attackerUnit, false) end
 	for _, side in ipairs({ { attacker, attackerUnit }, { defender, defenderUnit } }) do
 		local pid, unitID = side[1], side[2]
 		if type(pid) == "number" and type(unitID) == "number" and pid >= 0 and unitID >= 0 then
@@ -1134,6 +1193,7 @@ local function OnUnitKilled(deadOwner, deadID, killerOwner, killerID)
 		local row = Row("Units", dead.type)
 		local gold = math.floor((row and row.Combat or 0) * KILL_GOLD_PERCENT / 100)
 		if gold > 0 then M(M(Player(killerOwner), "GetTreasury"), "ChangeGoldBalance", gold) end
+		if IsQuhun(killerOwner, killerID) and not BarbarianCapped(killerOwner, deadOwner) then GiveHanliXP(killerOwner, 2) end
 		if Get(killerOwner, "HANLI_ID") == killerID then
 			local hanli = FindHanli(killerOwner)
 			if hanli and ScriptedPromotion(hanli, "XUTIANDING") then Heal(hanli, 50) end

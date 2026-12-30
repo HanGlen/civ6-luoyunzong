@@ -44,7 +44,7 @@
 | LYZ_Units.sql | `MODIFIER_PLAYER_UNIT_ADJUST_MOVE_AND_ATTACK`（傀儡） | 攻城单位的「移动后不能攻击」能不能这样解除 | 参数已查到：[EffectType](https://sukritact.github.io/civilization-modding-wiki/civ-6/database/EffectType.EFFECT_ADJUST_UNIT_MOVE_AND_ATTACK) |
 | LYZ_Units.sql | `REQUIREMENT_OPPONENT_IS_BARBARIAN`（啼魂兽） | 能力上的加成是否只在打蛮族时算 | 类型已查到：[RequirementType](https://sukritact.github.io/civilization-modding-wiki/civ-6/database/RequirementType.REQUIREMENT_OPPONENT_IS_BARBARIAN) |
 | LYZ_Units.sql | `Units.CanRetreatWhenCaptured = 1`（慕沛灵、辛如音和留守版） | 非伟人单位用了是否照样退回城市。另外没写 `UnitCaptures`，按理也没有可俘虏的结果。脚本仍要兜底 | 伟人有这个标记，但去掉后仍抓不走，真正决定能不能俘虏的是 `UnitCaptures`：[论坛讨论](https://forums.civfanatics.com/threads/enabling-capturing-of-great-people.629562)（只看到搜索摘要，没打开原页） |
-| LYZ_Units.sql | 留守版：`BuildCharges = 0` + `Improvement_ValidBuildUnits.ValidRepairOnly = 1`、`ConsumesCharge = 0` | ① 两个列名；② 0 次的单位有没有「维修」按钮；③ 是否真的不能新建；④ 会不会因为 0 次被自动移除。② 不行时把次数改成 1，但那样能砍树、收资源，砍完会消失，要脚本补回。维修区域、建筑本来就走城市生产，和她们无关 | 未核对 |
+| LYZ_Units.sql | 留守版改为 `BuildCharges = 1`（0 次时车主实测修不了） | ① 能不能维修；② 维修后次数还是 1；③ 不能新建；④ 慕沛灵留守 15 回合后变回可建造 | 2026-12-30 改，待试 |
 | LYZ_Units.sql | `Route_ValidBuildUnits` | 表名列名；中世纪道路不在这张表里也不影响载入 | 未核对 |
 | LYZ_XinRuyin_Charges.sql | `District_BuildChargeProductions`、`Building_BuildChargeProductions` 和列名 `PercentProductionPerCharge`（辛如音花次数加速水渠、水坝、运河、防洪堤） | 表名列名都凭记忆，网上没查到。单独一个文件、单独一个 modinfo 动作：写错时按理只丢这一项，要看 `Database.log` 确认没连累别的。第一条就错的话，第二条也不会执行 | 未核对 |
 | LYZ_HanLi.sql | `MODIFIER_PLAYER_UNIT_ADJUST_PARADROP_ABILITY`（风雷翅） | 近战单位有没有空降按钮；距离是否沿用特种部队；中世纪有没有科技限制。不行就改成移动力 +2，瞬移由脚本做 | 参数已查到：[EffectType](https://sukritact.github.io/civilization-modding-wiki/civ-6/database/EffectType.EFFECT_ADJUST_UNIT_PARADROP_ABILITY)；近战单位待试 |

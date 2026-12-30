@@ -315,6 +315,19 @@ function T.used_up_friend_stays_in_place()
 	end
 	no_errors()
 end
+function T.mupeiling_rests_then_recharges()
+	start(); W.cap = city(); arrive(0, "UNIT_BUILDER", 9, 9); local m = one(MU); W.move(m, 15, 9); for _ = 1, 4 do W.build(m) end
+	W.turn = W.turn + 14; W.turn_start(0); one(MUS); eq(#W.all(0, MU), 0, "还没休整完")
+	next_turn(); m = one(MU); eq(m.charges, 4, "次数回满"); eq(m.x, 15); eq(#W.all(0, MUS), 0); eq(W.count_notes("LOC_LUOYUN_MUPEILING_RESTED"), 1)
+	for _ = 1, 4 do W.build(m) end; W.build(one(MUS)); next_turn(); eq(#W.all(0, MU) + #W.all(0, MUS), 0, "留守的 1 次被拿去砍树：不立刻回来")
+	W.turn = W.turn + 14; W.turn_start(0); m = one(MU); eq(m.charges, 4); next_turn(); one(MU); eq(#W.all(0, MUS), 0); no_errors()
+end
+function T.quhun_xp_goes_to_hanli()
+	start(); W.cap = city(); local h, q = han(), quhun(); local foe = enemy(15, 15)
+	W.fire("G", "OnCombatOccurred", 0, q.id, 1, foe.id, -1, -1); eq(h.xp, 2, "进攻 1+1"); eq(q.xp, 0, "自己不攒")
+	W.fire("G", "OnCombatOccurred", 1, foe.id, 0, q.id, -1, -1); eq(h.xp, 3, "挨打 1")
+	W.kill(foe, q); eq(h.xp, 7, "进攻 2 加击杀 2"); W.kill(enemy(15, 16), W.unit(0, "UNIT_WARRIOR", 9, 9)); eq(h.xp, 7, "别人打的不算"); no_errors()
+end
 function T.deleted_friend_never_returns()
 	for _, late in ipairs({ false, true }) do
 		for _, stay in ipairs({ false, true }) do

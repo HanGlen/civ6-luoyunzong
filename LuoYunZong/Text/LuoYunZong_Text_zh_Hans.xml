@@ -50,19 +50,19 @@
 			<Text>韩立</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_HANLI_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>不与人争；真到争时，不留后患。[NEWLINE][ICON_BULLET]唯一。战败不死，遁回首都。[NEWLINE][ICON_BULLET]基础战斗力等于我方最强陆地单位。[NEWLINE][ICON_BULLET]相邻单位阵亡，战斗力永久+1，至多+6。[NEWLINE][ICON_BULLET]筑基（古典）：无视地形。[NEWLINE][ICON_BULLET]结丹（中世纪）：瞬移。[NEWLINE][ICON_BULLET]元婴（文艺复兴）：神识助友，威压制敌。[NEWLINE][ICON_BULLET]化神（工业）：分出第二元婴。</Text>
+			<Text>不与人争；真到争时，不留后患。[NEWLINE][ICON_BULLET]唯一。战败不死，遁回首都。[NEWLINE][ICON_BULLET]基础战斗力等于我方最强陆地单位。[NEWLINE][ICON_BULLET]相邻单位阵亡，战斗力永久+1，至多+6。[NEWLINE][ICON_BULLET]御剑飞行：无视地形与河流。[NEWLINE][ICON_BULLET]筑基（古典）：移动力+1。[NEWLINE][ICON_BULLET]结丹（中世纪）：瞬移。[NEWLINE][ICON_BULLET]元婴（文艺复兴）：神识助友，威压制敌。[NEWLINE][ICON_BULLET]化神（工业）：分出第二元婴。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_DIERYUANYING_NAME" Language="zh_Hans_CN">
 			<Text>第二元婴</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_DIERYUANYING_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>本尊未动，分神已至。[NEWLINE][ICON_BULLET]唯一。韩立化神时现身。[NEWLINE][ICON_BULLET]基础战斗力等于我方最强陆地单位。[NEWLINE][ICON_BULLET]无视地形。[NEWLINE][ICON_BULLET]阵亡后10回合，于首都重聚。</Text>
+			<Text>本尊未动，分神已至。[NEWLINE][ICON_BULLET]唯一。韩立化神时现身。[NEWLINE][ICON_BULLET]基础战斗力等于我方最强陆地单位。[NEWLINE][ICON_BULLET]御剑飞行：无视地形与河流。[NEWLINE][ICON_BULLET]阵亡后10回合，于首都重聚。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_QUHUN_NAME" Language="zh_Hans_CN">
 			<Text>曲魂</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_QUHUN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>不问来处，只守一人。[NEWLINE][ICON_BULLET]唯一。开局跟随韩立。[NEWLINE][ICON_BULLET]基础战斗力等于我方最强陆地单位，中世纪起再+3。[NEWLINE][ICON_BULLET]晋升与韩立同步。[NEWLINE][ICON_BULLET]受伤不减战斗力。[NEWLINE][ICON_BULLET]与韩立相邻时，韩立防御+5。[NEWLINE][ICON_BULLET]阵亡后10回合，于首都重炼。</Text>
+			<Text>不问来处，只守一人。[NEWLINE][ICON_BULLET]唯一。开局跟随韩立。[NEWLINE][ICON_BULLET]基础战斗力等于我方最强陆地单位，中世纪起再+3。[NEWLINE][ICON_BULLET]御剑飞行：无视地形与河流。[NEWLINE][ICON_BULLET]所得经验归韩立，晋升与韩立同步。[NEWLINE][ICON_BULLET]受伤不减战斗力。[NEWLINE][ICON_BULLET]与韩立相邻时，韩立防御+5。[NEWLINE][ICON_BULLET]阵亡后10回合，于首都重炼。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_TIHUN_NAME" Language="zh_Hans_CN">
 			<Text>啼魂兽</Text>
@@ -77,7 +77,7 @@
 			<Text>千浪修士</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_QIANLANG_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>一浪未平，人在千里。[NEWLINE][ICON_BULLET]替代骑手，不需要马。[NEWLINE][ICON_BULLET]无视地形，攻击后仍可移动。[NEWLINE][ICON_BULLET]首位为吕洛，战斗力+5。</Text>
+			<Text>一浪未平，人在千里。[NEWLINE][ICON_BULLET]替代骑手，不需要马，移动力+1。[NEWLINE][ICON_BULLET]无视地形与河流，攻击后仍可移动。[NEWLINE][ICON_BULLET]首位为吕洛，战斗力+5。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_QIANLANG_HERO_NAME" Language="zh_Hans_CN">
 			<Text>吕洛</Text>
@@ -176,7 +176,7 @@
 			<Text>千浪诀</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_QIANLANG_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>无视地形，攻击后仍可移动。</Text>
+			<Text>无视地形与河流，攻击后仍可移动。</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_LVLUO_NAME" Language="zh_Hans_CN">
 			<Text>吕洛</Text>
@@ -212,7 +212,7 @@
 			<Text>御器飞行</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_YUQI_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>无视地形。</Text>
+			<Text>移动力+1。</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_FENGLEICHI_NAME" Language="zh_Hans_CN">
 			<Text>风雷翅</Text>
@@ -571,13 +571,13 @@
 			<Text>御剑弟子</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_YUJIAN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>初学御剑，已觉千山不远。[NEWLINE][ICON_BULLET]替代勇士。[NEWLINE][ICON_BULLET]无视地形。</Text>
+			<Text>初学御剑，已觉千山不远。[NEWLINE][ICON_BULLET]替代勇士。[NEWLINE][ICON_BULLET]无视地形与河流。[NEWLINE][ICON_BULLET]渡河、登陆作战不减战斗力。</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_YUJIAN_NAME" Language="zh_Hans_CN">
-			<Text>御剑术</Text>
+			<Text>御剑飞行</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_YUJIAN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>无视地形。</Text>
+			<Text>无视地形与河流；渡河、登陆作战不减战斗力。</Text>
 		</Replace>
 		<Replace Tag="LOC_PEDIA_UNITS_PAGE_UNIT_LUOYUN_YUJIAN_CHAPTER_HISTORY_PARA_1" Language="zh_Hans_CN">
 			<Text>御剑而行，是低阶弟子最盼着学会的本事。初时东倒西歪，摔得鼻青脸肿也是常事；待到心神与剑相合，山涧密林便都成了坦途。宗门巡山、传讯、护药诸般杂务，多交由他们奔走，也算是一番历练。</Text>
@@ -586,7 +586,7 @@
 			<Text>慕沛灵</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_MUPEILING_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>药香深处，自有故人。[NEWLINE][ICON_BULLET]唯一。首个建造者即为慕沛灵。[NEWLINE][ICON_BULLET]建造次数+1，用尽后仍可维修。[NEWLINE][ICON_BULLET]不会被俘。</Text>
+			<Text>药香深处，自有故人。[NEWLINE][ICON_BULLET]唯一。首个建造者即为慕沛灵。[NEWLINE][ICON_BULLET]建造次数+1。[NEWLINE][ICON_BULLET]次数用尽后留下维修，15回合后次数恢复。[NEWLINE][ICON_BULLET]不会被俘。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_XINRUYIN_NAME" Language="zh_Hans_CN">
 			<Text>辛如音</Text>
@@ -598,7 +598,7 @@
 			<Text>慕沛灵</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_MUPEILING_LIUSHOU_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>新圃已成，旧园犹待人扶。[NEWLINE][ICON_BULLET]可无限次维修。[NEWLINE][ICON_BULLET]不会被俘。</Text>
+			<Text>新圃已成，旧园犹待人扶。[NEWLINE][ICON_BULLET]可无限次维修。[NEWLINE][ICON_BULLET]休整15回合后，建造次数恢复。[NEWLINE][ICON_BULLET]不会被俘。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_XINRUYIN_LIUSHOU_NAME" Language="zh_Hans_CN">
 			<Text>辛如音</Text>
@@ -612,8 +612,11 @@
 		<Replace Tag="LOC_PEDIA_UNITS_PAGE_UNIT_LUOYUN_XINRUYIN_CHAPTER_HISTORY_PARA_1" Language="zh_Hans_CN">
 			<Text>辛如音自幼体弱，修为难有寸进，便将一腔心力尽付阵法之道。寻常人眼中繁复难解的阵图，她略作推演便能看出关窍，还能改旧创新，另成一家。她与擅长炼器的齐云霄相知相惜，一人布阵，一人制器，正是天作之合。韩立曾得她相助，对其阵法造诣深为叹服，也始终记着这份人情。</Text>
 		</Replace>
+		<Replace Tag="LOC_LUOYUN_MUPEILING_RESTED" Language="zh_Hans_CN">
+			<Text>晨露未晞，她已提篮而出。慕沛灵的建造次数已恢复。</Text>
+		</Replace>
 		<Replace Tag="LOC_LUOYUN_MUPEILING_LIUSHOU" Language="zh_Hans_CN">
-			<Text>药圃已遍，她却不肯离去。慕沛灵此后仍可维修。</Text>
+			<Text>药圃已遍，她却不肯离去。慕沛灵仍可维修，15回合后建造次数恢复。</Text>
 		</Replace>
 		<Replace Tag="LOC_LUOYUN_XINRUYIN_LIUSHOU" Language="zh_Hans_CN">
 			<Text>阵基已布，余生守此。辛如音此后仍可维修。</Text>

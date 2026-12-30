@@ -28,7 +28,7 @@ INSERT INTO Units (UnitType, Name, Description, TraitType, BaseSightRange, BaseM
 	FROM Units WHERE UnitType = 'UNIT_SCOUT';
 
 INSERT INTO Units (UnitType, Name, Description, TraitType, BaseSightRange, BaseMoves, Combat, RangedCombat, Range, Bombard, Domain, FormationClass, Cost, Maintenance, PromotionClass, AdvisorType, PurchaseYield, PseudoYieldType, ZoneOfControl, PrereqTech, PrereqCivic, StrategicResource, MandatoryObsoleteTech)
-	SELECT 'UNIT_LUOYUN_QIANLANG', 'LOC_UNIT_LUOYUN_QIANLANG_NAME', 'LOC_UNIT_LUOYUN_QIANLANG_DESCRIPTION', 'TRAIT_UNIT_LUOYUN_QIANLANG', BaseSightRange, BaseMoves, Combat, RangedCombat, Range, Bombard, Domain, FormationClass, Cost, Maintenance, PromotionClass, AdvisorType, PurchaseYield, PseudoYieldType, ZoneOfControl, PrereqTech, PrereqCivic, NULL, MandatoryObsoleteTech
+	SELECT 'UNIT_LUOYUN_QIANLANG', 'LOC_UNIT_LUOYUN_QIANLANG_NAME', 'LOC_UNIT_LUOYUN_QIANLANG_DESCRIPTION', 'TRAIT_UNIT_LUOYUN_QIANLANG', BaseSightRange, BaseMoves + 1, Combat, RangedCombat, Range, Bombard, Domain, FormationClass, Cost, Maintenance, PromotionClass, AdvisorType, PurchaseYield, PseudoYieldType, ZoneOfControl, PrereqTech, PrereqCivic, NULL, MandatoryObsoleteTech
 	FROM Units WHERE UnitType = 'UNIT_HORSEMAN';
 
 INSERT INTO Units (UnitType, Name, Description, TraitType, BaseSightRange, BaseMoves, Combat, RangedCombat, Range, Bombard, Domain, FormationClass, Cost, Maintenance, PromotionClass, AdvisorType, PurchaseYield, PseudoYieldType, ZoneOfControl, PrereqTech, PrereqCivic, StrategicResource, MandatoryObsoleteTech)
@@ -110,6 +110,9 @@ INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES 
 INSERT INTO Modifiers (ModifierId, ModifierType, SubjectRequirementSetId) VALUES
 	('LYZ_UNIT_IGNORE_TERRAIN', 'MODIFIER_PLAYER_UNIT_ADJUST_IGNORE_TERRAIN_COST', NULL),
 	('LYZ_UNIT_IGNORE_ZOC', 'MODIFIER_PLAYER_UNIT_ADJUST_IGNORE_ZOC', NULL),
+	('LYZ_UNIT_IGNORE_RIVERS', 'MODIFIER_PLAYER_UNIT_ADJUST_IGNORE_RIVERS', NULL),
+	('LYZ_UNIT_IGNORE_SHORES', 'MODIFIER_PLAYER_UNIT_ADJUST_IGNORE_SHORES', NULL),
+	('LYZ_UNIT_IGNORE_CLIFFS', 'MODIFIER_PLAYER_UNIT_ADJUST_IGNORE_CLIFF_WALLS', NULL),
 	('LYZ_QIANLANG_ATTACK_AND_MOVE', 'MODIFIER_PLAYER_UNIT_ADJUST_ATTACK_AND_MOVE', NULL),
 	('LYZ_KUILEI_MOVE_AND_ATTACK', 'MODIFIER_PLAYER_UNIT_ADJUST_MOVE_AND_ATTACK', NULL),
 	('LYZ_TIHUN_BARBARIAN', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', 'LYZ_SET_OPPONENT_BARBARIAN'),
@@ -118,14 +121,22 @@ INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
 	('LYZ_UNIT_IGNORE_TERRAIN', 'Ignore', '1'),
 	('LYZ_UNIT_IGNORE_TERRAIN', 'Type', 'ALL'),
 	('LYZ_UNIT_IGNORE_ZOC', 'Ignore', '1'),
+	('LYZ_UNIT_IGNORE_RIVERS', 'Ignore', '1'),
+	('LYZ_UNIT_IGNORE_SHORES', 'Ignore', '1'),
+	('LYZ_UNIT_IGNORE_CLIFFS', 'Ignore', '1'),
 	('LYZ_QIANLANG_ATTACK_AND_MOVE', 'CanMove', '1'),
 	('LYZ_KUILEI_MOVE_AND_ATTACK', 'CanAttack', '1'),
 	('LYZ_TIHUN_BARBARIAN', 'Amount', '12'),
 	('LYZ_LVLUO_STRENGTH', 'Amount', '5');
 INSERT INTO UnitAbilityModifiers (UnitAbilityType, ModifierId) VALUES
+	-- 御剑飞行：丘陵、树林、河流、登陆、悬崖都不拖慢，过河和登陆攻击也不减战斗力。韩立、曲魂、第二元婴共用（见 LYZ_HanLi.sql）
 	('ABILITY_LUOYUN_YUJIAN', 'LYZ_UNIT_IGNORE_TERRAIN'),
+	('ABILITY_LUOYUN_YUJIAN', 'LYZ_UNIT_IGNORE_RIVERS'),
+	('ABILITY_LUOYUN_YUJIAN', 'LYZ_UNIT_IGNORE_SHORES'),
+	('ABILITY_LUOYUN_YUJIAN', 'LYZ_UNIT_IGNORE_CLIFFS'),
 	('ABILITY_LUOYUN_TIHUN', 'LYZ_TIHUN_BARBARIAN'),
 	('ABILITY_LUOYUN_QIANLANG', 'LYZ_UNIT_IGNORE_TERRAIN'),
+	('ABILITY_LUOYUN_QIANLANG', 'LYZ_UNIT_IGNORE_RIVERS'),
 	('ABILITY_LUOYUN_QIANLANG', 'LYZ_QIANLANG_ATTACK_AND_MOVE'),
 	('ABILITY_LUOYUN_SHIJIN', 'LYZ_UNIT_IGNORE_TERRAIN'),
 	('ABILITY_LUOYUN_SHIJIN', 'LYZ_UNIT_IGNORE_ZOC'),
@@ -140,8 +151,8 @@ INSERT INTO ModifierStrings (ModifierId, Context, Text) VALUES
 -- 不可造不可买：CanTrain = 0，没有 PurchaseYield。
 -- 不被俘：CanRetreatWhenCaptured = 1（伟人也是这个标记），并且不写 UnitCaptures 的行，所以没有「俘虏后变成什么」。
 -- 留守版不挂特性：界面按特性列特色单位，挂了会把同一个人列两遍。CanTrain = 0，别的文明也造不了。
--- 留守版：BuildCharges = 0，改良设施全部标成只能维修（ValidRepairOnly），也不能修路。
---   VERIFY：0 次的单位能不能按出「维修」。按不出来就把留守版改成 1 次（但那样能砍树、收资源，砍完会消失，要靠脚本补回）。
+-- 留守版：改良设施全部标成只能维修（ValidRepairOnly），也不能修路。
+--   2026-12-30 车主实测：0 次的单位修不了，所以给 1 次；维修不花次数。她若拿这 1 次去砍树会消失，由脚本处理。
 INSERT INTO Types (Type, Kind) VALUES
 	('UNIT_LUOYUN_MUPEILING', 'KIND_UNIT'),
 	('UNIT_LUOYUN_MUPEILING_LIUSHOU', 'KIND_UNIT'),
@@ -153,7 +164,7 @@ INSERT INTO Units (UnitType, Name, Description, TraitType, BuildCharges, CanTrai
 INSERT INTO UnitAiInfos (UnitType, AiType) SELECT 'UNIT_LUOYUN_MUPEILING', AiType FROM UnitAiInfos WHERE UnitType = 'UNIT_BUILDER';
 INSERT INTO TypeTags (Type, Tag) SELECT 'UNIT_LUOYUN_MUPEILING', Tag FROM TypeTags WHERE Type = 'UNIT_BUILDER';
 INSERT INTO Units (UnitType, Name, Description, TraitType, BuildCharges, CanTrain, Maintenance, CanRetreatWhenCaptured, BaseSightRange, BaseMoves, Combat, Domain, FormationClass, Cost, CanCapture, AdvisorType, PseudoYieldType, ZoneOfControl)
-	SELECT 'UNIT_LUOYUN_MUPEILING_LIUSHOU', 'LOC_UNIT_LUOYUN_MUPEILING_LIUSHOU_NAME', 'LOC_UNIT_LUOYUN_MUPEILING_LIUSHOU_DESCRIPTION', NULL, 0, 0, 0, 1, BaseSightRange, BaseMoves, Combat, Domain, FormationClass, Cost, CanCapture, AdvisorType, PseudoYieldType, ZoneOfControl
+	SELECT 'UNIT_LUOYUN_MUPEILING_LIUSHOU', 'LOC_UNIT_LUOYUN_MUPEILING_LIUSHOU_NAME', 'LOC_UNIT_LUOYUN_MUPEILING_LIUSHOU_DESCRIPTION', NULL, 1, 0, 0, 1, BaseSightRange, BaseMoves, Combat, Domain, FormationClass, Cost, CanCapture, AdvisorType, PseudoYieldType, ZoneOfControl
 	FROM Units WHERE UnitType = 'UNIT_BUILDER';
 INSERT INTO UnitAiInfos (UnitType, AiType) SELECT 'UNIT_LUOYUN_MUPEILING_LIUSHOU', AiType FROM UnitAiInfos WHERE UnitType = 'UNIT_BUILDER';
 INSERT INTO TypeTags (Type, Tag) SELECT 'UNIT_LUOYUN_MUPEILING_LIUSHOU', Tag FROM TypeTags WHERE Type = 'UNIT_BUILDER';
@@ -163,7 +174,7 @@ INSERT INTO Units (UnitType, Name, Description, TraitType, BuildCharges, CanTrai
 INSERT INTO UnitAiInfos (UnitType, AiType) SELECT 'UNIT_LUOYUN_XINRUYIN', AiType FROM UnitAiInfos WHERE UnitType = 'UNIT_MILITARY_ENGINEER';
 INSERT INTO TypeTags (Type, Tag) SELECT 'UNIT_LUOYUN_XINRUYIN', Tag FROM TypeTags WHERE Type = 'UNIT_MILITARY_ENGINEER';
 INSERT INTO Units (UnitType, Name, Description, TraitType, BuildCharges, CanTrain, Maintenance, CanRetreatWhenCaptured, BaseSightRange, BaseMoves, Combat, Domain, FormationClass, Cost, CanCapture, AdvisorType, PseudoYieldType, ZoneOfControl)
-	SELECT 'UNIT_LUOYUN_XINRUYIN_LIUSHOU', 'LOC_UNIT_LUOYUN_XINRUYIN_LIUSHOU_NAME', 'LOC_UNIT_LUOYUN_XINRUYIN_LIUSHOU_DESCRIPTION', NULL, 0, 0, 0, 1, BaseSightRange, BaseMoves, Combat, Domain, FormationClass, Cost, CanCapture, AdvisorType, PseudoYieldType, ZoneOfControl
+	SELECT 'UNIT_LUOYUN_XINRUYIN_LIUSHOU', 'LOC_UNIT_LUOYUN_XINRUYIN_LIUSHOU_NAME', 'LOC_UNIT_LUOYUN_XINRUYIN_LIUSHOU_DESCRIPTION', NULL, 1, 0, 0, 1, BaseSightRange, BaseMoves, Combat, Domain, FormationClass, Cost, CanCapture, AdvisorType, PseudoYieldType, ZoneOfControl
 	FROM Units WHERE UnitType = 'UNIT_MILITARY_ENGINEER';
 INSERT INTO UnitAiInfos (UnitType, AiType) SELECT 'UNIT_LUOYUN_XINRUYIN_LIUSHOU', AiType FROM UnitAiInfos WHERE UnitType = 'UNIT_MILITARY_ENGINEER';
 INSERT INTO TypeTags (Type, Tag) SELECT 'UNIT_LUOYUN_XINRUYIN_LIUSHOU', Tag FROM TypeTags WHERE Type = 'UNIT_MILITARY_ENGINEER';
