@@ -50,19 +50,19 @@
 			<Text>韩立</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_HANLI_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>不与人争；真到争时，不留后患。[NEWLINE][ICON_BULLET]唯一。战败不死，遁回首都。[NEWLINE][ICON_BULLET]战斗力随我方最强近战单位提升。[NEWLINE][ICON_BULLET]相邻单位阵亡，战斗力永久+1，至多+6。[NEWLINE][ICON_BULLET]筑基（古典）：无视地形。[NEWLINE][ICON_BULLET]结丹（中世纪）：瞬移。[NEWLINE][ICON_BULLET]元婴（文艺复兴）：神识助友，威压制敌。[NEWLINE][ICON_BULLET]化神（工业）：分出第二元婴。</Text>
+			<Text>不与人争；真到争时，不留后患。[NEWLINE][ICON_BULLET]唯一。战败不死，遁回首都。[NEWLINE][ICON_BULLET]基础战斗力等于我方最强陆地单位。[NEWLINE][ICON_BULLET]相邻单位阵亡，战斗力永久+1，至多+6。[NEWLINE][ICON_BULLET]筑基（古典）：无视地形。[NEWLINE][ICON_BULLET]结丹（中世纪）：瞬移。[NEWLINE][ICON_BULLET]元婴（文艺复兴）：神识助友，威压制敌。[NEWLINE][ICON_BULLET]化神（工业）：分出第二元婴。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_DIERYUANYING_NAME" Language="zh_Hans_CN">
 			<Text>第二元婴</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_DIERYUANYING_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>本尊未动，分神已至。[NEWLINE][ICON_BULLET]唯一。韩立化神时现身。[NEWLINE][ICON_BULLET]战斗力同我方最强近战单位。[NEWLINE][ICON_BULLET]无视地形。[NEWLINE][ICON_BULLET]阵亡后10回合，于首都重聚。</Text>
+			<Text>本尊未动，分神已至。[NEWLINE][ICON_BULLET]唯一。韩立化神时现身。[NEWLINE][ICON_BULLET]基础战斗力等于我方最强陆地单位。[NEWLINE][ICON_BULLET]无视地形。[NEWLINE][ICON_BULLET]阵亡后10回合，于首都重聚。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_QUHUN_NAME" Language="zh_Hans_CN">
 			<Text>曲魂</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_QUHUN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>不问来处，只守一人。[NEWLINE][ICON_BULLET]唯一。开局跟随韩立。[NEWLINE][ICON_BULLET]战斗力同我方最强近战单位，中世纪起再+3。[NEWLINE][ICON_BULLET]受伤不减战斗力。[NEWLINE][ICON_BULLET]与韩立相邻时，韩立防御+5。[NEWLINE][ICON_BULLET]阵亡后10回合，于首都重炼。</Text>
+			<Text>不问来处，只守一人。[NEWLINE][ICON_BULLET]唯一。开局跟随韩立。[NEWLINE][ICON_BULLET]基础战斗力等于我方最强陆地单位，中世纪起再+3。[NEWLINE][ICON_BULLET]晋升与韩立同步。[NEWLINE][ICON_BULLET]受伤不减战斗力。[NEWLINE][ICON_BULLET]与韩立相邻时，韩立防御+5。[NEWLINE][ICON_BULLET]阵亡后10回合，于首都重炼。</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_TIHUN_NAME" Language="zh_Hans_CN">
 			<Text>啼魂兽</Text>
@@ -116,7 +116,7 @@
 			<Text>掩月仙子</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_YANYUE_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>轻云掩月，一诺千山。[NEWLINE][ICON_BULLET]所有城市可用 [ICON_Faith] 信仰购买平民单位和陆地战斗单位。[NEWLINE][ICON_BULLET]平民单位的 [ICON_Faith] 信仰、[ICON_Gold] 金币价格 -20%。</Text>
+			<Text>所有城市可用 [ICON_Faith] 信仰购买平民和陆军。[NEWLINE]平民单位购买价格 -20%。</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_DIYUN_NAME" Language="zh_Hans_CN">
 			<Text>宗门底蕴</Text>

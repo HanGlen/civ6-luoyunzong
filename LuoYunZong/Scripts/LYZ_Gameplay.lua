@@ -308,31 +308,34 @@ local function SetAbility(unit, ability, want)
 	if now ~= want then
 		M(abilities, "ChangeAbilityCount", ability, want - now)
 	end
-	-- LYZ_HanLi.sql 按 LYZ_ABILITY_LUOYUN_JINGJIE / _SHILIAN 这两个属性加战斗力，所以改层数失败也要写
+	-- 读不到层数时靠这个属性记账
 	if M(unit, "GetProperty", propKey) ~= want then M(unit, "SetProperty", propKey, want) end
 end
 
-local baseTiers
-local function SyncBaseStrength(pid, unit)
-	if not baseTiers then
-		baseTiers = {}
-		Each("UnitAbilities", function(row)
-			local n = string.match(row.UnitAbilityType, "^ABILITY_LUOYUN_HANLI_BASE_(%d+)$")
-			if n then baseTiers[#baseTiers + 1] = tonumber(n) end
-		end)
-		table.sort(baseTiers)
+-- 分级能力（见 LYZ_HanLi.sql）：每组只开第 want 级；0 是全关
+local levelMax = {}
+local function SetLevel(unit, group, want)
+	local prefix = AB .. group .. "_"
+	if not levelMax[group] then
+		local top = 0
+		while Row("UnitAbilities", prefix .. (top + 1)) do top = top + 1 end
+		levelMax[group] = top
 	end
-	local need, pick = (Get(pid, "MAX_MELEE") or 20) - 20, nil
-	for _, n in ipairs(baseTiers) do if n <= need then pick = n end end
-	-- 先关旧档再开新档
-	for _, n in ipairs(baseTiers) do if n ~= pick then SetAbility(unit, AB .. "HANLI_BASE_" .. n, 0) end end
-	if pick then SetAbility(unit, AB .. "HANLI_BASE_" .. pick, 1) end
+	want = math.min(want, levelMax[group])
+	-- 先关旧的再开新的
+	for n = 1, levelMax[group] do if n ~= want then SetAbility(unit, prefix .. n, 0) end end
+	if want > 0 then SetAbility(unit, prefix .. want, 1) end
 end
--- 记录造过的最强近战基础值，有提高返回 true
-local function NoteMelee(pid, unitType)
+local function SyncBaseStrength(pid, unit)
+	local best = Get(pid, "MAX_COMBAT") or 20
+	SetLevel(unit, "HANLI_BASE", best - 20)
+	LogOnce("战力跟随 " .. tostring(UnitType(unit)) .. " 目标" .. best .. " 实际" .. tostring((M(unit, "GetCombat"))))
+end
+-- 记录有过的最强陆地单位的基础战斗力（不分兵种），有提高返回 true
+local function NoteStrength(pid, unitType)
 	local row = Row("Units", unitType)
-	if row and row.PromotionClass == "PROMOTION_CLASS_MELEE" and (row.Combat or 0) > (Get(pid, "MAX_MELEE") or 20) then
-		Set(pid, "MAX_MELEE", row.Combat)
+	if row and row.FormationClass == "FORMATION_CLASS_LAND_COMBAT" and (row.Combat or 0) > (Get(pid, "MAX_COMBAT") or 20) then
+		Set(pid, "MAX_COMBAT", row.Combat)
 		return true
 	end
 	return false
@@ -401,8 +404,8 @@ local function FindHanli(pid) return FindTracked(pid, U_HANLI, "HANLI_ID") end
 local function SyncHanli(pid, unit)
 	local tier = Tier(pid)
 	for _, entry in ipairs(HANLI_BY_TIER) do SetAbility(unit, AB .. entry[1], tier >= entry[2] and 1 or 0) end
-	SetAbility(unit, AB .. "JINGJIE", tier)
-	SetAbility(unit, AB .. "SHILIAN", Get(pid, "TRIAL") or 0)
+	SetLevel(unit, "JINGJIE", tier)
+	SetLevel(unit, "SHILIAN", Get(pid, "TRIAL") or 0)
 	SyncBaseStrength(pid, unit)
 end
 
@@ -451,13 +454,13 @@ local function AddTrial(pid, hanli)
 	local trial = Get(pid, "TRIAL") or 0
 	if trial >= TRIAL_MAX then return end
 	Set(pid, "TRIAL", trial + 1)
-	SetAbility(hanli, AB .. "SHILIAN", trial + 1)
+	SetLevel(hanli, "SHILIAN", trial + 1)
 end
 
 ---------------------------------------------------------------- 随从：曲魂、第二元婴
--- 都是全场唯一，基础战斗力跟随最强近战，阵亡后过 10 回合在首都满血重生
+-- 都是全场唯一，基础战斗力跟随我方最强陆地单位，阵亡后过 10 回合在首都满血重生
 local COMPANIONS = {
-	{ unitType = U_QUHUN, key = "QUHUN", tier = 0, reformText = "LOC_LUOYUN_QUHUN_REFORM", abilities = { { "QUHUN_SHADAN", 2 } } },
+	{ unitType = U_QUHUN, key = "QUHUN", tier = 0, copyPromos = true, reformText = "LOC_LUOYUN_QUHUN_REFORM", abilities = { { "QUHUN_SHADAN", 2 } } },
 	{ unitType = U_SECOND, key = "SECOND", tier = HUASHEN_TIER, reformText = "LOC_LUOYUN_DIERYUANYING_REFORM", abilities = {} },
 }
 local QUHUN = COMPANIONS[1]
@@ -474,6 +477,7 @@ local function SyncCompanion(pid, companion, unit)
 	local tier = Tier(pid)
 	for _, entry in ipairs(companion.abilities) do SetAbility(unit, AB .. entry[1], tier >= entry[2] and 1 or 0) end
 	SyncBaseStrength(pid, unit)
+	if companion.copyPromos then WriteExperience(unit, Get(pid, "HANLI_PROMOS")) end -- 韩立学了什么，他也会什么
 end
 local function EnsureCompanion(pid, companion)
 	local unit = FindCompanion(pid, companion)
@@ -922,7 +926,7 @@ local function SyncPlayer(pid, city)
 	SyncEra(pid)
 	EachUnit(pid, function(unit)
 		local unitType = UnitType(unit)
-		NoteMelee(pid, unitType)
+		NoteStrength(pid, unitType)
 		CheckHero(pid, unit, unitType)
 		SwapFirst(pid, unit, unitType)
 	end)
@@ -1137,7 +1141,7 @@ local function OnUnitAdded(pid, unitID)
 		if entry.type == each.from and not Get(pid, each.key .. "_SPAWNED") then Defer(pid, "units") end
 	end
 	if entry.type == U_SPY then OnSpySeen(pid, unit, true) end
-	if NoteMelee(pid, entry.type) then
+	if NoteStrength(pid, entry.type) then
 		local hanli = FindHanli(pid)
 		if hanli then SyncBaseStrength(pid, hanli) end
 		for _, companion in ipairs(COMPANIONS) do
@@ -1180,7 +1184,12 @@ local function OnUnitPromoted(pid, unitID)
 	end
 	if Get(pid, "HANLI_ID") ~= unitID then return end
 	local hanli = FindHanli(pid)
-	if hanli then BackupHanli(pid, hanli) end
+	if not hanli then return end
+	BackupHanli(pid, hanli)
+	for _, companion in ipairs(COMPANIONS) do
+		local follower = companion.copyPromos and not DeathTurn(pid, companion) and FindCompanion(pid, companion)
+		if follower then SyncCompanion(pid, companion, follower) end
+	end
 end
 
 ---------------------------------------------------------------- 城市事件

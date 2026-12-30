@@ -50,19 +50,19 @@
 			<Text>Han Li</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_HANLI_DESCRIPTION" Language="en_US">
-			<Text>He walks the mountain road alone and quarrels with no one; when a quarrel comes, he leaves no loose ends.[NEWLINE]Present from the start. Only one exists; he cannot be built and has no maintenance.[NEWLINE]His [ICON_Strength] Combat Strength equals the base strength of the strongest melee unit you have built, plus his realm bonus. Whenever a unit dies within 1 tile of him he permanently gains +1 [ICON_Strength] Combat Strength, up to +6.[NEWLINE]He cannot die: when defeated he escapes to the Capital. His realm rises with the eras: Foundation in Classical (ignores terrain), Core in Medieval (teleports afar), Nascent Soul in Renaissance (aids allies and weakens enemies nearby), Deity in Industrial (brings forth the Second Nascent Soul).</Text>
+			<Text>He walks the mountain road alone and quarrels with no one; when a quarrel comes, he leaves no loose ends.[NEWLINE]Present from the start. Only one exists; he cannot be built and has no maintenance.[NEWLINE]His [ICON_Strength] Combat Strength equals the base strength of the strongest land unit you have had, plus his realm bonus. Whenever a unit dies within 1 tile of him he permanently gains +1 [ICON_Strength] Combat Strength, up to +6.[NEWLINE]He cannot die: when defeated he escapes to the Capital. His realm rises with the eras: Foundation in Classical (ignores terrain), Core in Medieval (teleports afar), Nascent Soul in Renaissance (aids allies and weakens enemies nearby), Deity in Industrial (brings forth the Second Nascent Soul).</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_DIERYUANYING_NAME" Language="en_US">
 			<Text>Second Nascent Soul</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_DIERYUANYING_DESCRIPTION" Language="en_US">
-			<Text>One thought divides, and there are two of him. The self has not stirred; the other has already arrived.[NEWLINE]Appears beside Han Li when he reaches Deity Transformation. Only one exists; it cannot be built or purchased and has no maintenance.[NEWLINE]Its base [ICON_Strength] Combat Strength matches Han Li's, equal to the base strength of the strongest melee unit you have built, but it has none of his Realm Bonus, Tempered by Death, Divine Sense, Crushing Presence or teleport, and cannot be upgraded.[NEWLINE]Has 4 [ICON_Movement] Movement and ignores terrain Movement costs. If killed, it re-forms in the Capital at full health after 10 turns.</Text>
+			<Text>One thought divides, and there are two of him. The self has not stirred; the other has already arrived.[NEWLINE]Appears beside Han Li when he reaches Deity Transformation. Only one exists; it cannot be built or purchased and has no maintenance.[NEWLINE]Its base [ICON_Strength] Combat Strength matches Han Li's, equal to the base strength of the strongest land unit you have had, but it has none of his Realm Bonus, Tempered by Death, Divine Sense, Crushing Presence or teleport, and cannot be upgraded.[NEWLINE]Has 4 [ICON_Movement] Movement and ignores terrain Movement costs. If killed, it re-forms in the Capital at full health after 10 turns.</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_QUHUN_NAME" Language="en_US">
 			<Text>Quhun</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_QUHUN_DESCRIPTION" Language="en_US">
-			<Text>The body is changed, yet the footsteps still follow. He asks nothing of the past and guards one man only.[NEWLINE]At Han Li's side from the start. Only one exists; he cannot be built or purchased, has no maintenance, cannot be upgraded and earns no promotions.[NEWLINE]His base [ICON_Strength] Combat Strength matches Han Li's, equal to the base strength of the strongest melee unit you have built. Has 3 [ICON_Movement] Movement.[NEWLINE]Suffers no Combat Strength penalty from being damaged. While he is adjacent to Han Li, Han Li gains +5 [ICON_Strength] Combat Strength when defending. From the Medieval Era he gains +3 [ICON_Strength] Combat Strength himself.[NEWLINE]If killed, he is refined anew in the Capital at full health after 10 turns.</Text>
+			<Text>The body is changed, yet the footsteps still follow. He asks nothing of the past and guards one man only.[NEWLINE]At Han Li's side from the start. Only one exists; he cannot be built or purchased, has no maintenance and cannot be upgraded. He shares every promotion Han Li earns.[NEWLINE]His base [ICON_Strength] Combat Strength matches Han Li's, equal to the base strength of the strongest land unit you have had. Has 3 [ICON_Movement] Movement.[NEWLINE]Suffers no Combat Strength penalty from being damaged. While he is adjacent to Han Li, Han Li gains +5 [ICON_Strength] Combat Strength when defending. From the Medieval Era he gains +3 [ICON_Strength] Combat Strength himself.[NEWLINE]If killed, he is refined anew in the Capital at full health after 10 turns.</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LUOYUN_TIHUN_NAME" Language="en_US">
 			<Text>Soul-Wail Beast</Text>
@@ -116,7 +116,7 @@
 			<Text>Fairy of the Veiled Moon</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_YANYUE_DESCRIPTION" Language="en_US">
-			<Text>Light cloud veils the moon; one promise crosses a thousand hills.[NEWLINE]All your cities can buy civilian units with [ICON_Faith] Faith at a 20% discount, and land combat units with [ICON_Faith] Faith at full price. The discount on civilian units also applies to [ICON_Gold] Gold.</Text>
+			<Text>All cities can buy civilian and land combat units with [ICON_Faith] Faith.[NEWLINE]Civilian units cost 20% less to buy.</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_DIYUN_NAME" Language="en_US">
 			<Text>Foundations of the Sect</Text>

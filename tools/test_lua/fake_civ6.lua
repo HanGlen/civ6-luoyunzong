@@ -38,8 +38,14 @@ local units = {
 	{ UnitType = "UNIT_SWORDSMAN", Combat = 35, PromotionClass = "PROMOTION_CLASS_MELEE" },
 }
 local abilities = {}
-for _, n in ipairs({ "LUOYANBU", "YUQI", "FENGLEICHI", "SHENSHI", "WEIYA", "JINGJIE", "SHILIAN", "LVLUO", "QUHUN_SHADAN", "QUHUN_DANGZAI",
-	"HANLI_BASE_0", "HANLI_BASE_15", "HANLI_BASE_25" }) do abilities[#abilities + 1] = { UnitAbilityType = "ABILITY_LUOYUN_" .. n, Inactive = true } end
+for _, n in ipairs({ "LUOYANBU", "YUQI", "FENGLEICHI", "SHENSHI", "WEIYA", "LVLUO", "QUHUN_SHADAN", "QUHUN_DANGZAI" }) do abilities[#abilities + 1] = { UnitAbilityType = "ABILITY_LUOYUN_" .. n, Inactive = true } end
+for _, g in ipairs({ { "HANLI_BASE_", 110 }, { "JINGJIE_", 4 }, { "SHILIAN_", 6 } }) do
+	for n = 1, g[2] do abilities[#abilities + 1] = { UnitAbilityType = "ABILITY_LUOYUN_" .. g[1] .. n, Inactive = true } end
+end
+for _, u in ipairs(units) do
+	if u.UnitType == "UNIT_LUOYUN_LINGZHOU" then u.FormationClass = "FORMATION_CLASS_NAVAL"
+	elseif u.Combat > 0 then u.FormationClass = "FORMATION_CLASS_LAND_COMBAT" end
+end
 local eras = named("EraType", { "ERA_ANCIENT", "ERA_CLASSICAL", "ERA_MEDIEVAL", "ERA_RENAISSANCE", "ERA_INDUSTRIAL", "ERA_MODERN" })
 for i, e in ipairs(eras) do e.ChronologyIndex = i end
 GameInfo = {

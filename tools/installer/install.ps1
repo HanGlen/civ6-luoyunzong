@@ -146,7 +146,11 @@ function Add-Art($mod, $made) {
 try {
 	Say '落云宗 · 韩立  安装程序' 'Cyan'; Say ''
 	if (-not (Test-Path -LiteralPath (Join-Path $src 'LuoYunZong.modinfo'))) { Say '找不到 mod 文件。请先把压缩包全部解压出来，再双击安装。' 'Red'; Done 1 }
-	if (Get-Process -Name 'CivilizationVI*' -ErrorAction SilentlyContinue) { Say '《文明 6》正开着。请先退出游戏，再双击安装。' 'Red'; Done 1 }
+	if (Get-Process -Name 'CivilizationVI*' -ErrorAction SilentlyContinue) {
+		Say '《文明 6》正开着，现在装不了。请退出游戏，这个窗口别关，退出后会自动接着装。' 'Red'
+		while (Get-Process -Name 'CivilizationVI*' -ErrorAction SilentlyContinue) { Start-Sleep -Seconds 2 }
+		Say '游戏已退出，开始安装。' 'Green'; Start-Sleep -Seconds 2
+	}
 	if (-not $UserDir) { $UserDir = Join-Path ([Environment]::GetFolderPath('MyDocuments')) "My Games\Sid Meier's Civilization VI" }
 	if (-not (Test-Path -LiteralPath $UserDir)) { Say '没找到游戏的存档文件夹。这台电脑可能没装过、或没打开过《文明 6》。' 'Yellow'; Say '请在装了游戏的电脑上打开一次游戏，退出后再来安装。' 'Yellow'; Done 1 }
 	if (-not $GameDir) { $GameDir = Find-Game }
