@@ -1,7 +1,7 @@
 # 试订阅版：把手动装的那份挪到备份，再核对 Steam 下载的那份全不全。不删任何东西，不联网。
 param([string]$GameDir, [string]$UserDir, [switch]$NoPause)
 $ErrorActionPreference = 'Stop'
-$id = '3865872882'; $guid = '8f3b6c1e-52a7-4d0b-9e64-7c1d2ab9f035'
+$guid = '8f3b6c1e-52a7-4d0b-9e64-7c1d2ab9f035'
 function Say($t, $c = 'Gray') { Write-Host $t -ForegroundColor $c }
 function Done($n) { if (-not $NoPause) { Say ''; [void](Read-Host '按回车关闭') }; exit $n }
 function Read-Files($dir) {
@@ -26,10 +26,11 @@ try {
 	if (-not $GameDir) { $GameDir = Find-Game }
 	if (-not $GameDir) { Say '没找到游戏装在哪，没法核对订阅的那份。直接订阅、进游戏试就行。' 'Yellow'; Done 0 }
 	$apps = Split-Path -Parent (Split-Path -Parent $GameDir)
-	$sub = Join-Path $apps "workshop\content\289070\$id"
-	if (-not (Test-Path -LiteralPath (Join-Path $sub 'LuoYunZong.modinfo'))) {
-		Say '第二步：去工坊页面点「订阅」，等 Steam 下载完，再双击我一次，我来核对。' 'Yellow'; Done 0
-	}
+	$subs = @(Get-ChildItem -LiteralPath (Join-Path $apps 'workshop\content\289070') -Directory -ErrorAction SilentlyContinue | Where-Object {
+		$i = Join-Path $_.FullName 'LuoYunZong.modinfo'; (Test-Path -LiteralPath $i) -and [IO.File]::ReadAllText($i).Contains($guid) })
+	if (-not $subs.Count) { Say '第二步：去工坊页面点「订阅」，等 Steam 下载完，再双击我一次，我来核对。' 'Yellow'; Done 0 }
+	if ($subs.Count -gt 1) { Say "订阅了 $($subs.Count) 份落云宗，编号：$(($subs | ForEach-Object { $_.Name }) -join '、')。请取消旧的，只留新的。" 'Red'; Done 1 }
+	$sub = $subs[0].FullName; Say "工坊编号：$($subs[0].Name)"
 	$files = Read-Files $sub
 	$lost = @($files | Where-Object { -not (Test-Path -LiteralPath (Join-Path $sub $_)) })
 	$all = @(Get-ChildItem -LiteralPath $sub -Recurse -File)
