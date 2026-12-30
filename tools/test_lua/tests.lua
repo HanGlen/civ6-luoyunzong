@@ -157,17 +157,27 @@ function T.governor_powers()
 	start(); W.cap = city(); W.p.props.LYZ_MUPEILING_SPAWNED = 1; W.p.props.LYZ_MUPEILING_GONE = 1
 	local g = { "TAOLI", "KAISHAN", "DONGTIAN", "DAOLV" }
 	for _, n in ipairs(g) do governor(n, false) end
-	local c = W.found(0, 12, 5); eq(#W.all(0, "UNIT_BUILDER"), 0, "未就职"); eq(W.plot(14, 5).owner, -1)
-	W.district(c, "DISTRICT_LUOYUN_DONGFU", 12, 6); eq(c.buildings[1], nil); W.set_era(0, 1); eq(W.p.titles, 0)
+	eq(#W.all(0, "UNIT_BUILDER"), 1, "当场的一份"); eq(W.p.titles, 1)
+	local c = W.found(0, 12, 5); eq(#W.all(0, "UNIT_BUILDER"), 1, "未就职，新城没有"); eq(W.plot(14, 5).owner, -1)
+	W.district(c, "DISTRICT_LUOYUN_DONGFU", 12, 6); eq(c.buildings[1], nil); W.set_era(0, 1); eq(W.p.titles, 1)
 	governor("TAOLI", true)
-	local d = W.found(0, 12, 15); eq(#W.all(0, "UNIT_BUILDER"), 1); eq(W.plot(14, 15).owner, 0); eq(W.plot(15, 15).owner, -1)
+	local d = W.found(0, 12, 15); eq(#W.all(0, "UNIT_BUILDER"), 2); eq(W.plot(14, 15).owner, 0); eq(W.plot(15, 15).owner, -1)
 	W.district(d, "DISTRICT_LUOYUN_DONGFU", 12, 16); eq(d.buildings[1], true)
-	W.set_era(0, 2); W.turn_start(0); eq(W.p.titles, 1); no_errors()
+	W.set_era(0, 2); W.turn_start(0); eq(W.p.titles, 2); no_errors()
+end
+function T.governor_promotions_work_at_once()
+	start(); W.cap = city(); local b = W.found(0, 12, 15); W.p.props.LYZ_MUPEILING_SPAWNED = 1; W.p.props.LYZ_MUPEILING_GONE = 1
+	governor("TAOLI", false); eq(#W.all(0, "UNIT_BUILDER"), 2, "每城一个，不等就职"); governor("TAOLI", false); eq(#W.all(0, "UNIT_BUILDER"), 2, "不重复给")
+	W.plot(14, 15).owner = 1; governor("KAISHAN", false)
+	eq(W.plot(10, 15).owner, 0, "外扩一圈"); eq(W.plot(9, 15).owner, -1, "只扩一圈"); eq(W.plot(14, 15).owner, 1, "不抢别人的地")
+	W.district(b, "DISTRICT_LUOYUN_DONGFU", 12, 16); eq(b.buildings[1], nil)
+	governor("DONGTIAN", false); eq(b.buildings[1], true, "已有洞府补神社"); eq(W.cap.buildings[1], nil, "没洞府的城不给")
+	governor("DAOLV", false); eq(W.p.titles, 1); governor("DAOLV", false); eq(W.p.titles, 1); no_errors()
 end
 function T.governor_time_fallback_and_reassign()
-	start(); W.cap = city(); W.p.props.LYZ_MUPEILING_SPAWNED = 1; W.p.props.LYZ_MUPEILING_GONE = 1; governor("TAOLI", false); W.turn = 5; W.found(0, 12, 5); eq(#W.all(0, "UNIT_BUILDER"), 0)
-	W.turn = 6; local c = W.found(0, 12, 15); eq(#W.all(0, "UNIT_BUILDER"), 1, "满 5 回合视为就职")
-	W.fire("E", "GovernorAssigned", 0, c.id, 0, 1); W.found(0, 20, 8); eq(#W.all(0, "UNIT_BUILDER"), 1, "换城重新计时")
+	start(); W.cap = city(); W.p.props.LYZ_MUPEILING_SPAWNED = 1; W.p.props.LYZ_MUPEILING_GONE = 1; governor("TAOLI", false); W.turn = 5; W.found(0, 12, 5); eq(#W.all(0, "UNIT_BUILDER"), 1)
+	W.turn = 6; local c = W.found(0, 12, 15); eq(#W.all(0, "UNIT_BUILDER"), 2, "满 5 回合视为就职")
+	W.fire("E", "GovernorAssigned", 0, c.id, 0, 1); W.found(0, 20, 8); eq(#W.all(0, "UNIT_BUILDER"), 2, "换城重新计时")
 end
 function T.second_yuanying_lifecycle()
 	start(); W.cap = city(); W.set_era(0, 3); eq(#W.all(0, SEC), 0)
@@ -281,8 +291,8 @@ function T.first_builder_and_engineer_are_swapped_once()
 	no_errors()
 end
 function T.taoli_builder_can_be_the_first()
-	start(); W.cap = city(); governor("TAOLI", true); local c = W.found(0, 12, 15); W.settle(); local m = one(MU); eq(m.x, c.x); eq(m.charges, 4); eq(#W.all(0, "UNIT_BUILDER"), 0)
-	W.found(0, 20, 8); one(MU); eq(#W.all(0, "UNIT_BUILDER"), 1)
+	start(); W.cap = city(); W.found(0, 12, 15); governor("TAOLI", true); W.settle(); local m = one(MU); eq(m.charges, 4); eq(#W.all(0, "UNIT_BUILDER"), 1, "两座城：一个是慕沛灵，一个是普通建造者")
+	W.found(0, 20, 8); one(MU); eq(#W.all(0, "UNIT_BUILDER"), 2, "新城再送一个")
 end
 function T.swap_works_when_unit_event_is_missed()
 	start(); W.cap = city(); W.unit(0, "UNIT_BUILDER", 9, 9); next_turn(); one(MU); eq(#W.all(0, "UNIT_BUILDER"), 0)

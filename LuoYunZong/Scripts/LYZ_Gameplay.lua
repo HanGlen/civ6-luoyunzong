@@ -837,20 +837,72 @@ local function OnGovernorEstablished(cityOwner, cityID, governorOwner, governorT
 	Set(governorOwner, "NGW_CITY", cityID)
 	Set(governorOwner, "NGW_EST", 1)
 end
+-- 只占无主的地，不抢别人的（抢地会惹外交麻烦）
+local function ClaimPlot(pid, cityID, plot)
+	if M(plot, "GetOwner") ~= -1 then return end
+	local manager = WorldBuilder and M(WorldBuilder, "CityManager")
+	if manager then M(manager, "SetPlotOwner", plot:GetX(), plot:GetY(), pid, cityID) end
+	if M(plot, "GetOwner") == -1 then M(plot, "SetOwner", pid, cityID, true) end
+end
+local function ClaimSecondRing(pid, cityID, x, y)
+	for _, plot in ipairs(PlotsWithin(x, y, 2)) do ClaimPlot(pid, cityID, plot) end
+end
+-- 现有领土往外一圈，最远到市民能工作的三环
+local EXPAND_RADIUS = 3
+local function BorderPlots(pid, city)
+	local out = {}
+	for _, plot in ipairs(PlotsWithin(city:GetX(), city:GetY(), EXPAND_RADIUS)) do
+		if M(plot, "GetOwner") == -1 then
+			for dir = 0, 5 do
+				local near = S(Map, "GetAdjacentPlot", plot:GetX(), plot:GetY(), dir)
+				if near and M(near, "GetOwner") == pid then
+					-- 问得到归属城市就要求是这座城的地，免得把远处的地算给它
+					local holder = S(Cities, "GetPlotPurchaseCity", near)
+					if not Method(holder, "GetID") or holder:GetID() == city:GetID() then out[#out + 1] = plot; break end
+				end
+			end
+		end
+	end
+	return out
+end
+local function HasFinishedDongfu(city)
+	local row = Row("Districts", D_DONGFU)
+	for _, plot in ipairs(row and PlotsWithin(city:GetX(), city:GetY(), 3) or {}) do
+		if M(plot, "GetDistrictType") == row.Index then
+			local district = S(CityManager, "GetDistrictAt", plot:GetX(), plot:GetY())
+			local owner = M(district, "GetCity")
+			if M(district, "IsComplete") == true and owner and owner:GetID() == city:GetID() then return true end
+		end
+	end
+	return false
+end
+-- 点下晋升的当场效果，每个只发一次，不等她就职；以后新城、新洞府、新时代的那份见 HasGovernorPower 的几处
+local PROMOTED_NOW = {
+	TAOLI = function(pid, cities)
+		for _, city in ipairs(cities) do CreateUnit(pid, U_BUILDER, city:GetX(), city:GetY()) end
+	end,
+	KAISHAN = function(pid, cities)
+		-- 先全部算好再占，不然后面的城会接着前面刚占的地继续扩
+		local border = {}
+		for i, city in ipairs(cities) do border[i] = BorderPlots(pid, city) end
+		for i, city in ipairs(cities) do
+			for _, plot in ipairs(border[i]) do ClaimPlot(pid, city:GetID(), plot) end
+			Log("开山立派 城" .. city:GetID() .. " 外扩" .. #border[i] .. "格")
+		end
+	end,
+	DONGTIAN = function(_, cities)
+		for _, city in ipairs(cities) do if HasFinishedDongfu(city) then GiveBuilding(city, B_SHRINE) end end
+	end,
+	DAOLV = function(pid) M(M(Player(pid), "GetGovernors"), "ChangeGovernorPoints", 1) end,
+}
 local function OnGovernorPromoted(pid, governorType, promotion)
 	if not IsLuoyun(pid) or not IsRow(Row("Governors", GOVERNOR), governorType) then return end
-	for _, suffix in ipairs({ "TAOLI", "KAISHAN", "DONGTIAN", "DAOLV" }) do
-		if IsRow(Row("GovernorPromotions", GOV_PROMO .. suffix), promotion) then Set(pid, "NGW_" .. suffix, 1) end
-	end
-end
-
-local function ClaimSecondRing(pid, cityID, x, y)
-	local manager = WorldBuilder and M(WorldBuilder, "CityManager")
-	for _, plot in ipairs(PlotsWithin(x, y, 2)) do
-		if M(plot, "GetOwner") == -1 then
-			local px, py = plot:GetX(), plot:GetY()
-			if manager then M(manager, "SetPlotOwner", px, py, pid, cityID) end
-			if M(plot, "GetOwner") == -1 then M(plot, "SetOwner", pid, cityID, true) end
+	for suffix, grant in pairs(PROMOTED_NOW) do
+		if IsRow(Row("GovernorPromotions", GOV_PROMO .. suffix), promotion) and Get(pid, "NGW_" .. suffix) ~= 1 then
+			Set(pid, "NGW_" .. suffix, 1)
+			local cities = {}
+			EachCity(pid, function(city) cities[#cities + 1] = city end)
+			grant(pid, cities)
 		end
 	end
 end

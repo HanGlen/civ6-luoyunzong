@@ -128,25 +128,25 @@
 			<Text>桃李满天下</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_TAOLI_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>桃李不言，下自成蹊。[NEWLINE][ICON_BULLET]新城建立时，获得一名建造者。</Text>
+			<Text>桃李不言，下自成蹊。[NEWLINE][ICON_BULLET]每座城市立即获得一名建造者。[NEWLINE][ICON_BULLET]此后新城建立时，也获得一名。</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_KAISHAN_NAME" Language="zh_Hans_CN">
 			<Text>开山立派</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_KAISHAN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>劈石为门，划地为界。[NEWLINE][ICON_BULLET]新城建立时，领土外扩一圈。</Text>
+			<Text>劈石为门，划地为界。[NEWLINE][ICON_BULLET]所有城市领土立即外扩一圈，至多三环。[NEWLINE][ICON_BULLET]此后新城建立时，也外扩一圈。</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_DONGTIAN_NAME" Language="zh_Hans_CN">
 			<Text>洞天福地</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_DONGTIAN_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>洞中别有日月。[NEWLINE][ICON_BULLET]洞府建成时，自带神社。</Text>
+			<Text>洞中别有日月。[NEWLINE][ICON_BULLET]所有洞府立即获得神社。[NEWLINE][ICON_BULLET]此后洞府建成时，自带神社。</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_DAOLV_NAME" Language="zh_Hans_CN">
 			<Text>双修道侣</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_DAOLV_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>大道漫漫，幸得一人同行。[NEWLINE][ICON_BULLET]每个新时代，获得一个总督头衔。</Text>
+			<Text>大道漫漫，幸得一人同行。[NEWLINE][ICON_BULLET]立即获得一个总督头衔。[NEWLINE][ICON_BULLET]此后每个新时代，再得一个。</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_QUHUN_WUWEI_NAME" Language="zh_Hans_CN">
 			<Text>尸身无畏</Text>

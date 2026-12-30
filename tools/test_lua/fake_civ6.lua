@@ -98,7 +98,7 @@ local function plot_at(x, y)
 	if not plots[i] then
 		local d = { owner = -1, continent = -1 }
 		plots[i] = object({ GetX = function() return x end, GetY = function() return y end, GetIndex = function() return i end,
-			GetOwner = function() return d.owner end, SetOwner = function(_, p) d.owner = p end,
+			GetDistrictType = function() return d.district or -1 end, GetOwner = function() return d.owner end, SetOwner = function(_, p) d.owner = p end,
 			IsWater = function() return d.water == true end, IsImpassable = function() return false end,
 			GetContinentType = function() return d.continent end,
 			GetUnitCount = function() local n = 0
@@ -240,7 +240,7 @@ function W.spy_gone(u, by, removed_late) if not removed_late then u.gone = true;
 function W.kill(dead, killer) W.fire("G", "OnCombatOccurred", killer.pid, killer.id, dead.pid, dead.id, -1, -1)
 	dead.dead = true; dead.gone = true
 	W.fire("E", "UnitKilledInCombat", dead.pid, dead.id, killer.pid, killer.id) end
-function W.district(city, t, x, y) world.districts[x .. "," .. y] = { city = city }
+function W.district(city, t, x, y) world.districts[x .. "," .. y] = { city = city }; W.plot(x, y).district = GameInfo.Districts[t].Index
 	W.fire("G", "OnDistrictConstructed", city.pid, GameInfo.Districts[t].Index, x, y) end
 function W.set_era(pid, era) world.players[pid].era = era; W.fire("E", "PlayerEraChanged", pid, era) end
 function W.all(pid, t) local r = {}; for _, u in pairs(world.units) do if u.pid == pid and u.type == t and not u.gone then r[#r + 1] = u end end; return r end

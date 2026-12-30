@@ -128,25 +128,25 @@
 			<Text>Disciples Everywhere</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_TAOLI_DESCRIPTION" Language="en_US">
-			<Text>Peach and plum need not speak; a path forms beneath them.[NEWLINE]Receive a Builder each time you found a new city.</Text>
+			<Text>Peach and plum need not speak; a path forms beneath them.[NEWLINE]Immediately receive a Builder in every city.[NEWLINE]New cities also start with a Builder.</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_KAISHAN_NAME" Language="en_US">
 			<Text>Founding a Lineage</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_KAISHAN_DESCRIPTION" Language="en_US">
-			<Text>Split the stone for a gate, mark the land for a border; these hills are now ours.[NEWLINE]New cities claim one extra ring of tiles when founded.</Text>
+			<Text>Split the stone for a gate, mark the land for a border; these hills are now ours.[NEWLINE]All your cities immediately expand their borders by one ring, up to 3 tiles from the City Center.[NEWLINE]New cities also claim one extra ring when founded.</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_DONGTIAN_NAME" Language="en_US">
 			<Text>Blessed Grotto</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_DONGTIAN_DESCRIPTION" Language="en_US">
-			<Text>Within the cave are another sun and moon; open the door, and it is an immortal's home.[NEWLINE]Cave Abodes are completed with their first-tier building (Shrine) already in place.</Text>
+			<Text>Within the cave are another sun and moon; open the door, and it is an immortal's home.[NEWLINE]All your Cave Abodes immediately gain a Shrine.[NEWLINE]New Cave Abodes are completed with a Shrine.</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_DAOLV_NAME" Language="en_US">
 			<Text>Companions on the Way</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_LUOYUN_NGW_DAOLV_DESCRIPTION" Language="en_US">
-			<Text>The Way is long; what fortune to walk it together.[NEWLINE]Receive one Governor Title each time you enter a new era.</Text>
+			<Text>The Way is long; what fortune to walk it together.[NEWLINE]Immediately receive one Governor Title.[NEWLINE]Receive another each time you enter a new era.</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_LUOYUN_QUHUN_WUWEI_NAME" Language="en_US">
 			<Text>Fearless Husk</Text>
