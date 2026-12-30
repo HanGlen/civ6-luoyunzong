@@ -69,10 +69,22 @@ def bat(script):
             "if errorlevel 1 pause\r\n").encode("ascii")
 
 
+def workshop_texts():
+    """工坊标题和介绍拆成四份，打开全选就能复制。"""
+    out = {}
+    for lang, name in (("中文", "WORKSHOP.txt"), ("英文", "WORKSHOP_en.txt")):
+        lines = (ROOT / "docs" / name).read_text("utf-8").strip().split("\n")
+        body = next(i for i, l in enumerate(lines) if l.startswith(("【介绍】", "[Description]")))
+        out[f"{lang}标题.txt"] = lines[1].strip()
+        out[f"{lang}介绍.txt"] = "\n".join(lines[body + 1:]).strip()
+    return out
+
+
 def pack():
     """带安装程序的试玩包。ps1 和 txt 要带 BOM、CRLF，Windows 自带的 PowerShell 5.1 才认中文。"""
     src, path = ROOT / "tools/installer", OUT / "落云宗试玩包.zip"
-    win = lambda n: ("\ufeff" + (src / n).read_text("utf-8").replace("\r\n", "\n").replace("\n", "\r\n")).encode("utf-8")
+    crlf = lambda t: ("\ufeff" + t.replace("\r\n", "\n").replace("\n", "\r\n")).encode("utf-8")
+    win = lambda n: crlf((src / n).read_text("utf-8"))
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("落云宗/双击安装.bat", bat("install.ps1"))
         z.writestr("落云宗/收集日志.bat", bat("collect.ps1"))
@@ -81,7 +93,9 @@ def pack():
             z.writestr(f"落云宗/files/{n}", win(n))
         cover = ROOT / "素材/工坊封面.jpg"
         if cover.exists():
-            z.write(cover, "落云宗/工坊封面.jpg")
+            z.write(cover, "落云宗/发布用/工坊封面.jpg")
+        for name, text in workshop_texts().items():
+            z.writestr(f"落云宗/发布用/{name}", crlf(text))
         for f in sorted(MOD.rglob("*")):
             if f.is_file():
                 z.write(f, f"落云宗/files/LuoYunZong/{f.relative_to(MOD).as_posix()}")

@@ -181,9 +181,17 @@ try {
 		if (-not (Test-Path -LiteralPath (Join-Path $dst 'LuoYunZong.modinfo'))) { Say "Mods 里已有一个别的 LuoYunZong 文件夹，没有动它：$dst" 'Red'; Done 1 }
 		Remove-Item -LiteralPath $dst -Recurse -Force
 	}
-	Copy-Item -LiteralPath $work -Destination $dst -Recurse; Remove-Item -LiteralPath $work -Recurse -Force
+	Copy-Item -LiteralPath $work -Destination $dst -Recurse
+	# 再留一份完整的在「发布用」里，上传工坊时直接选它的 modinfo。模型没借到就不留，免得传上去缺模型
+	$pub = Join-Path (Split-Path -Parent $PSScriptRoot) '发布用\LuoYunZong'; $pubOk = $false
+	try {
+		if (Test-Path -LiteralPath $pub) { Remove-Item -LiteralPath $pub -Recurse -Force }
+		if ($art) { [void](New-Item -ItemType Directory -Force -Path (Split-Path -Parent $pub)); Copy-Item -LiteralPath $work -Destination $pub -Recurse; $pubOk = $true }
+	} catch { Say ('发布用的那份没放好：' + $_.Exception.Message) 'Yellow' }
+	Remove-Item -LiteralPath $work -Recurse -Force
 	Say ''; Say "装好了：$dst" 'Green'
 	if ($art) { Say '老单位的模型也借好了。' 'Green' } else { Say '但是没借到老单位的模型，新单位在地图上可能看不见。请把「安装记录.txt」发给 Claude。' 'Yellow' }
+	if ($pubOk) { Say "发布工坊时选这个：$(Join-Path $pub 'LuoYunZong.modinfo')" }
 	Say '接下来：打开游戏 → 额外内容 → 模组，确认「落云宗 · 韩立」已启用。'
 	Done 0
 } catch { Say ('安装失败：' + $_.Exception.Message + ' @' + $_.InvocationInfo.ScriptLineNumber) 'Red'; Done 1 }

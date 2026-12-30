@@ -62,6 +62,9 @@ with tempfile.TemporaryDirectory() as t:
     m = ET.parse(mod / "LuoYunZong.modinfo").getroot(); fs = [f.text for f in m.find("Files")]
     ok("modinfo 有 UpdateArt", m.find("InGameActions/UpdateArt/File").text == "LuoYunZong.dep")
     ok("清单里的文件都在", all((mod / f).exists() for f in fs) and "ArtDefs/Units.artdef" in fs)
+    pub = top / "发布用"; same = lambda a, b: {p.relative_to(a): p.read_bytes() for p in a.rglob("*") if p.is_file()} == {p.relative_to(b): p.read_bytes() for p in b.rglob("*") if p.is_file()}
+    ok("发布用里有一份和装好的一样", same(mod, pub / "LuoYunZong"))
+    ok("发布用里有标题、介绍、封面", all((pub / n).stat().st_size > 5 for n in ("中文标题.txt", "中文介绍.txt", "英文标题.txt", "英文介绍.txt", "工坊封面.jpg")))
     ok("重装不报错", run(top, "-GameDir", str(game), "-UserDir", str(user)) == 0 and (mod / "LuoYunZong.modinfo").exists() and not (mod / "LuoYunZong").exists())
     few = [a for a in arts if a != "Buildings.artdef"]
     put(game / "Base/Civ6.dep", dep("Civ6", few)); put(game / X / "Expansion2.dep", dep("Expansion2", few))
@@ -71,7 +74,7 @@ with tempfile.TemporaryDirectory() as t:
     subprocess.run([PW, "-NoProfile", "-File", str(top / "files/collect.ps1"), "-NoPause", "-GameDir", str(game), "-UserDir", str(user)], check=True)
     ok("日志包", all(any(w in n for n in zipfile.ZipFile(top / "落云宗日志.zip").namelist()) for w in ("Database.log", "LoadScreen.lua")))
     shutil.rmtree(game / "Base"); shutil.rmtree(game / "DLC")
-    ok("没有模型文件也能装上", run(top, "-GameDir", str(game), "-UserDir", str(user)) == 0 and not (mod / "ArtDefs").exists() and "UpdateArt" not in (mod / "LuoYunZong.modinfo").read_text("utf-8"))
+    ok("没有模型文件也能装上", run(top, "-GameDir", str(game), "-UserDir", str(user)) == 0 and not (mod / "ArtDefs").exists() and "UpdateArt" not in (mod / "LuoYunZong.modinfo").read_text("utf-8") and not (pub / "LuoYunZong").exists())
     (mod / "LuoYunZong.modinfo").unlink(); (mod / "x.txt").write_text("别人的")
     ok("同名但不是我们的文件夹不动", run(top, "-UserDir", str(user), "-GameDir", str(game)) == 1 and (mod / "x.txt").exists())
 sys.exit(1 if bad else 0)
