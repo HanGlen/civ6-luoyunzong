@@ -70,13 +70,12 @@ def bat(script):
 
 
 def workshop_texts():
-    """工坊标题和介绍拆成四份，打开全选就能复制。"""
+    """工坊标题和介绍，中英文各一份：第一行是标题，空一行后面全是介绍。"""
     out = {}
     for lang, name in (("中文", "WORKSHOP.txt"), ("英文", "WORKSHOP_en.txt")):
         lines = (ROOT / "docs" / name).read_text("utf-8").strip().split("\n")
         body = next(i for i, l in enumerate(lines) if l.startswith(("【介绍】", "[Description]")))
-        out[f"{lang}标题.txt"] = lines[1].strip()
-        out[f"{lang}介绍.txt"] = "\n".join(lines[body + 1:]).strip()
+        out[f"{lang}.txt"] = lines[1].strip() + "\n\n" + "\n".join(lines[body + 1:]).strip()
     return out
 
 
